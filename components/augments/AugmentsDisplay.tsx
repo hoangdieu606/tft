@@ -14,11 +14,13 @@ import {
 interface AugmentsDisplayProps {
   augments: Augment[];
   page: DataPageKeys;
+  setNumber: number;
 }
 
 export default function AugmentsDisplay({
   augments,
   page,
+  setNumber,
 }: AugmentsDisplayProps) {
   const searchParams = useSearchParams();
   const filterType = searchParams.get("type") ?? "Show All";
@@ -35,7 +37,7 @@ export default function AugmentsDisplay({
 
   return (
     <>
-      <PageMenu page={page} filterType={filterType} />
+      <PageMenu page={page} filterType={filterType} setNumber={setNumber} />
       <AugsList augments={filteredAugments} />
     </>
   );

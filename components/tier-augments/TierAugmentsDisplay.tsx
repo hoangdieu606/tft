@@ -6,7 +6,7 @@ import {
   dataMapping,
   DataMappingKeys,
   DataMappingValue,
-  DataPageKeys
+  DataPageKeys,
 } from "@/lib/dataFilter";
 
 import { Augment, TierAugmentsGroup } from "@/lib/types";
@@ -15,9 +15,12 @@ import TierAugmentsSection from "./TierAugmentsSection";
 interface TierAugmentsDisplayProps {
   augments: Augment[];
   page: DataPageKeys;
+  setNumber: number;
 }
 export default function TierAugmentsDisplay({
-  augments, page
+  augments,
+  page,
+  setNumber,
 }: TierAugmentsDisplayProps) {
   const searchParams = useSearchParams();
   const filterType = searchParams.get("type") ?? "Show All";
@@ -44,7 +47,7 @@ export default function TierAugmentsDisplay({
 
   return (
     <>
-      <PageMenu page={page} filterType={filterType} />
+      <PageMenu page={page} filterType={filterType} setNumber={setNumber} />
       <div
         className="tier-comp-container flex flex-col gap-5"
         role="navigation"

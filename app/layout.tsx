@@ -35,8 +35,8 @@ export default function RootLayout({
     >
       <body className="flex flex-col justify-between text-base max-w-screen-lg m-auto min-h-screen">
         <Nav />
-        <main className="mt-15 p-2 md:p-4">{children}</main>
-        <footer className="mt-5 p-4 text-sm text-gray-400 text-justify">
+        <main className="mt-15 p-2 md:p-4 lg:px-0 grow">{children}</main>
+        <footer className="mt-5 p-4 text-sm text-gray-400 text-justify shrink-0">
           <p>
             TFTguide không được Riot Games xác nhận và không phản ánh quan điểm
             hay ý kiến của Riot Games hoặc bất kỳ cá nhân/tổ chức nào tham gia

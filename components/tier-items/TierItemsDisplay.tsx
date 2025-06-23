@@ -16,11 +16,13 @@ interface TierItemsDisplayProps {
   items: Item[];
   itemsMap: Record<string, Item>;
   page: DataPageKeys;
+  setNumber: number;
 }
 export default function TierItemsDisplay({
   items,
   itemsMap,
   page,
+  setNumber,
 }: TierItemsDisplayProps) {
   const searchParams = useSearchParams();
   const filterType = searchParams.get("type") ?? "Show All";
@@ -49,7 +51,7 @@ export default function TierItemsDisplay({
 
   return (
     <>
-      <PageMenu page={page} filterType={filterType} />
+      <PageMenu page={page} filterType={filterType} setNumber={setNumber} />
       <div
         className="tier-comp-container flex flex-col gap-5"
         role="navigation"

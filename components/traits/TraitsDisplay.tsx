@@ -4,18 +4,30 @@ import { useSearchParams } from "next/navigation";
 import PageMenu from "@/components/PageMenu";
 import TraitList from "./TraitList";
 import { Champion, Trait } from "@/lib/types";
-import { dataMapping, DataMappingKeys, DataMappingValue, DataPageKeys } from "@/lib/dataFilter";
+import {
+  dataMapping,
+  DataMappingKeys,
+  DataMappingValue,
+  DataPageKeys,
+} from "@/lib/dataFilter";
 
 interface TraitsDisplayProps {
   traits: Trait[];
   championsMap: Record<string, Champion>;
   traitsMap: Record<string, Trait>;
   page: DataPageKeys;
+  setNumber: number;
 }
 
-export default function TraitsDisplay({ traits, championsMap, traitsMap, page }: TraitsDisplayProps) {
+export default function TraitsDisplay({
+  traits,
+  championsMap,
+  traitsMap,
+  page,
+  setNumber,
+}: TraitsDisplayProps) {
   const searchParams = useSearchParams();
-  const filterType = searchParams.get('type') ?? "Show All";
+  const filterType = searchParams.get("type") ?? "Show All";
 
   // Logic lọc tộc/hệ
   const typeFilter: DataMappingValue | string =
@@ -30,8 +42,12 @@ export default function TraitsDisplay({ traits, championsMap, traitsMap, page }:
 
   return (
     <>
-      <PageMenu page={page} filterType={filterType} />
-      <TraitList traits={filteredTraits} championsMap={championsMap} traitsMap={traitsMap} />
+      <PageMenu page={page} filterType={filterType} setNumber={setNumber} />
+      <TraitList
+        traits={filteredTraits}
+        championsMap={championsMap}
+        traitsMap={traitsMap}
+      />
     </>
   );
 }

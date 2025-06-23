@@ -11,9 +11,7 @@ import {
 } from "@/lib/types";
 
 import keyBy from "lodash/keyBy";
-import TierListDisplay from "@/components/comps/TierListDisplay";
-import Title from "@/components/Title";
-import { Suspense } from "react";
+import CompPost from "@/components/comps/CompPost";
 
 export async function generateMetadata({ params }: TierDetailPageProps) {
   const { compSlug } = await params;
@@ -43,7 +41,9 @@ interface TierDetailPageProps {
   params: Promise<{ compSlug: string }>;
 }
 
-export default async function TierDetailRevivalPage({ params }: TierDetailPageProps) {
+export default async function TierDetailRevivalPage({
+  params,
+}: TierDetailPageProps) {
   const { compSlug } = await params;
 
   const [guidesData, dataChampions, dataTraits, dataItems, dataAugments] =
@@ -76,7 +76,7 @@ export default async function TierDetailRevivalPage({ params }: TierDetailPagePr
 
   const guide = guidesData.guides.find((g) => g.compSlug === compSlug);
   if (!guide) {
-    console.log(guide)
+    console.log(guide);
     return notFound();
   }
 
@@ -85,29 +85,19 @@ export default async function TierDetailRevivalPage({ params }: TierDetailPagePr
     typeof dataChampions.set === "number"
       ? dataChampions.set
       : parseFloat(dataChampions.set as string) || 0;
-  const patch = dataChampions.version;
 
   const traitsMap = keyBy(dataTraits.data, "apiName");
   const itemsMap = keyBy(dataItems.data, "apiName");
   const augmentsMap = keyBy(dataAugments.data, "apiName");
 
-  const guides: Guide[] = guidesData.guides || [];
-
   return (
-    <>
-      <Title page="tierlist-revival" set={setNumber} patch={patch} />
-      <Suspense fallback={<div>Đang tải dữ liệu...</div>}>
-        <TierListDisplay
-          guides={guides}
-          championsMap={championsMap}
-          itemsMap={itemsMap}
-          augmentsMap={augmentsMap}
-          traitsMap={traitsMap}
-          setNumber={setNumber}
-          selectedGuide={guide}
-          page="tierlist-revival"
-        />
-      </Suspense>
-    </>
+    <CompPost
+      selectedGuide={guide}
+      championsMap={championsMap}
+      traitsMap={traitsMap}
+      itemsMap={itemsMap}
+      augmentsMap={augmentsMap}
+      setNumber={setNumber}
+    />
   );
 }

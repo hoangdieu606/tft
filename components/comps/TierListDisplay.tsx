@@ -1,8 +1,7 @@
 "use client";
 
-import { useSearchParams } from "next/navigation";
-import { useEffect } from "react";
 import PageMenu from "@/components/PageMenu";
+import TierSection from "./TierSection";
 import {
   dataMapping,
   DataMappingKeys,
@@ -10,32 +9,24 @@ import {
   DataPageKeys,
 } from "@/lib/dataFilter";
 
-import { Guide, Champion, Trait, Augment, Item, TierGroup } from "@/lib/types";
-import TierSection from "./TierSection";
-
-// Add this export to ensure proper static generation
-export const dynamic = "force-static";
-export const dynamicParams = true; // Allow dynamic params not in generateStaticParams
+import { useSearchParams } from "next/navigation";
+import { Guide, Champion, Augment, Item, TierGroup } from "@/lib/types";
 
 interface TierListDisplayProps {
   guides: Guide[];
   championsMap: Record<string, Champion>;
   itemsMap: Record<string, Item>;
   augmentsMap: Record<string, Augment>;
-  traitsMap?: Record<string, Trait>;
-  setNumber?: number;
-  selectedGuide?: Guide;
   page: DataPageKeys;
+  setNumber: number;
 }
 export default function TierListDisplay({
   guides,
   championsMap,
   augmentsMap,
   itemsMap,
-  traitsMap,
-  setNumber,
-  selectedGuide,
   page,
+  setNumber
 }: TierListDisplayProps) {
   const searchParams = useSearchParams();
   const filterType = searchParams.get("type") ?? "Show All";
@@ -58,22 +49,9 @@ export default function TierListDisplay({
     { S: [], A: [], B: [], C: [], X: [] }
   );
 
-  // Tự động cuộn tới tier của selectedGuide khi trang tải
-  useEffect(() => {
-    if (selectedGuide?.tier) {
-      const tierElement = document.getElementById(`tier-${selectedGuide.tier}`);
-      if (tierElement) {
-        tierElement.scrollIntoView({
-          behavior: "smooth",
-          block: "start",
-        });
-      }
-    }
-  }, [selectedGuide]);
-
   return (
     <>
-      <PageMenu page={page} filterType={filterType} />
+      <PageMenu page={page} filterType={filterType} setNumber={setNumber} />
       <div className="flex flex-col gap-5" role="navigation">
         {(["S", "A", "B", "C", "X"] as const).map(
           (tier) =>
@@ -85,10 +63,6 @@ export default function TierListDisplay({
                 championsMap={championsMap}
                 itemsMap={itemsMap}
                 augmentsMap={augmentsMap}
-                traitsMap={traitsMap}
-                setNumber={setNumber}
-                selectedGuide={selectedGuide}
-                filterType={filterType}
                 page={page}
               />
             )

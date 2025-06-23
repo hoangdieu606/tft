@@ -17,9 +17,10 @@ import keyBy from "lodash/keyBy";
 interface ItemsDisplayProps {
   items: Item[];
   page: DataPageKeys;
+  setNumber: number;
 }
 
-export default function ItemsDisplay({ items, page }: ItemsDisplayProps) {
+export default function ItemsDisplay({ items, page, setNumber }: ItemsDisplayProps) {
   const searchParams = useSearchParams();
   const filterType = searchParams.get("type") ?? "Show All";
 
@@ -36,7 +37,7 @@ export default function ItemsDisplay({ items, page }: ItemsDisplayProps) {
 
   return (
     <>
-      <PageMenu page={page} filterType={filterType} />
+      <PageMenu page={page} filterType={filterType} setNumber={setNumber} />
       {/* Truyền cả danh sách đã lọc và danh sách đầy đủ */}
       <ItemsList items={filteredItems} itemsMap={itemsMap} />
     </>

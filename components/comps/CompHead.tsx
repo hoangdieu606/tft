@@ -15,7 +15,6 @@ interface CompHeadProps {
   itemsMap: Record<string, Item>;
   augmentsMap: Record<string, Augment>;
   setNumber: number;
-  filterType: string;
 }
 export default function CompHead({
   guide,
@@ -24,7 +23,6 @@ export default function CompHead({
   itemsMap,
   augmentsMap,
   setNumber,
-  filterType,
 }: CompHeadProps) {
   const {
     mainChampion,
@@ -46,7 +44,7 @@ export default function CompHead({
   const nameAugment = augmentsMap[mainAugment?.apiName]?.name;
 
   return (
-    <div className="flex flex-col gap-8 sm:flex-row md:border-2 md:border-green-900 md:px-8 py-8 md:py-6 relative">
+    <div className={`tier-${tier} flex flex-col gap-8 sm:flex-row md:border-2 md:border-green-900 md:px-8 py-8 md:py-6 relative`}>
       <div className="flex flex-col gap-3 justify-center items-center font-semibold sm:w-1/2">
         <div className="absolute w-[400px] h-[450px] bg-[image:radial-gradient(ellipse_at_top_left,var(--tier-gradient)_400px)] pointer-events-none z-0 top-0 left-0" />
         <div className="w-[150px] h-[150px] relative flex [filter:drop-shadow(var(--tier-bg)_0px_0px_10px)]">
@@ -169,7 +167,6 @@ export default function CompHead({
           finalComp={finalComp}
           championsMap={championsMap}
           setNumber={setNumber}
-          filterType={filterType}
         />
       </div>
     </div>

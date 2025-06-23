@@ -37,14 +37,21 @@ export default async function TierAugments() {
 
   const augments: Augment[] = dataAugments.data || [];
 
-  const set = dataAugments.set;
+  const set =
+    typeof dataAugments.set === "number"
+      ? dataAugments.set
+      : parseFloat(dataAugments.set as string) || 0;
   const patch = dataAugments.version;
 
   return (
     <>
       <Title page="tierlist-augments" set={set} patch={patch} />
       <Suspense fallback={<div>Đang tải dữ liệu...</div>}>
-        <TierAugmentsDisplay augments={augments} page="tierlist-augments" />
+        <TierAugmentsDisplay
+          augments={augments}
+          page="tierlist-augments"
+          setNumber={set}
+        />
       </Suspense>
     </>
   );

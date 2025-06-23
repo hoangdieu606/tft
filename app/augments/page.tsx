@@ -38,11 +38,15 @@ export default async function AugsPage() {
   }
 
   const augments = mainData.data || [];
+  const set =
+    typeof mainData.set === "number"
+      ? mainData.set
+      : parseFloat(mainData.set as string) || 0;
   return (
     <>
-      <Title page="augments" set={mainData.set} patch={mainData.version} />
+      <Title page="augments" set={set} patch={mainData.version} />
       <Suspense fallback={<div>Đang tải dữ liệu...</div>}>
-        <AugmentsDisplay augments={augments} page="augments" />
+        <AugmentsDisplay augments={augments} page="augments" setNumber={set} />
       </Suspense>
     </>
   );

@@ -4,15 +4,18 @@ import { useCallback } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import Dropdown from "./Dropdown";
 import { dataFilter, DataPageKeys } from "@/lib/dataFilter";
-import Link from "next/link";
-import clsx from "clsx";
 
 interface Props {
   page: DataPageKeys;
   filterType: string;
+  setNumber: number;
 }
 
-export default function PageMenu({ page, filterType = "Show All" }: Props) {
+export default function PageMenu({
+  page,
+  filterType = "Show All",
+  setNumber,
+}: Props) {
   const { linkList, filterList } = dataFilter(page);
   const router = useRouter();
   const params = useSearchParams();
@@ -51,8 +54,18 @@ export default function PageMenu({ page, filterType = "Show All" }: Props) {
       ? pageSet + "-revival"
       : pageSet;
 
+  const setOptions = [
+    {
+      text: `Set 14`,
+      href: pageSet,
+    },
+    {
+      text: "Set 10",
+      href: pageRevival,
+    },
+  ];
   return (
-    <div className="grid grid-cols-2 gap-4 md:grid-cols-3">
+    <div className="grid grid-cols-3 gap-4">
       <div className="flex">
         <Dropdown
           label={mapping[page]}
@@ -64,6 +77,9 @@ export default function PageMenu({ page, filterType = "Show All" }: Props) {
           type="link"
         />
       </div>
+      <div className="flex justify-center">
+        <Dropdown label={`Set ${setNumber}`} options={setOptions} type="link" />
+      </div>
       <div className="flex justify-end">
         <Dropdown
           label={filterType}
@@ -74,27 +90,6 @@ export default function PageMenu({ page, filterType = "Show All" }: Props) {
           selectedOption={filterType}
           type="filter"
         />
-      </div>
-
-      <div className="col-span-2 md:col-start-2 md:col-end-3 md:row-start-1 flex items-center gap-4 justify-end md:justify-center uppercase">
-        <Link
-          className={clsx(
-            "flex items-center bg-[linear-gradient(90deg,_#657FFF,_#906EFF)] h-7 px-2 active:bg-purple-900 rounded-[3px]",
-            pageSet === page ? "opacity-100" : "opacity-50"
-          )}
-          href={`/${pageSet}`}
-        >
-          Set 14
-        </Link>
-        <Link
-          className={clsx(
-            "flex items-center bg-[#e12445] h-7 px-2 active:bg-rose-900 rounded-[3px]",
-            pageRevival === page ? "opacity-100" : "opacity-50"
-          )}
-          href={`/${pageRevival}`}
-        >
-          Revival
-        </Link>
       </div>
     </div>
   );

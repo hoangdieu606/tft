@@ -1,11 +1,11 @@
-import { Champion, Item, Augment, Trait, Guide } from "@/lib/types";
+import parse from "html-react-parser";
 import CompHead from "@/components/comps/CompHead";
-import HexagonIcons from "@/components/comps/HexagonIcons";
 import Hexagon from "@/components/comps/Hexagon";
 import IconTooltip from "@/components/IconTooltip";
 import ItemCard from "@/components/items/ItemCard";
 import ChessBoard from "@/components/comps/ChessBoard";
-import parse from "html-react-parser";
+import HexagonIcons from "@/components/comps/HexagonIcons";
+import { Champion, Item, Augment, Trait, Guide } from "@/lib/types";
 
 interface CompPostProps {
   selectedGuide: Guide;
@@ -14,7 +14,6 @@ interface CompPostProps {
   itemsMap: Record<string, Item>;
   augmentsMap: Record<string, Augment>;
   setNumber: number;
-  filterType: string;
 }
 export default function CompPost({
   selectedGuide,
@@ -23,7 +22,6 @@ export default function CompPost({
   itemsMap,
   augmentsMap,
   setNumber,
-  filterType,
 }: CompPostProps) {
   const { finalComp, earlyComp, altBuilds, carousel, tips } = selectedGuide;
   return (
@@ -35,14 +33,13 @@ export default function CompPost({
         itemsMap={itemsMap}
         augmentsMap={augmentsMap}
         setNumber={setNumber}
-        filterType={filterType}
       />
       <div className="flex flex-col border-t-2 border-t-green-900 md:border-2 md:border-green-900 pt-8 pb-10 gap-8 -mt-[2px]">
         <h2 className="uppercase text-center">Đội hình hoàn thiện</h2>
         <div className="flex flex-wrap justify-center items-center gap-6">
-          {finalComp.map((obj) => (
+          {finalComp.map((obj, index) => (
             <HexagonIcons
-              key={obj.boardIndex}
+              key={index}
               championSize={100}
               itemSize={30}
               apiName={obj.apiName}
@@ -59,9 +56,9 @@ export default function CompPost({
       <div className="flex flex-col border-t-2 border-t-green-900 md:border-2 md:border-green-900 pt-8 pb-10 gap-8 -mt-[2px]">
         <h2 className="uppercase text-center">Đội hình đầu trận</h2>
         <div className="flex flex-wrap justify-center items-center gap-4">
-          {earlyComp.map((obj) => (
+          {earlyComp.map((obj, index) => (
             <HexagonIcons
-              key={obj.apiName}
+              key={index}
               championSize={72}
               itemSize={24}
               apiName={obj.apiName}
@@ -78,9 +75,9 @@ export default function CompPost({
       <div className="flex flex-col border-t-2 border-t-green-900 md:border-2 md:border-green-900 py-8 gap-8 -mt-[2px]">
         <h2 className="uppercase text-center">Ưu tiên trang bị</h2>
         <div className="flex flex-wrap justify-center items-center gap-4">
-          {carousel.map((obj) => (
+          {carousel.map((obj, index) => (
             <IconTooltip
-              key={obj.apiName}
+              key={index}
               tooltipContent={
                 <ItemCard item={itemsMap[obj.apiName]} itemsMap={itemsMap} />
               }

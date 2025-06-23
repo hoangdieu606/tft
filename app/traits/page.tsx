@@ -47,16 +47,21 @@ export default async function TraitsPage() {
   const traits = mainData.data || [];
   const traitsMap = keyBy(traits, "apiName");
   const championsMap = keyBy(dataChampions.data, "apiName");
+  const setNumber =
+    typeof mainData.set === "number"
+      ? mainData.set
+      : parseFloat(mainData.set as string) || 0;
 
   return (
     <>
-      <Title page="traits" set={mainData.set} patch={mainData.version} />
+      <Title page="traits" set={setNumber} patch={mainData.version} />
       <Suspense fallback={<div>Đang tải dữ liệu...</div>}>
         <TraitsDisplay
           traits={traits}
           championsMap={championsMap}
           traitsMap={traitsMap}
           page="traits"
+          setNumber={setNumber}
         />
       </Suspense>
     </>

@@ -40,7 +40,10 @@ export default async function TierItems() {
 
   const itemsMap = keyBy(items, "apiName");
 
-  const set = dataItems.set;
+  const set =
+    typeof dataItems.set === "number"
+      ? dataItems.set
+      : parseFloat(dataItems.set as string) || 0;
   const patch = dataItems.version;
 
   return (
@@ -51,6 +54,7 @@ export default async function TierItems() {
           items={items}
           itemsMap={itemsMap}
           page="tierlist-items"
+          setNumber={set}
         />
       </Suspense>
     </>

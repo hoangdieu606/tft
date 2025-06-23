@@ -47,16 +47,21 @@ export default async function ChampionsRevivalPage() {
   const champions = dataChampions.data || [];
   const traits = dataTraits.data || [];
   const traitsMap = keyBy(traits, "apiName");
+  const setNumber =
+    typeof dataChampions.set === "number"
+      ? dataChampions.set
+      : parseFloat(dataChampions.set as string) || 0;
 
   return (
     <>
-      <Title
-        page="champions"
-        set={dataChampions.set}
-        patch={dataChampions.version}
-      />
+      <Title page="champions" set={setNumber} patch={dataChampions.version} />
       <Suspense fallback={<div>Đang tải dữ liệu...</div>}>
-        <ChampionsDisplay page="champions-revival" champions={champions} traitsMap={traitsMap} />
+        <ChampionsDisplay
+          page="champions-revival"
+          champions={champions}
+          traitsMap={traitsMap}
+          setNumber={setNumber}
+        />
       </Suspense>
     </>
   );

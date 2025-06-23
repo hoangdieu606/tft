@@ -60,7 +60,10 @@ export default async function TierListRevivalPage() {
   const itemsMap = keyBy(items, "apiName");
   const augmentsMap = keyBy(augments, "apiName");
 
-  const set = dataChampions.set;
+  const set =
+    typeof dataChampions.set === "number"
+      ? dataChampions.set
+      : parseFloat(dataChampions.set as string) || 0;
   const patch = dataChampions.version;
 
   return (
@@ -73,6 +76,7 @@ export default async function TierListRevivalPage() {
           itemsMap={itemsMap}
           augmentsMap={augmentsMap}
           page="tierlist-revival"
+          setNumber={10}
         />
       </Suspense>
     </>

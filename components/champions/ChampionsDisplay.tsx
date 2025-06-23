@@ -15,12 +15,14 @@ interface ChampionsDisplayProps {
   champions: Champion[];
   traitsMap: Record<string, Trait>;
   page: DataPageKeys;
+  setNumber: number;
 }
 
 export default function ChampionsDisplay({
   champions,
   traitsMap,
   page,
+  setNumber
 }: ChampionsDisplayProps) {
   const searchParams = useSearchParams();
   const filterType = searchParams.get("type") ?? "Show All";
@@ -37,7 +39,7 @@ export default function ChampionsDisplay({
 
   return (
     <>
-      <PageMenu page={page} filterType={filterType} />
+      <PageMenu page={page} filterType={filterType} setNumber={setNumber} />
       <ChampionList champions={filteredChampions} traitsMap={traitsMap} />
     </>
   );

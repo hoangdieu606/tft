@@ -9,24 +9,21 @@ import {
   WrenchScrewdriverIcon,
 } from "@heroicons/react/16/solid";
 import { FinalComp, Champion } from "@/lib/types";
-import { useRouter, usePathname } from "next/navigation";
+import { useRouter } from "next/navigation";
 import { toast } from "react-toastify";
-import Link from "next/link";
 
 interface CompHeadCoppyProps {
   finalComp: FinalComp[];
   championsMap: Record<string, Champion>;
   setNumber: number;
-  filterType: string;
+  filterType?: string;
 }
 export default function CompHeadCoppy({
   finalComp,
   championsMap,
   setNumber,
-  filterType,
 }: CompHeadCoppyProps) {
   const router = useRouter();
-  const pathname = usePathname();
 
   // handleCopyToClipboard
   const handleCopyToClipboard = async (
@@ -66,13 +63,8 @@ export default function CompHeadCoppy({
   const handleDirect = () => {
     router.push("/builder");
   };
-  const createHref = () => {
-    const firstSegment = "/" + pathname.split("/")[1];
-
-    if (filterType && filterType !== "Show All") {
-      return `${firstSegment}?type=${encodeURIComponent(filterType)}`;
-    }
-    return firstSegment;
+  const handleGoBack = () => {
+    router.back(); // Sử dụng phương thức .back() của router
   };
 
   return (
@@ -125,12 +117,12 @@ export default function CompHeadCoppy({
           </MenuItem>
         </MenuItems>
       </Menu>
-      <Link
-        href={createHref()}
-        className="bg-green-500 w-full px-4 py-[2px] rounded-full hover:bg-green-700 data-focus:bg-green-700"
+      <button
+        onClick={handleGoBack}
+        className="bg-green-500 w-full px-4 py-[2px] rounded-full hover:bg-green-700 data-focus:bg-green-700 cursor-pointer"
       >
         <XMarkIcon className="size-4 fill-black" />
-      </Link>
+      </button>
     </div>
   );
 }

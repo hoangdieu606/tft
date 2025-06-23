@@ -9,11 +9,8 @@ import {
   GenericDataResponse,
   GuidesDataResponse,
 } from "@/lib/types";
-
 import keyBy from "lodash/keyBy";
-import TierListDisplay from "@/components/comps/TierListDisplay";
-import Title from "@/components/Title";
-import { Suspense } from "react";
+import CompPost from "@/components/comps/CompPost";
 
 export async function generateMetadata({ params }: TierDetailPageProps) {
   const { compSlug } = await params;
@@ -30,14 +27,16 @@ export async function generateMetadata({ params }: TierDetailPageProps) {
 
 export async function generateStaticParams() {
   try {
-    const guidesData = (await DataFetcher("guides")) as GuidesDataResponse<Guide> | null;
+    const guidesData = (await DataFetcher(
+      "guides"
+    )) as GuidesDataResponse<Guide> | null;
     if (!guidesData || !guidesData.guides) {
       console.error("Failed to fetch guides data for generateStaticParams");
       return [];
     }
     console.log("Generated compSlugs:", guidesData.guides.length);
     return guidesData.guides.map((guide) => ({
-      compSlug: guide.compSlug, 
+      compSlug: guide.compSlug,
     }));
   } catch (error) {
     console.error("Error in generateStaticParams:", error);
@@ -82,29 +81,19 @@ export default async function TierDetailPage({ params }: TierDetailPageProps) {
     typeof dataChampions.set === "number"
       ? dataChampions.set
       : parseFloat(dataChampions.set as string) || 0;
-  const patch = dataChampions.version;
 
   const traitsMap = keyBy(dataTraits.data, "apiName");
   const itemsMap = keyBy(dataItems.data, "apiName");
   const augmentsMap = keyBy(dataAugments.data, "apiName");
 
-  const guides: Guide[] = guidesData.guides || [];
-
   return (
-    <>
-      <Title page="tierlist" set={setNumber} patch={patch} />
-      <Suspense fallback={<div>Đang tải dữ liệu...</div>}>
-        <TierListDisplay
-          guides={guides}
-          championsMap={championsMap}
-          itemsMap={itemsMap}
-          augmentsMap={augmentsMap}
-          traitsMap={traitsMap}
-          setNumber={setNumber}
-          selectedGuide={guide}
-          page="tierlist"
-        />
-      </Suspense>
-    </>
+    <CompPost
+      selectedGuide={guide}
+      championsMap={championsMap}
+      traitsMap={traitsMap}
+      itemsMap={itemsMap}
+      augmentsMap={augmentsMap}
+      setNumber={setNumber}
+    />
   );
 }

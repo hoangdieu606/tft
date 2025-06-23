@@ -1,9 +1,8 @@
-import Image from "next/image";
-import { Champion, Item, Augment, Trait, Guide } from "@/lib/types";
-import TierItem from "@/components/comps/TierItem";
-import CompPost from "./CompPost";
 import clsx from "clsx";
+import Image from "next/image";
+import TierItem from "@/components/comps/TierItem";
 import { DataPageKeys } from "@/lib/dataFilter";
+import { Champion, Item, Augment, Guide } from "@/lib/types";
 
 // Component cho mỗi tier
 interface TierSectionProps {
@@ -12,10 +11,6 @@ interface TierSectionProps {
   championsMap: Record<string, Champion>;
   itemsMap: Record<string, Item>;
   augmentsMap: Record<string, Augment>;
-  traitsMap?: Record<string, Trait>;
-  setNumber?: number;
-  selectedGuide?: Guide;
-  filterType: string;
   page: DataPageKeys;
 }
 export default function TierSection({
@@ -24,17 +19,10 @@ export default function TierSection({
   championsMap,
   itemsMap,
   augmentsMap,
-  traitsMap,
-  setNumber,
-  selectedGuide,
-  filterType,
-  page
+  page,
 }: TierSectionProps) {
   return (
-    <div
-      id={`tier-${tier}`}
-      className={`tier-${tier} flex flex-col gap-2.5 mt-10 scroll-mt-15`}
-    >
+    <div className={`tier-${tier} flex flex-col gap-2.5 mt-10 scroll-mt-15`}>
       <div className="flex flex-col items-center gap-3 lg:flex-row">
         <div className="w-full h-14 flex relative bg-[image:var(--tier-image)] lg:w-[130px] lg:h-[130px]">
           <Image
@@ -73,11 +61,8 @@ export default function TierSection({
           )}
           <div
             className={clsx(
-              "p-4 gap-2.5 justify-items-center",
-              selectedGuide && selectedGuide.tier === tier
-                ? "flex flex-nowrap overflow-x-auto md:grid md:grid-cols-[repeat(auto-fill,minmax(90px,1fr))]"
-                : "grid grid-cols-[repeat(auto-fill,minmax(90px,1fr))]",
-                tier === "X" && "pt-8"
+              "p-4 gap-2.5 justify-items-center grid grid-cols-[repeat(auto-fill,minmax(90px,1fr))]",
+              tier === "X" && "pt-8"
             )}
           >
             {guides.map((guide, id) => (
@@ -87,27 +72,12 @@ export default function TierSection({
                 championsMap={championsMap}
                 itemsMap={itemsMap}
                 augmentsMap={augmentsMap}
-                filterType={filterType}
                 page={page}
               />
             ))}
           </div>
         </div>
       </div>
-      {selectedGuide &&
-        traitsMap &&
-        setNumber &&
-        selectedGuide.tier === tier && (
-          <CompPost
-            selectedGuide={selectedGuide}
-            championsMap={championsMap}
-            itemsMap={itemsMap}
-            traitsMap={traitsMap}
-            augmentsMap={augmentsMap}
-            setNumber={setNumber}
-            filterType={filterType}
-          />
-        )}
     </div>
   );
 }
