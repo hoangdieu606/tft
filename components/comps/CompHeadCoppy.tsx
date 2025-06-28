@@ -1,5 +1,4 @@
 "use client";
-import padEnd from "lodash/padEnd";
 import { Menu, MenuButton, MenuItem, MenuItems } from "@headlessui/react";
 import {
   EllipsisHorizontalIcon,
@@ -8,59 +7,52 @@ import {
   LinkIcon,
   WrenchScrewdriverIcon,
 } from "@heroicons/react/16/solid";
-import { FinalComp, Champion } from "@/lib/types";
+import { FinalComp, Champion, Carousel, Augment } from "@/lib/types";
 import { useRouter } from "next/navigation";
-import { toast } from "react-toastify";
+import { copyToClipboard, teamCode } from "@/lib/tools";
 
 interface CompHeadCoppyProps {
   finalComp: FinalComp[];
+  augments: Carousel[];
   championsMap: Record<string, Champion>;
+  augmentsMap: Record<string, Augment>;
   setNumber: number;
   filterType?: string;
 }
 export default function CompHeadCoppy({
   finalComp,
+  augments,
   championsMap,
+  augmentsMap,
   setNumber,
 }: CompHeadCoppyProps) {
   const router = useRouter();
 
-  // handleCopyToClipboard
-  const handleCopyToClipboard = async (
-    textToCopy: string,
-    successMessage: string
-  ) => {
-    try {
-      await navigator.clipboard.writeText(textToCopy);
-      toast.success(successMessage);
-    } catch (err) {
-      console.error("Failed to copy:", err);
-      toast.error("Failed to copy");
-    }
-  };
-
   // handleCopyTeamCode
   const handleCopyTeamCode = () => {
-    let hexIndexSring = "02";
-    finalComp.forEach((champ) => {
-      const hexIndex = championsMap[champ.apiName]?.hexIndex;
-      if (hexIndex) {
-        hexIndexSring += hexIndex;
-      } else {
-        console.warn(`hexIndex not found for ${champ.apiName}`);
-      }
-    });
-    const fullCode = `${padEnd(hexIndexSring, 32, "0")}TFTSet${setNumber}`;
-    handleCopyToClipboard(fullCode, "Team code copied!");
+    const fullCode = teamCode(finalComp, championsMap, setNumber);
+    copyToClipboard(fullCode, "Team code copied!");
   };
 
   // handleCopyLink
   const handleCopyLink = () => {
-    handleCopyToClipboard(window.location.href, "Link copied!");
+    copyToClipboard(window.location.href, "Link copied!");
   };
 
   // handleDirect
   const handleDirect = () => {
+    // Lưu finalComp vào localStorage để truyền sang trang builder
+    // Chuyển đổi Carousel[] thành Augment[]
+    const selectedAugments = augments
+      ? augments
+          .map((carousel) => augmentsMap[carousel.apiName])
+          .filter(Boolean) // Loại bỏ undefined values
+      : [];
+      
+    localStorage.setItem("finalComp", JSON.stringify(finalComp));
+    localStorage.setItem("augments", JSON.stringify(selectedAugments));
+
+    // Điều hướng đến trang builder
     router.push("/builder");
   };
   const handleGoBack = () => {

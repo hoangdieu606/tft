@@ -1,0 +1,100 @@
+import Image from "next/image";
+import { Champion } from "@/lib/types";
+import { useDraggable } from "@dnd-kit/core";
+import { CSS } from "@dnd-kit/utilities";
+import clsx from "clsx";
+import { memo } from "react";
+
+
+function DraggableChampion({
+  champion,
+  onChampionClick,
+}: {
+  champion: Champion;
+  onChampionClick?: (champion: Champion) => void;
+}) {
+  const { attributes, listeners, setNodeRef, transform, isDragging } =
+    useDraggable({
+      id: champion.apiName,
+      data: {
+        from: "list",
+        championApi: champion.apiName,
+      },
+    });
+
+  const style = {
+    transform: CSS.Translate.toString(transform),
+  };
+
+  return (
+    <div
+      className={`champ-cost-${champion.cost} group flex touch-none cursor-grab flex-col items-center rounded-md p-1 transition-colors hover:bg-gray-700/70 active:bg-gray-700/50 relative`}
+      title={champion.name}
+    >
+      <div
+        ref={setNodeRef}
+        {...listeners}
+        {...attributes}
+        style={style}
+        onClick={() => onChampionClick && onChampionClick(champion)}
+        className="absolute inset-0 z-30"
+      ></div>
+      <Image
+        src={champion.icon}
+        alt={champion.name}
+        width={56}
+        height={56}
+        className={clsx(
+          "champ-border h-auto w-11 rounded-md border-2 md:w-14",
+          isDragging && "opacity-50"
+        )}
+      />
+      <span className="mt-1 truncate text-center text-xs text-white group-hover:text-blue-300">
+        {champion.name}
+      </span>
+    </div>
+  );
+}
+
+function BuilderChampions({
+  champions,
+  onChampionClick,
+  onFilterClick,
+  filter,
+}: {
+  champions: Champion[];
+  onChampionClick?: (champion: Champion) => void;
+  onFilterClick: (type: string) => void;
+  filter: string;
+}) {
+  return (
+    <div className="px-1 md:px-2">
+      <div className="my-2 flex flex-wrap gap-1">
+        {["All", "1 cost", "2 cost", "3 cost", "4 cost", "5 cost"].map(
+          (label) => (
+            <button
+              key={label}
+              onClick={() => onFilterClick(label)}
+              className={clsx(
+                "px-2 py-1 rounded-full text-[10px] sm:text-xs font-semibold hover:bg-green-500 transition-colors uppercase",
+                filter === label && "bg-green-600 text-white shadow"
+              )}
+            >
+              {label}
+            </button>
+          )
+        )}
+      </div>
+      <div className="grid grid-cols-[repeat(auto-fill,minmax(44px,1fr))] md:grid-cols-[repeat(auto-fill,minmax(56px,1fr))] md:gap-1 pr-6 md:pr-0  max-h-[300px] overflow-y-auto">
+        {champions.map((champion) => (
+          <DraggableChampion
+            key={champion.apiName}
+            champion={champion}
+            onChampionClick={onChampionClick}
+          />
+        ))}
+      </div>
+    </div>
+  );
+}
+export default memo(BuilderChampions)

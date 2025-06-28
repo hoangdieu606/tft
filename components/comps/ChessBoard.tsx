@@ -44,7 +44,6 @@ export default function ChessBoard({
                 itemsMap={itemsMap}
                 traitsMap={traitsMap}
                 stars={comp.stars}
-                vMin="12vmin"
               />
             )}
           </div>

@@ -44,7 +44,7 @@ const SubItem = ({ iconSrc, name, isItem = false }: SubItemProps) => {
   if (!iconSrc || !name) return null;
 
   return (
-    <div className="flex absolute top-[70px] left-2/4 -translate-x-1/2 m-auto">
+    <div className="flex w-[27px] h-[27px] absolute top-[70px] left-2/4 -translate-x-1/2 m-auto">
       <Hexagon
         iconSize={27}
         imageSrc={iconSrc}
@@ -79,7 +79,7 @@ export default function TierItem({
     >
       <TierBadge tier={tier} tierAugment={tierAugment} />
 
-      <div className="flex relative w-[90px]">
+      <div className="flex relative w-[90px] h-[90px]">
         <Hexagon
           iconSize={90}
           imageSrc={iconChamp}

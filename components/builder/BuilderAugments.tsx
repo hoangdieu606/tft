@@ -1,0 +1,121 @@
+import { Augment } from "@/lib/types";
+import Image from "next/image";
+import clsx from "clsx";
+
+interface BuilderAugmentsProps {
+  selectedAugments: Augment[];
+  listAugments: Augment[];
+  onAugmentClick: (augment: Augment) => void;
+  onFilterClick: (type: string) => void;
+  filter: string;
+  onActionButton: (action: string) => void;
+}
+export default function BuilderAugments({
+  selectedAugments,
+  listAugments,
+  onAugmentClick,
+  onFilterClick,
+  filter,
+  onActionButton,
+}: BuilderAugmentsProps) {
+  const selectedAugsLen = selectedAugments.length;
+
+  return (
+    <div className="fixed inset-0 top-11 max-w-5xl m-auto z-50 p-2 md:p-4 bg-gray-800">
+      <div className="flex flex-col gap-4">
+        <div className="flex justify-between">
+          <h3 className="text-lg font-bold">
+            <span className="mr-1">Select Augments</span>
+            <span className="text-green-600">{selectedAugsLen}</span>
+            <span className={clsx(selectedAugsLen === 8 && "text-green-600")}>
+              -8
+            </span>
+          </h3>
+          <div className="flex gap-2">
+            <button
+              className="px-4 rounded-full text-xs font-semibold bg-green-600 text-white shadow"
+              onClick={() => onActionButton("clear")}
+            >
+              Clear
+            </button>
+            <button
+              className="px-4 rounded-full text-xs font-semibold bg-green-600 text-white shadow"
+              onClick={() => onActionButton("ok")}
+            >
+              OK
+            </button>
+          </div>
+        </div>
+        <div
+          className={clsx(
+            "bg-[#0b141e] rounded-4xl min-h-18 md:min-h-20 w-full p-4",
+            selectedAugsLen > 0 && "grid grid-cols-[repeat(8,_1fr)]",
+            selectedAugsLen === 8 && "bg-green-700"
+          )}
+        >
+          {selectedAugsLen > 0 ? (
+            selectedAugments.map((aug, index) => (
+              <Image
+                key={index}
+                src={aug.icon}
+                width={44}
+                height={44}
+                alt={aug.name}
+                className="cursor-pointer"
+                onClick={() => onAugmentClick(aug)}
+              />
+            ))
+          ) : (
+            <div className="text-xs">
+              Click vào augment trong danh sách để thêm vào đây, click lần nữa
+              để xoá. Click Clear để làm sạch, OK để thoát.
+            </div>
+          )}
+        </div>
+        <div className=" flex flex-col gap-4 p-2 md-p4">
+          <div className="flex gap-1">
+            {["All", "prism", "gold", "silver"].map((label) => (
+              <button
+                key={label}
+                onClick={() => onFilterClick(label)}
+                className={clsx(
+                  "px-2 py-1 rounded-full text-xs font-semibold hover:bg-green-500 transition-colors uppercase",
+                  filter === label && "bg-green-600 text-white shadow"
+                )}
+              >
+                {label}
+              </button>
+            ))}
+          </div>
+          <div className="overflow-y-auto rounded-2xl h-screen">
+            <div className="grid grid-cols-[repeat(auto-fill,minmax(44px,1fr))] md:grid-cols-[repeat(auto-fill,minmax(60px,1fr))] gap-2">
+              {listAugments.map((aug) => {
+                const isSelected = selectedAugments.some(
+                  (a) => a.apiName === aug.apiName
+                );
+                return (
+                  <div
+                    key={aug.apiName}
+                    className={clsx(
+                      "text-[10px] text-center cursor-pointer",
+                      isSelected && "border-2 border-green-500 rounded-md"
+                    )}
+                    onClick={() => onAugmentClick(aug)}
+                  >
+                    <Image
+                      src={aug.icon}
+                      width={60}
+                      height={60}
+                      alt={aug.name}
+                    />
+                    <span>{aug.name}</span>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}

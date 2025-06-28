@@ -2,6 +2,7 @@ import Image from "next/image";
 import { FinalComp, Champion, Trait, Item, Augment } from "@/lib/types";
 import IconTooltip from "../IconTooltip";
 import TraitCard from "../traits/TraitCard";
+import clsx from "clsx";
 
 // Định nghĩa kiểu cho kết quả của mỗi trait
 interface TraitResult {
@@ -10,6 +11,7 @@ interface TraitResult {
   icon: string;
   maxTraits: number;
   colors: number;
+  breakpoints: number[];
 }
 
 interface CompHeadTraitsProps {
@@ -18,6 +20,7 @@ interface CompHeadTraitsProps {
   traitsMap: Record<string, Trait>;
   itemsMap: Record<string, Item>;
   augmentsMap: Record<string, Augment>;
+  isBuilder?: boolean;
 }
 
 export default function CompHeadTraits({
@@ -25,14 +28,18 @@ export default function CompHeadTraits({
   championsMap,
   traitsMap,
   itemsMap,
+  isBuilder = false,
 }: CompHeadTraitsProps) {
   // Định nghĩa kiểu cho traitCounts
   const traitCounts: Record<string, number> = {};
+  const processedApiNames: Set<string> = new Set();
 
   finalComp.forEach((comp) => {
     // Tìm tướng trong championsMap
     const champion = championsMap[comp.apiName];
-    if (champion) {
+    if (champion && !processedApiNames.has(comp.apiName)) {
+      // Thêm apiName vào danh sách đã xử lý
+      processedApiNames.add(comp.apiName);
       // Thêm đặc điểm của tướng
       champion.traits?.forEach((traitApi) => {
         const trait = traitsMap[traitApi];
@@ -73,11 +80,13 @@ export default function CompHeadTraits({
         icon: trait.icon,
         maxTraits,
         colors,
+        breakpoints: trait.breakpoints,
       };
     })
     .filter(
-      (trait): trait is TraitResult => trait !== null && trait.colors > 0
-    ); // Loại bỏ đặc điểm null hoặc không hoạt động
+      (trait): trait is TraitResult =>
+        trait !== null && (isBuilder ? true : trait.colors > 0)
+    );
 
   // Bước 3: Sắp xếp theo colors giảm dần, nếu colors bằng nhau thì theo maxTraits giảm dần
   result.sort((a, b) => {
@@ -86,10 +95,61 @@ export default function CompHeadTraits({
     }
     return b.maxTraits - a.maxTraits; // Nếu colors bằng nhau, sắp xếp theo maxTraits giảm dần
   });
-  
+  const styleColor: { [key: string]: string } = {
+    0: "bg-gray-800",
+    1: "bg-[radial-gradient(#884F31ff,_#8F5433ff,_#935635ff,_#8B5132ff,_#935635ff)]",
+    3: "bg-[radial-gradient(#6B717Fff,_#8B919Fff,_#7A808Eff)]",
+    5: "bg-[radial-gradient(#F6A51Cff,_#F6A41Bff,_#F7B23Eff,_#F6A825ff,_#F6A723ff)]",
+    6: "bg-[radial-gradient(#25B6F8ff,_#23BBF8ff,_#6CCCFBff,_#35C3FAff,_#8EC6FBff)]",
+    4: "bg-[radial-gradient(#F6A717ff,_#F45905ff,_#CC3333ff,_#F47706ff,_#F43C07ff)]",
+  };
   // Render kết quả
-  return (
-    <div className="grid grid-cols-5 gap-4">
+  return isBuilder ? (
+    <div className="flex min-h-14 overflow-auto p-2 gap-2 border-2 border-green-900 rounded-sm lg:flex-col lg:overflow-x-hidden lg:w-full lg:h-full">
+      {result.map((trait) => (
+        <IconTooltip
+          key={trait.apiName}
+          tooltipContent={
+            <TraitCard
+              trait={traitsMap[trait.apiName]}
+              championsMap={championsMap}
+            />
+          }
+        >
+          <div className="flex items-center gap-2 w-max">
+            <div className="flex w-8 h-8 md:w-10 md:h-10 relative shrink-0">
+              <Image
+                src={trait.icon}
+                alt={`${trait.name} icon`}
+                width={40}
+                height={40}
+                className=" absolute inset-0 w-[50%] h-auto m-auto z-10"
+              />
+              <span
+                className={clsx(
+                  "absolute inset-0 h-full [clip-path:polygon(50%_0%,_95%_25%,_95%_75%,_50%_100%,_5%_75%,_5%_25%)]",
+                  styleColor[trait.colors ?? 0] || styleColor[0]
+                )}
+              ></span>
+            </div>
+            <div className="flex flex-col text-xs">
+              <div className="flex gap-1 font-extrabold items-center">
+                <span className="text-sm">{trait.maxTraits}</span>
+                <span>-</span>
+                <span>{trait.name}</span>
+              </div>
+              <div className="opacity-50 flex gap-1">
+                {trait.breakpoints.map((num, i) =>
+                  i === 0 ? num : ` - ${num}`
+                )}
+              </div>
+            </div>
+          </div>
+        </IconTooltip>
+      ))}
+    </div>
+  ) : (
+    <div className="grid grid-cols-5 gap-4 items-center">
       {result.map((trait) => (
         <IconTooltip
           key={trait.apiName}

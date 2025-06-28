@@ -7,7 +7,6 @@ interface HexagonProps {
   name: string;
   className?: string;
   classNameImage?: string;
-  vMin?: string;
 }
 
 export default function Hexagon({
@@ -16,35 +15,24 @@ export default function Hexagon({
   name,
   className,
   classNameImage,
-  vMin,
 }: HexagonProps) {
-  const imageDimension = iconSize * 0.8;
-  const vMinDimension = `calc(${vMin} * 0.8)`;
-
   return (
     <div
       className={clsx(
-        "flex justify-center items-center [clip-path:polygon(50%_0%,_95%_25%,_95%_75%,_50%_100%,_5%_75%,_5%_25%)]",
+        "flex justify-center items-center [clip-path:polygon(50%_0%,_95%_25%,_95%_75%,_50%_100%,_5%_75%,_5%_25%)] h-full aspect-square",
         className
       )}
       style={{
-        width: vMin ? vMin : iconSize,
-        height: vMin ? vMin : iconSize,
         background: "var(--border-color-cost, var(--color-green-900))",
       }}
     >
       <Image
         src={imageSrc}
         alt={name}
-        width={imageDimension}
-        height={imageDimension}
-        style={
-          vMin
-            ? { width: vMinDimension, height: vMinDimension }
-            : { width: imageDimension, height: imageDimension }
-        }
+        width={iconSize}
+        height={iconSize}
         className={clsx(
-          "[clip-path:polygon(50%_0%,_95%_25%,_95%_75%,_50%_100%,_5%_75%,_5%_25%)]",
+          "[clip-path:polygon(50%_0%,_95%_25%,_95%_75%,_50%_100%,_5%_75%,_5%_25%)] w-[80%] h-[80%] aspect-square",
           classNameImage
         )}
       />

@@ -38,17 +38,18 @@ export default function CompPost({
         <h2 className="uppercase text-center">Đội hình hoàn thiện</h2>
         <div className="flex flex-wrap justify-center items-center gap-6">
           {finalComp.map((obj, index) => (
-            <HexagonIcons
-              key={index}
-              championSize={100}
-              itemSize={30}
-              apiName={obj.apiName}
-              championsMap={championsMap}
-              items={obj.items}
-              itemsMap={itemsMap}
-              traitsMap={traitsMap}
-              stars={obj.stars}
-            />
+            <div key={index} className="w-25 h-25">
+              <HexagonIcons
+                championSize={100}
+                itemSize={30}
+                apiName={obj.apiName}
+                championsMap={championsMap}
+                items={obj.items}
+                itemsMap={itemsMap}
+                traitsMap={traitsMap}
+                stars={obj.stars}
+              />
+            </div>
           ))}
         </div>
       </div>
@@ -57,17 +58,18 @@ export default function CompPost({
         <h2 className="uppercase text-center">Đội hình đầu trận</h2>
         <div className="flex flex-wrap justify-center items-center gap-4">
           {earlyComp.map((obj, index) => (
-            <HexagonIcons
-              key={index}
-              championSize={72}
-              itemSize={24}
-              apiName={obj.apiName}
-              championsMap={championsMap}
-              items={obj.items}
-              itemsMap={itemsMap}
-              traitsMap={traitsMap}
-              stars={obj.stars}
-            />
+            <div key={index} className="w-18 h-18">
+              <HexagonIcons
+                championSize={72}
+                itemSize={24}
+                apiName={obj.apiName}
+                championsMap={championsMap}
+                items={obj.items}
+                itemsMap={itemsMap}
+                traitsMap={traitsMap}
+                stars={obj.stars}
+              />
+            </div>
           ))}
         </div>
       </div>
@@ -82,11 +84,13 @@ export default function CompPost({
                 <ItemCard item={itemsMap[obj.apiName]} itemsMap={itemsMap} />
               }
             >
-              <Hexagon
-                imageSrc={itemsMap[obj.apiName]?.icon}
-                iconSize={72}
-                name={itemsMap[obj.apiName]?.name}
-              />
+              <div className="w-18 h-18">
+                <Hexagon
+                  imageSrc={itemsMap[obj.apiName]?.icon}
+                  iconSize={72}
+                  name={itemsMap[obj.apiName]?.name}
+                />
+              </div>
             </IconTooltip>
           ))}
         </div>
@@ -97,17 +101,18 @@ export default function CompPost({
           <h2 className="uppercase text-center">Tạo tác nếu có</h2>
           <div className="flex flex-wrap justify-center items-center gap-4">
             {altBuilds.map((obj, index) => (
-              <HexagonIcons
-                key={index}
-                championSize={100}
-                itemSize={30}
-                apiName={obj.apiName}
-                championsMap={championsMap}
-                items={obj.items}
-                itemsMap={itemsMap}
-                traitsMap={traitsMap}
-                stars={obj.stars}
-              />
+              <div key={index} className="w-25 h-25">
+                <HexagonIcons
+                  championSize={100}
+                  itemSize={30}
+                  apiName={obj.apiName}
+                  championsMap={championsMap}
+                  items={obj.items}
+                  itemsMap={itemsMap}
+                  traitsMap={traitsMap}
+                  stars={obj.stars}
+                />
+              </div>
             ))}
           </div>
         </div>

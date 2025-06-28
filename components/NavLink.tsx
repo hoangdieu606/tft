@@ -41,7 +41,7 @@ export const NavLink = ({
     <Link
       href={href}
       className={clsx(
-        "flex w-full h-[50px] justify-center items-center gap-2 text-lg text-white",
+        "flex flex-col w-full h-[50px] justify-center items-center gap-1 text-xs sm:text-sm md:text-lg md:flex-row md:gap-2 text-white",
         {
           "bg-white/10 drop-shadow-[0_0_10px_#ffffff]": isActive,
         },

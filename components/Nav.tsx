@@ -6,7 +6,7 @@ const navLinks = [
   { href: "/", icon: "home", text: "Home" },
   { href: "/champions", icon: "book", text: "SET 14", hideOnMobile: true },
   { href: "/tierlist", icon: "fire", text: "TierList" },
-  { href: "/builder", icon: "wrench", text: "Team Builder", hideOnMobile: true },
+  { href: "/builder", icon: "wrench", text: "Builder" },
 ];
 
 const Nav = () => {

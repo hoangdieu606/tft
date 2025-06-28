@@ -39,7 +39,7 @@ const Submenu = () => {
   return (
     <>
       <button
-        className="flex w-full h-[50px] gap-2 justify-center items-center text-white text-lg cursor-pointer hover:text-blue-300"
+        className="flex flex-col w-full h-[50px] gap-1 justify-center items-center text-white text-xs sm:text-sm md:text-lg md:flex-row md:gap-2 cursor-pointer hover:text-blue-300"
         onClick={toggleMenu}
         aria-expanded={isMenuOpen}
         aria-controls="submenu"

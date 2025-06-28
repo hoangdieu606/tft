@@ -88,7 +88,7 @@ interface EarlyComp {
   items: string[];
   stars: number;
 }
-interface Carousel {
+export interface Carousel {
   apiName: string;
   id: string;
 }
@@ -100,21 +100,21 @@ export interface FinalComp {
 }
 
 export interface Guide {
-  altBuilds: AltBuild[]; 
+  altBuilds: AltBuild[];
   anomaliedChampions: string[];
   anomaliesOverride: Record<string, string | number>;
-  augmentTypes: string[]; 
+  augmentTypes: string[];
   augments: Carousel[];
   augmentsTip: string;
-  carousel: Carousel[]; 
+  carousel: Carousel[];
   collectionId: string;
   collectionName: string;
   compSlug: string;
   created: string;
   difficulty: "EASY" | "MEDIUM" | "HARD";
   displayIndex: number;
-  earlyComp: EarlyComp[]; 
-  finalComp: FinalComp[]; 
+  earlyComp: EarlyComp[];
+  finalComp: FinalComp[];
   id: string;
   isPublic: boolean;
   mainAugment: Record<string, string | number>;
@@ -125,7 +125,7 @@ export interface Guide {
   set: number;
   sticker: number;
   style: string;
-  tier: 'S' | 'A' | 'B' | 'C' | 'X';
+  tier: "S" | "A" | "B" | "C" | "X";
   tips: { stage: string; tip: string }[];
   title: string;
   updated: string; // ISO date string

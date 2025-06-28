@@ -165,7 +165,9 @@ export default function CompHead({
         </div>
         <CompHeadCoppy
           finalComp={finalComp}
+          augments={augments}
           championsMap={championsMap}
+          augmentsMap={augmentsMap}
           setNumber={setNumber}
         />
       </div>
