@@ -21,7 +21,7 @@ export default function BuilderAugments({
   const selectedAugsLen = selectedAugments.length;
 
   return (
-    <div className="fixed inset-0 top-11 max-w-5xl m-auto z-50 p-2 md:p-4 bg-gray-800">
+    <div className="fixed inset-0 top-11 max-w-5xl m-auto z-30 p-2 md:p-4 bg-gray-800">
       <div className="flex flex-col gap-4">
         <div className="flex justify-between">
           <h3 className="text-lg font-bold">
@@ -66,15 +66,15 @@ export default function BuilderAugments({
               />
             ))
           ) : (
-            <div className="text-xs">
-              Click vào augment trong danh sách để thêm vào đây, click lần nữa
-              để xoá. Click Clear để làm sạch, OK để thoát.
+            <div className="text-center text-xs">
+              Click vào Augment trong danh sách để thêm vào đây (tối đa 8), click lần nữa
+              để xoá. Clear để làm sạch, OK để thoát.
             </div>
           )}
         </div>
         <div className=" flex flex-col gap-4 p-2 md-p4">
           <div className="flex gap-1">
-            {["All", "prism", "gold", "silver"].map((label) => (
+            {["silver", "gold", "prism"].map((label) => (
               <button
                 key={label}
                 onClick={() => onFilterClick(label)}
@@ -87,7 +87,7 @@ export default function BuilderAugments({
               </button>
             ))}
           </div>
-          <div className="overflow-y-auto rounded-2xl h-screen">
+          <div className="rounded-2xl h-[70vh] overflow-auto">
             <div className="grid grid-cols-[repeat(auto-fill,minmax(44px,1fr))] md:grid-cols-[repeat(auto-fill,minmax(60px,1fr))] gap-2">
               {listAugments.map((aug) => {
                 const isSelected = selectedAugments.some(

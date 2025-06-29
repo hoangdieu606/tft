@@ -29,7 +29,14 @@ function SelectedAugs({ selectedAugments }: SelectedAugsProps) {
           </div>
         ))
       ) : (
-        <h3>Augments</h3>
+        <div className="text-xs flex flex-col gap-4 justify-center max-w-[182px]">
+          <h2>Hướng dẫn các tính năng chính</h2>
+          <p>1. Kéo thả hoặc click để đặt tướng hoặc item lên bàn cờ.</p>
+          <p>2. Kéo thả ra ngoài bàn cờ, click right hoặc nhấn giữ để xoá tướng khỏi bàn cờ.</p>
+          <p>3. Kéo thả để hoán đổi tướng, trang bị cho nhau.</p>
+          <p>4. Click Clear để xoá bàn cờ, Copy Link hoặc Copy Team Code để dán vào game.</p>
+          <p>5. Click vào các Tab Champions, Items, Augments để chọn tướng, trang bị hoặc lõi nâng cấp.</p>
+        </div>
       )}
     </div>
   );

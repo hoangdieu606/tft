@@ -66,10 +66,9 @@ export default function BuilderChessboard({
                     key={index}
                     index={index}
                     className={clsx(
-                      "flex justify-center items-center transform mb-2 md:mb-4",
-                      !comp
-                        ? "bg-[#2a2a2a] w-[12vmin] aspect-square [clip-path:polygon(50%_0%,_95%_25%,_95%_75%,_50%_100%,_5%_75%,_5%_25%)]"
-                        : "w-[12vmin] aspect-square"
+                      "flex justify-center items-center transform mb-2 md:mb-4 w-[12vmin] aspect-square",
+                      !comp &&
+                        "bg-[#2a2a2a] [clip-path:polygon(50%_0%,_95%_25%,_95%_75%,_50%_100%,_5%_75%,_5%_25%)]"
                     )}
                   >
                     {comp && (

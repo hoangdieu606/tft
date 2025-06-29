@@ -24,18 +24,6 @@ import SelectedAugs from "./SelectedAugs";
 import BuilderTabs from "./BuilderTabs";
 import { copyToClipboard, teamCode } from "@/lib/tools";
 
-interface BuilderProps {
-  champions: Champion[];
-  items: Item[];
-  augments: Augment[];
-  traits: Trait[];
-  championsMap: Record<string, Champion>;
-  traitsMap: Record<string, Trait>;
-  itemsMap: Record<string, Item>;
-  augmentsMap: Record<string, Augment>;
-  setNumber: number;
-}
-
 // Hàm helper để lấy dữ liệu từ localStorage
 function getInitialFinalComp() {
   if (typeof window === "undefined") return [];
@@ -53,6 +41,21 @@ function getInitialAugments() {
   return JSON.parse(storedData);
 }
 
+interface BuilderProps {
+  champions: Champion[];
+  items: Item[];
+  augments: Augment[];
+  traits: Trait[];
+  championsMap: Record<string, Champion>;
+  traitsMap: Record<string, Trait>;
+  itemsMap: Record<string, Item>;
+  augmentsMap: Record<string, Augment>;
+  initialListChampions: Champion[];
+  initialListItems: Item[];
+  initialListAugments: Augment[];
+  setNumber: number;
+}
+
 export default function Builder({
   champions,
   items,
@@ -62,6 +65,9 @@ export default function Builder({
   traitsMap,
   itemsMap,
   augmentsMap,
+  initialListChampions,
+  initialListItems,
+  initialListAugments,
   setNumber,
 }: BuilderProps) {
   const [finalComps, setFinalComps] =
@@ -78,12 +84,14 @@ export default function Builder({
     stars?: number;
   } | null>(null);
   const [activeItem, setActiveItem] = useState<string | null>(null);
-  const [listChampions, setListChampions] = useState<Champion[]>(champions);
-  const [filterCost, setFilterCost] = useState("All");
-  const [listItems, setListItems] = useState<Item[]>(items);
-  const [filterTypeItem, setFilterTypeItem] = useState("All");
-  const [listAugments, setListAugments] = useState<Augment[]>(augments);
-  const [filterTierAugment, setFilterTierAugment] = useState("All");
+  const [listChampions, setListChampions] =
+    useState<Champion[]>(initialListChampions);
+  const [filterCost, setFilterCost] = useState("1 cost");
+  const [listItems, setListItems] = useState<Item[]>(initialListItems);
+  const [filterTypeItem, setFilterTypeItem] = useState("craftables");
+  const [listAugments, setListAugments] =
+    useState<Augment[]>(initialListAugments);
+  const [filterTierAugment, setFilterTierAugment] = useState("silver");
 
   const sensors = useSensors(
     useSensor(PointerSensor, {
@@ -352,13 +360,18 @@ export default function Builder({
   const handleFilterChampions = useCallback(
     (type: string) => {
       const match = type.match(/^(\d) cost$/);
+      console.log(match);
       if (match) {
         const cost = parseInt(match[1]);
         setListChampions(champions.filter((champ) => champ.cost === cost));
         setFilterCost(type);
       } else {
-        setListChampions(champions);
-        setFilterCost("All");
+        // Lọc các champions có cost khác với các giá trị đã matched trước đó
+        const matchedCosts = [1, 2, 3, 4, 5];
+        setListChampions(
+          champions.filter((champ) => !matchedCosts.includes(champ.cost))
+        );
+        setFilterCost("Other");
       }
     },
     [champions]
@@ -367,20 +380,13 @@ export default function Builder({
   // handleFilterItems với useCallback
   const handleFilterItems = useCallback(
     (type: string) => {
-      const validTypes = [
-        "craftables",
-        "radiants",
-        "ornns",
-        "supports",
-        "emblems",
-        "set_items",
-      ];
+      const validTypes = ["craftables", "radiants", "ornns", "emblems"];
       if (validTypes.includes(type)) {
         setListItems(items.filter((item) => item.type === type));
         setFilterTypeItem(type);
       } else {
-        setListItems(items);
-        setFilterTypeItem("All");
+        setListItems(items.filter((item) => !validTypes.includes(item.type)));
+        setFilterTypeItem("other");
       }
     },
     [items]
@@ -450,14 +456,24 @@ export default function Builder({
     >
       <div className="flex flex-col gap-4 overflow-hidden">
         <div className="flex flex-col gap-3 h-auto lg:flex-row lg:h-118">
-          <CompHeadTraits
-            finalComp={finalComps}
-            championsMap={championsMap}
-            traitsMap={traitsMap}
-            itemsMap={itemsMap}
-            augmentsMap={augmentsMap}
-            isBuilder={true}
-          />
+          {finalComps.length > 0 ? (
+            <CompHeadTraits
+              finalComp={finalComps}
+              championsMap={championsMap}
+              traitsMap={traitsMap}
+              itemsMap={itemsMap}
+              augmentsMap={augmentsMap}
+              isBuilder={true}
+            />
+          ) : (
+            <div className="text-xs flex flex-col min-h-14 p-2 border-2 border-green-900 rounded-sm justify-center lg:gap-4 min-w-[182px]">
+              <h1>Tool xây dựng đội hình DTCL siêu tốc</h1>
+              <p>
+                Dễ dàng kéo thả unit, item, augment và Copy TeamCode dán vào
+                game.
+              </p>
+            </div>
+          )}
           <BuilderChessboard
             finalComps={finalComps}
             championsMap={championsMap}
@@ -517,7 +533,7 @@ export default function Builder({
                 alt={championsMap[activeChampion.apiName].name}
                 width={56}
                 height={56}
-                className={`champ-border h-auto w-10 rounded-md border-2 md:w-14`}
+                className={`champ-border h-auto w-10 rounded-md border-2 md:w-12`}
               />
             </div>
           ) : (
@@ -543,7 +559,7 @@ export default function Builder({
               alt={itemsMap[activeItem].name}
               width={40}
               height={40}
-              className="rounded-md border-2 border-[var(--tier-color)] w-9 h-auto"
+              className="rounded-md border-2 border-[var(--tier-color)] w-10 h-auto"
             />
           </div>
         </DragOverlay>

@@ -38,13 +38,13 @@ function HexagonIcons({
       {(stars === 3 || stars === 4) && (
         <div
           className={clsx(
-            "absolute w-[80%] h-[24%] flex justify-center items-center -top-[6px] left-2/4 -translate-x-1/2 -skew-x-[8deg] text-xs px-1 z-10",
-            stars === 3 && "bg-[#ffc107] [box-shadow:0_0_10px_2px_#ffc10766]",
-            stars === 4 && "bg-[#00ff90] [box-shadow:0_0_10px_2px_#28cd5766]"
+            "absolute h-[22%] flex justify-center items-center -top-[6px] left-2/4 -translate-x-1/2 -skew-x-[8deg] text-xs px-1 z-10",
+            stars === 3 && "bg-[#ffc107] [box-shadow:0_0_10px_2px_#ffc10766] w-[75%] ",
+            stars === 4 && "bg-[#00ff90] [box-shadow:0_0_10px_2px_#28cd5766] w-[80%]"
           )}
         >
           {Array.from({ length: stars }).map((_, i) => (
-            <StarIcon key={i} className={clsx("text-black h-6 w-6")} />
+            <StarIcon key={i} className={clsx("text-black h-5 w-5")} />
           ))}
         </div>
       )}

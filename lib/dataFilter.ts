@@ -100,6 +100,8 @@ const dataPage = {
     linkList: guideLinks,
     filterList: itemsFilter,
   },
+  builder: { linkList: "", filterList: "" },
+  "builder-revival": { linkList: "", filterList: "" },
 };
 
 export const dataMapping = {

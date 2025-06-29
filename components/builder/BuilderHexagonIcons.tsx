@@ -66,7 +66,7 @@ function BuilderHexagonIcons({
           )}
         >
           {Array.from({ length: stars }).map((_, i) => (
-            <StarIcon key={i} className="text-black h-6 w-6" />
+            <StarIcon key={i} className="text-black h-5 w-5" />
           ))}
         </div>
       )}
