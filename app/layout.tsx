@@ -7,6 +7,7 @@ import "react-toastify/dist/ReactToastify.css";
 import { GoogleAnalytics } from "@next/third-parties/google";
 import Link from "next/link";
 import Script from "next/script";
+import Head from "next/head";
 
 const nunitoSans = Nunito_Sans({
   subsets: ["latin"],
@@ -36,14 +37,14 @@ export default function RootLayout({
       className={`${nunitoSans.variable} ${nunito.variable} antialiased`}
     >
       {/* Thêm Google AdSense Script vào đây */}
-      <head>
+      <Head>
         <Script
           async
           src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5781463553069081"
-          strategy="afterInteractive"
+          strategy="lazyOnload"
           crossOrigin="anonymous"
         />
-      </head>
+      </Head>
 
       <body className="flex flex-col justify-between text-base max-w-screen-lg m-auto min-h-screen">
         <Nav />
