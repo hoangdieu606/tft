@@ -30,7 +30,7 @@ export default function RootLayout({
 }>) {
   return (
     <html
-      lang="en"
+      lang="vi"
       className={`${nunitoSans.variable} ${nunito.variable} antialiased`}
     >
       <body className="flex flex-col justify-between text-base max-w-screen-lg m-auto min-h-screen">
