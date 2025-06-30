@@ -36,12 +36,15 @@ export default function RootLayout({
       className={`${nunitoSans.variable} ${nunito.variable} antialiased`}
     >
       {/* Thêm Google AdSense Script vào đây */}
-      <Script
-        async
-        src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5781463553069081"
-        strategy="lazyOnload" // Hoặc "afterInteractive"
-        crossOrigin="anonymous"
-      />
+      <head>
+        <Script
+          async
+          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5781463553069081"
+          strategy="lazyOnload" // Hoặc "afterInteractive"
+          crossOrigin="anonymous"
+        />
+      </head>
+
       <body className="flex flex-col justify-between text-base max-w-screen-lg m-auto min-h-screen">
         <Nav />
         <main className="mt-15 p-2 md:p-4 lg:px-0 grow">{children}</main>
