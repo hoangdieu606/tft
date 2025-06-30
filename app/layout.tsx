@@ -24,6 +24,9 @@ export const metadata: Metadata = {
   title: "Hướng dẫn DTCL | TFT Guide",
   description:
     "Hướng dẫn xây dựng đội hình, mẹo chơi và thông tin chi tiết về Tướng, Tộc Hệ, Nâng Cấp và Trang Bị trong TFT.",
+  other: {
+    "google-adsense-account": "ca-pub-5781463553069081", // Thay bằng mã của bạn
+  },
 };
 
 export default function RootLayout({
