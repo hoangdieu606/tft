@@ -45,7 +45,7 @@ function DraggableChampion({
         width={56}
         height={56}
         className={clsx(
-          "champ-border h-auto w-10 md:w-12 rounded-md border-2",
+          "champ-border h-auto w-9 sm:w-10 md:w-12 rounded-md border-2",
           isDragging && "opacity-50"
         )}
       />
@@ -85,7 +85,7 @@ function BuilderChampions({
           )
         )}
       </div>
-      <div className="grid grid-cols-[repeat(auto-fill,minmax(44px,1fr))] md:grid-cols-[repeat(auto-fill,minmax(56px,1fr))] gap-1 pr-6 md:pr-0 max-h-[300px] overflow-y-auto">
+      <div className="grid grid-cols-[repeat(auto-fill,minmax(36px,1fr))] sm:grid-cols-[repeat(auto-fill,minmax(40px,1fr))] md:grid-cols-[repeat(auto-fill,minmax(48px,1fr))] gap-1 md:gap-2 lg:gap-3">
         {champions.map((champion) => (
           <DraggableChampion
             key={champion.apiName}

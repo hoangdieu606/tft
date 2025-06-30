@@ -5,6 +5,8 @@ import type { Metadata } from "next";
 import { metadata } from "../layout";
 import { getMetadataContent } from "@/lib/metadataContent";
 import { DataPageKeys } from "@/lib/dataFilter";
+import { Suspense } from "react";
+
 import {
   Augment,
   Champion,
@@ -72,7 +74,7 @@ export default async function BuilderPage() {
   const initialListAugments = augments.filter((augs) => augs.tier === "silver");
 
   return (
-    <>
+    <Suspense fallback={<div>Đang tải dữ liệu...</div>}>
       <Builder
         champions={champions}
         items={items}
@@ -87,6 +89,6 @@ export default async function BuilderPage() {
         initialListAugments={initialListAugments}
         setNumber={setNumber}
       />
-    </>
+    </Suspense>
   );
 }

@@ -21,7 +21,7 @@ export default function AugmentCard({
   }
   return (
     <div
-      className={` tier-${tier2} flex rounded-lg p-4 gap-4 ${styles.container}`}
+      className={`tier-${tier2} flex rounded-lg p-4 gap-4 ${styles.container}`}
     >
       <div className="flex items-center justify-center flex-col gap-2">
         <Image

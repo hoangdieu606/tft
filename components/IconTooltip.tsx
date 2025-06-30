@@ -11,7 +11,7 @@ interface IconTooltipProps {
 
 export default function IconTooltip({
   tooltipContent,
-  className = "",
+  className,
   children,
 }: IconTooltipProps) {
   const [open, setOpen] = useState(false);

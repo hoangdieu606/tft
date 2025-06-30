@@ -2,6 +2,8 @@ import { Augment } from "@/lib/types";
 import { memo } from "react";
 import clsx from "clsx";
 import Image from "next/image";
+import IconTooltip from "../IconTooltip";
+import AugmentCard from "../augments/AugmentCard";
 
 interface SelectedAugsProps {
   selectedAugments: Augment[];
@@ -21,21 +23,34 @@ function SelectedAugs({ selectedAugments }: SelectedAugsProps) {
     >
       {selectedAugsLen > 0 ? (
         selectedAugments.map((aug, index) => (
-          <div key={index} className="flex flex-col items-center">
+          <IconTooltip
+            key={index}
+            tooltipContent={<AugmentCard augment={aug} />}
+            className="flex flex-col items-center"
+          >
             <Image src={aug.icon} width={44} height={44} alt={aug.name} />
-            <span className="text-[10px] text-center hidden lg:flex">
+            <span className="text-[10px] hidden lg:flex text-center">
               {aug.name}
             </span>
-          </div>
+          </IconTooltip>
         ))
       ) : (
         <div className="text-xs flex flex-col gap-4 justify-center max-w-[182px]">
           <h2>Hướng dẫn các tính năng chính</h2>
           <p>1. Kéo thả hoặc click để đặt tướng hoặc item lên bàn cờ.</p>
-          <p>2. Kéo thả ra ngoài bàn cờ, click right hoặc nhấn giữ để xoá tướng khỏi bàn cờ.</p>
+          <p>
+            2. Kéo thả ra ngoài bàn cờ, click right hoặc nhấn giữ để xoá tướng
+            khỏi bàn cờ.
+          </p>
           <p>3. Kéo thả để hoán đổi tướng, trang bị cho nhau.</p>
-          <p>4. Click Clear để xoá bàn cờ, Copy Link hoặc Copy Team Code để dán vào game.</p>
-          <p>5. Click vào các Tab Champions, Items, Augments để chọn tướng, trang bị hoặc lõi nâng cấp.</p>
+          <p>
+            4. Click Clear để xoá bàn cờ, Copy Link hoặc Copy Team Code để dán
+            vào game.
+          </p>
+          <p>
+            5. Click vào các Tab Champions, Items, Augments để chọn tướng, trang
+            bị hoặc lõi nâng cấp.
+          </p>
         </div>
       )}
     </div>

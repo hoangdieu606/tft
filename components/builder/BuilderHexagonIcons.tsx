@@ -1,3 +1,5 @@
+// "use client"
+
 import clsx from "clsx";
 import { StarIcon } from "@heroicons/react/16/solid";
 import { Champion, Item, Trait } from "@/lib/types";
@@ -18,6 +20,7 @@ interface BuilderHexagonIconsProps {
   onClick?: () => void;
   onRightClick?: () => void;
   boardIndex?: number;
+  onItemRightClick?: (boardIndex: number, itemApiName: string) => void;
 }
 
 function BuilderHexagonIcons({
@@ -32,6 +35,7 @@ function BuilderHexagonIcons({
   onClick,
   onRightClick,
   boardIndex,
+  onItemRightClick,
 }: BuilderHexagonIconsProps) {
   const champ = championsMap[apiName] ?? {};
   const itemLength = items.length;
@@ -101,6 +105,7 @@ function BuilderHexagonIcons({
                 itemSize={itemSize}
                 itemLength={itemLength}
                 index={index}
+                onItemRightClick={onItemRightClick}
               />
             ))}
         </div>
@@ -125,6 +130,7 @@ type DraggableHexagonItemProps = {
   itemSize: number;
   itemLength: number;
   index: number;
+  onItemRightClick?: (boardIndex: number, itemApiName: string) => void;
 };
 
 function DraggableHexagonItem({
@@ -134,6 +140,7 @@ function DraggableHexagonItem({
   itemSize,
   itemLength,
   index,
+  onItemRightClick,
 }: DraggableHexagonItemProps) {
   const { setNodeRef, listeners, attributes, transform, isDragging } =
     useDraggable({
@@ -144,8 +151,16 @@ function DraggableHexagonItem({
         boardIndex,
       },
     });
+
+  const handleRightClick = (e: React.MouseEvent<HTMLDivElement>) => {
+    e.preventDefault();
+    if (onItemRightClick) {
+      onItemRightClick(boardIndex, itemApi);
+    }
+  };
+
   return (
-    <div>
+    <div onContextMenu={handleRightClick}>
       <div
         ref={setNodeRef}
         {...listeners}

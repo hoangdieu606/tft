@@ -15,6 +15,7 @@ interface BuilderChessboardProps {
   onClearClick: () => void;
   onCopyClick: () => void;
   onCopyTeamCodeClick: () => void;
+  onItemRightClick: (boardIndex: number, itemApiName: string) => void;
 }
 
 function HexagonDroppable({
@@ -47,6 +48,7 @@ export default function BuilderChessboard({
   onClearClick,
   onCopyClick,
   onCopyTeamCodeClick,
+  onItemRightClick,
 }: BuilderChessboardProps) {
   return (
     <div className="flex flex-col gap-4 p-4 pb-2  border-2 border-green-900 rounded-sm lg:w-[62%]">
@@ -88,6 +90,7 @@ export default function BuilderChessboard({
                           onClick={() => onHexagonClick(index)}
                           onRightClick={() => onRightClick(index)}
                           boardIndex={index}
+                          onItemRightClick={onItemRightClick}
                         />
                       </div>
                     )}

@@ -4,7 +4,9 @@ import Nav from "@/components/Nav";
 import "./globals.css";
 import { ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
-import { GoogleAnalytics } from '@next/third-parties/google'
+import { GoogleAnalytics } from "@next/third-parties/google";
+import Link from "next/link";
+import Script from "next/script";
 
 const nunitoSans = Nunito_Sans({
   subsets: ["latin"],
@@ -33,6 +35,13 @@ export default function RootLayout({
       lang="vi"
       className={`${nunitoSans.variable} ${nunito.variable} antialiased`}
     >
+      {/* Thêm Google AdSense Script vào đây */}
+      <Script
+        async
+        src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5781463553069081"
+        strategy="lazyOnload" // Hoặc "afterInteractive"
+        crossOrigin="anonymous"
+      />
       <body className="flex flex-col justify-between text-base max-w-screen-lg m-auto min-h-screen">
         <Nav />
         <main className="mt-15 p-2 md:p-4 lg:px-0 grow">{children}</main>
@@ -44,6 +53,13 @@ export default function RootLayout({
             of Legends và Riot Games là thương hiệu hoặc nhãn hiệu đã đăng ký
             của © Riot Games, Inc.
           </p>
+          <Link
+            className="hover:underline"
+            href="/about/privacy"
+            title="Chính sách bảo mật"
+          >
+            Privacy Policy
+          </Link>
         </footer>
         <ToastContainer position="bottom-left" autoClose={2000} theme="dark" />
       </body>

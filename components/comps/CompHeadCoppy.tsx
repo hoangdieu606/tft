@@ -41,14 +41,16 @@ export default function CompHeadCoppy({
 
   // handleDirect
   const handleDirect = () => {
-    // Lưu finalComp vào localStorage để truyền sang trang builder
     // Chuyển đổi Carousel[] thành Augment[]
     const selectedAugments = augments
       ? augments
-          .map((carousel) => augmentsMap[carousel.apiName])
-          .filter(Boolean) // Loại bỏ undefined values
+          .map((carousel) => {
+            const augment = augmentsMap[carousel.apiName];
+            return augment;
+          })
+          .filter((aug): aug is Augment => !!aug) // Lọc ra các giá trị undefined và đảm bảo kiểu dữ liệu
       : [];
-      
+
     localStorage.setItem("finalComp", JSON.stringify(finalComp));
     localStorage.setItem("augments", JSON.stringify(selectedAugments));
 

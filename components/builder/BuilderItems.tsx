@@ -21,7 +21,7 @@ function DraggableItem({ item }: { item: Item }) {
 
   return (
     <div
-      className={`tier-${item.tier} flex justify-center mb-2 cursor-grab rounded-md transition-colors relative touch-none`}
+      className={`tier-${item.tier} flex justify-center cursor-grab rounded-md transition-colors relative touch-none`}
       title={item.name}
     >
       <div
@@ -37,7 +37,7 @@ function DraggableItem({ item }: { item: Item }) {
         width={44}
         height={44}
         className={clsx(
-          " h-auto w-10",
+          "h-auto w-7 sm:w-8 md:w-9",
           isDragging && "opacity-50",
           item.type === "craftables" &&
             "border-2 border-(--tier-color) rounded-md"
@@ -60,7 +60,7 @@ export default function BuilderItems({
   filter,
 }: BuilderItemsProps) {
   return (
-    <div className="px-1 md:px-2 mb-2">
+    <div className="p-1 md:p-2">
       <div className="flex gap-1 my-2">
         {["craftables", "radiants", "ornns", "emblems", "other"].map(
           (label) => (
@@ -77,12 +77,14 @@ export default function BuilderItems({
           )
         )}
       </div>
-      <div className="grid grid-cols-[repeat(auto-fill,minmax(44px,1fr))] gap-1 pr-6 md:pr-0 max-h-[300px] overflow-y-auto">
-        {items.map((item) => (
-          <div key={item.apiName} onClick={() => onItemClick?.(item)}>
-            <DraggableItem item={item} />
-          </div>
-        ))}
+      <div className="overflow-y-auto">
+        <div className="grid grid-cols-[repeat(auto-fill,minmax(28px,1fr))] sm:grid-cols-[repeat(auto-fill,minmax(32px,1fr))] md:grid-cols-[repeat(auto-fill,minmax(36px,1fr))] gap-1 sm:gap-2 lg:gap-3">
+          {items.map((item) => (
+            <div key={item.apiName} onClick={() => onItemClick?.(item)}>
+              <DraggableItem item={item} />
+            </div>
+          ))}
+        </div>
       </div>
     </div>
   );

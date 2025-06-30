@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useCallback } from "react";
+import { useState, useCallback, useEffect } from "react";
 import {
   DndContext,
   KeyboardSensor,
@@ -22,24 +22,13 @@ import Image from "next/image";
 import findIndex from "lodash/findIndex";
 import SelectedAugs from "./SelectedAugs";
 import BuilderTabs from "./BuilderTabs";
-import { copyToClipboard, teamCode } from "@/lib/tools";
-
-// Hàm helper để lấy dữ liệu từ localStorage
-function getInitialFinalComp() {
-  if (typeof window === "undefined") return [];
-  const storedData = localStorage.getItem("finalComp");
-
-  if (!storedData) return [];
-  localStorage.removeItem("finalComp");
-  return JSON.parse(storedData);
-}
-function getInitialAugments() {
-  if (typeof window === "undefined") return [];
-  const storedData = localStorage.getItem("augments");
-  if (!storedData) return [];
-  localStorage.removeItem("augments");
-  return JSON.parse(storedData);
-}
+import {
+  copyToClipboard,
+  teamCode,
+  encodeBuilderData,
+  decodeBuilderData,
+} from "@/lib/tools";
+import { usePathname, useRouter, useSearchParams } from "next/navigation";
 
 interface BuilderProps {
   champions: Champion[];
@@ -70,10 +59,56 @@ export default function Builder({
   initialListAugments,
   setNumber,
 }: BuilderProps) {
+  const router = useRouter();
+  const pathname = usePathname();
+  const searchParams = useSearchParams();
+
+  // Hàm thuần tuý lấy finalComps khởi tạo
+  function getInitialFinalComp(): FinalComp[] {
+    if (typeof window === "undefined") return [];
+    const params = new URLSearchParams(window.location.search);
+    const query = params.get("b");
+    if (query) {
+      try {
+        return decodeBuilderData(query, champions, items, augments).finalComps;
+      } catch {
+        return [];
+      }
+    }
+    const storedComps = localStorage.getItem("finalComp");
+    if (storedComps) {
+      localStorage.removeItem("finalComp");
+      return JSON.parse(storedComps);
+    }
+    return [];
+  }
+
+  // Hàm thuần tuý lấy selectedAugments khởi tạo
+  function getInitialSelectedAugments(): Augment[] {
+    if (typeof window === "undefined") return [];
+    const params = new URLSearchParams(window.location.search);
+    const query = params.get("b");
+    if (query) {
+      try {
+        return decodeBuilderData(query, champions, items, augments)
+          .selectedAugments;
+      } catch {
+        return [];
+      }
+    }
+    const storedAugs = localStorage.getItem("augments");
+    if (storedAugs) {
+      localStorage.removeItem("augments");
+      return JSON.parse(storedAugs);
+    }
+    return [];
+  }
+
   const [finalComps, setFinalComps] =
     useState<FinalComp[]>(getInitialFinalComp);
-  const [selectedAugments, setSelectedAugments] =
-    useState<Augment[]>(getInitialAugments);
+  const [selectedAugments, setSelectedAugments] = useState<Augment[]>(
+    getInitialSelectedAugments
+  );
   const [activeTab, setActiveTab] = useState<
     "champions" | "items" | "augments"
   >("champions");
@@ -360,7 +395,6 @@ export default function Builder({
   const handleFilterChampions = useCallback(
     (type: string) => {
       const match = type.match(/^(\d) cost$/);
-      console.log(match);
       if (match) {
         const cost = parseInt(match[1]);
         setListChampions(champions.filter((champ) => champ.cost === cost));
@@ -426,6 +460,26 @@ export default function Builder({
     setFinalComps((prev) => prev.filter((c) => c.boardIndex !== boardIndex));
   }, []);
 
+  // handleItemRightClick với useCallback
+  const handleItemRightClick = useCallback(
+    (boardIndex: number, itemApiName: string) => {
+      setFinalComps((prev) =>
+        prev.map((c) => {
+          if (c.boardIndex === boardIndex) {
+            const itemIndex = c.items.indexOf(itemApiName);
+            if (itemIndex > -1) {
+              const newItems = [...c.items];
+              newItems.splice(itemIndex, 1);
+              return { ...c, items: newItems };
+            }
+          }
+          return c;
+        })
+      );
+    },
+    []
+  );
+
   // handleClear với useCallback
   const handleClear = useCallback(() => setFinalComps([]), []);
 
@@ -447,6 +501,42 @@ export default function Builder({
     },
     []
   );
+
+  useEffect(() => {
+    const params = new URLSearchParams(searchParams.toString());
+    // Dọn dẹp các params cũ không còn sử dụng
+    params.delete("comps");
+    params.delete("augs");
+
+    // Chỉ mã hóa và đặt param nếu có dữ liệu
+    if (finalComps.length > 0 || selectedAugments.length > 0) {
+      const encodedData = encodeBuilderData(
+        finalComps,
+        selectedAugments,
+        champions,
+        items,
+        augments
+      );
+      params.set("b", encodedData);
+    } else {
+      // Nếu không có dữ liệu, đảm bảo param 'b' bị xóa
+      params.delete("b");
+    }
+
+    // Chỉ push khi có sự thay đổi thực sự để tránh vòng lặp render
+    if (params.toString() !== searchParams.toString()) {
+      router.replace(`${pathname}?${params.toString()}`, { scroll: false });
+    }
+  }, [
+    finalComps,
+    selectedAugments,
+    pathname,
+    router,
+    searchParams,
+    champions,
+    items,
+    augments,
+  ]);
 
   return (
     <DndContext
@@ -484,6 +574,7 @@ export default function Builder({
             onClearClick={handleClear}
             onCopyClick={handleCopyUrl}
             onCopyTeamCodeClick={handleCopyTeamCode}
+            onItemRightClick={handleItemRightClick}
           />
 
           <SelectedAugs selectedAugments={selectedAugments} />

@@ -1,6 +1,8 @@
 import { Augment } from "@/lib/types";
 import Image from "next/image";
 import clsx from "clsx";
+import IconTooltip from "../IconTooltip";
+import AugmentCard from "../augments/AugmentCard";
 
 interface BuilderAugmentsProps {
   selectedAugments: Augment[];
@@ -55,15 +57,19 @@ export default function BuilderAugments({
         >
           {selectedAugsLen > 0 ? (
             selectedAugments.map((aug, index) => (
-              <Image
+              <IconTooltip
                 key={index}
-                src={aug.icon}
-                width={44}
-                height={44}
-                alt={aug.name}
-                className="cursor-pointer"
-                onClick={() => onAugmentClick(aug)}
-              />
+                tooltipContent={<AugmentCard augment={aug} />}
+              >
+                <Image
+                  src={aug.icon}
+                  width={44}
+                  height={44}
+                  alt={aug.name}
+                  className="cursor-pointer"
+                  onClick={() => onAugmentClick(aug)}
+                />
+              </IconTooltip>
             ))
           ) : (
             <div className="text-center text-xs">
@@ -87,7 +93,7 @@ export default function BuilderAugments({
               </button>
             ))}
           </div>
-          <div className="rounded-2xl h-[68vh] pb-8 overflow-auto">
+          <div className="rounded-2xl h-[68vh] pt-2 pb-8 overflow-y-auto">
             <div className="grid grid-cols-[repeat(auto-fill,minmax(44px,1fr))] md:grid-cols-[repeat(auto-fill,minmax(60px,1fr))] gap-2">
               {listAugments.map((aug) => {
                 const isSelected = selectedAugments.some(
@@ -97,18 +103,21 @@ export default function BuilderAugments({
                   <div
                     key={aug.apiName}
                     className={clsx(
-                      "text-[10px] text-center cursor-pointer",
-                      isSelected && "border-2 border-green-500 rounded-md"
+                     `tier-${aug.tier2} text-[10px] text-center cursor-pointer`,
+                      isSelected && "border-2  border-(--tier-color) rounded-md"
                     )}
                     onClick={() => onAugmentClick(aug)}
                   >
-                    <Image
-                      src={aug.icon}
-                      width={60}
-                      height={60}
-                      alt={aug.name}
-                    />
-                    <span>{aug.name}</span>
+                    <IconTooltip tooltipContent={<AugmentCard augment={aug} />}>
+                      <Image
+                        src={aug.icon}
+                        width={60}
+                        height={60}
+                        alt={aug.name}
+                      />
+
+                      <span>{aug.name}</span>
+                    </IconTooltip>
                   </div>
                 );
               })}
