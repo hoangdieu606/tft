@@ -6,7 +6,7 @@ import { ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import { GoogleAnalytics } from "@next/third-parties/google";
 import Link from "next/link";
-import Script from "next/script";
+import GoogleAdsense from "@/components/GoogleAdsense";
 
 const nunitoSans = Nunito_Sans({
   subsets: ["latin"],
@@ -23,9 +23,6 @@ export const metadata: Metadata = {
   title: "Hướng dẫn DTCL | TFT Guide",
   description:
     "Hướng dẫn xây dựng đội hình, mẹo chơi và thông tin chi tiết về Tướng, Tộc Hệ, Nâng Cấp và Trang Bị trong TFT.",
-  other: {
-    "google-adsense-account": "ca-pub-5781463553069081", // Thay bằng mã của bạn
-  },
 };
 
 export default function RootLayout({
@@ -38,16 +35,6 @@ export default function RootLayout({
       lang="vi"
       className={`${nunitoSans.variable} ${nunito.variable} antialiased`}
     >
-      {/* Thêm Google AdSense Script vào đây */}
-      <head>
-        <Script
-          async
-          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5781463553069081"
-          strategy="lazyOnload"
-          crossOrigin="anonymous"
-        />
-      </head>
-
       <body className="flex flex-col justify-between text-base max-w-screen-lg m-auto min-h-screen">
         <Nav />
         <main className="mt-15 p-2 md:p-4 lg:px-0 grow">{children}</main>
@@ -60,6 +47,7 @@ export default function RootLayout({
             của © Riot Games, Inc.
           </p>
           <Link
+            prefetch={false}
             className="hover:underline"
             href="/about/privacy"
             title="Chính sách bảo mật"
@@ -69,6 +57,7 @@ export default function RootLayout({
         </footer>
         <ToastContainer position="bottom-left" autoClose={2000} theme="dark" />
       </body>
+      <GoogleAdsense pId="5781463553069081" />
       <GoogleAnalytics gaId="G-FE7ZMBTWRP" />
     </html>
   );
