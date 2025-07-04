@@ -40,14 +40,14 @@ export default function ChessBoard({
             {comp && (
               <div key={comp.boardIndex} className="w-full aspect-square">
                 <HexagonIcons
-                  championSize={100}
-                  itemSize={30}
                   apiName={comp.apiName}
                   championsMap={championsMap}
                   items={comp.items}
                   itemsMap={itemsMap}
                   traitsMap={traitsMap}
                   stars={comp.stars}
+                  styleHasItem="-bottom-5 md:-bottom-6 text-[8px] md:text-xs"
+                  styleNotItem="-bottom-3 md:-bottom-5 text-[8px] md:text-xs"
                 />
               </div>
             )}

@@ -38,10 +38,8 @@ export default function CompPost({
         <h2 className="uppercase text-center">Đội hình hoàn thiện</h2>
         <div className="flex flex-wrap justify-center items-center gap-6">
           {finalComp.map((obj, index) => (
-            <div key={index} className="w-25 h-25">
+            <div key={index} className="w-24 h-24">
               <HexagonIcons
-                championSize={100}
-                itemSize={30}
                 apiName={obj.apiName}
                 championsMap={championsMap}
                 items={obj.items}
@@ -60,8 +58,6 @@ export default function CompPost({
           {earlyComp.map((obj, index) => (
             <div key={index} className="w-18 h-18">
               <HexagonIcons
-                championSize={72}
-                itemSize={24}
                 apiName={obj.apiName}
                 championsMap={championsMap}
                 items={obj.items}
@@ -101,10 +97,8 @@ export default function CompPost({
           <h2 className="uppercase text-center">Tạo tác nếu có</h2>
           <div className="flex flex-wrap justify-center items-center gap-4">
             {altBuilds.map((obj, index) => (
-              <div key={index} className="w-25 h-25">
+              <div key={index} className="w-24 h-24">
                 <HexagonIcons
-                  championSize={100}
-                  itemSize={30}
                   apiName={obj.apiName}
                   championsMap={championsMap}
                   items={obj.items}

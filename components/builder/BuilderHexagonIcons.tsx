@@ -113,7 +113,7 @@ function BuilderHexagonIcons({
       <div
         className={clsx(
           "absolute left-2/4 -translate-x-1/2 whitespace-nowrap z-10 [text-shadow:0px_0px_10px_black,0px_0px_10px_black,0px_0px_10px_black] pointer-events-none text-[8px] md:text-xs",
-          itemLength > 0 ? "-bottom-4 md:-bottom-6" : "-bottom-3 md:-bottom-5"
+          itemLength > 0 ? "-bottom-5 md:-bottom-6" : "-bottom-3 md:-bottom-5"
         )}
       >
         {champ.name}

@@ -629,8 +629,6 @@ export default function Builder({
             </div>
           ) : (
             <HexagonIcons
-              championSize={100}
-              itemSize={30}
               apiName={activeChampion.apiName}
               championsMap={championsMap}
               items={activeChampion.items}
@@ -638,6 +636,8 @@ export default function Builder({
               traitsMap={traitsMap}
               stars={activeChampion.stars}
               isTooltip={false}
+              styleHasItem="-bottom-5 md:-bottom-6 text-[8px] md:text-xs"
+              styleNotItem="-bottom-3 md:-bottom-5 text-[8px] md:text-xs"
             />
           )}
         </DragOverlay>

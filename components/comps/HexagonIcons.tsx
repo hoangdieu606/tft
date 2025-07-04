@@ -7,8 +7,6 @@ import ItemCard from "../items/ItemCard";
 import Hexagon from "./Hexagon";
 
 interface HexagonIconsProps {
-  championSize: number;
-  itemSize: number;
   apiName: string;
   championsMap: Record<string, Champion>;
   items: string[];
@@ -16,11 +14,11 @@ interface HexagonIconsProps {
   traitsMap: Record<string, Trait>;
   stars?: number;
   isTooltip?: boolean;
+  styleHasItem?: string;
+  styleNotItem?: string;
 }
 
 function HexagonIcons({
-  championSize,
-  itemSize,
   apiName,
   championsMap,
   items,
@@ -28,18 +26,20 @@ function HexagonIcons({
   traitsMap,
   stars,
   isTooltip = true,
+  styleHasItem="-bottom-6 md:-bottom-6",
+  styleNotItem="-bottom-5 md:-bottom-5"
 }: HexagonIconsProps) {
   const champ = championsMap[apiName] ?? {};
   const itemLength = items.length;
   return (
     <div
-      className={`post-cost-${champ.cost} flex relative w-full aspect-square`}
+      className={`post-cost-${champ.cost} flex relative w-full aspect-square text-xs`}
     >
       {(stars === 3 || stars === 4) && (
         <div
           className={clsx(
             "absolute h-[22%] flex justify-center items-center -top-[6px] left-2/4 -translate-x-1/2 -skew-x-[8deg] text-xs px-1 z-10",
-            stars === 3 && "bg-[#ffc107] [box-shadow:0_0_10px_2px_#ffc10766] w-[75%] ",
+            stars === 3 && "bg-[#ffc107] [box-shadow:0_0_10px_2px_#ffc10766] w-[75%]",
             stars === 4 && "bg-[#00ff90] [box-shadow:0_0_10px_2px_#28cd5766] w-[80%]"
           )}
         >
@@ -55,14 +55,14 @@ function HexagonIcons({
           }
         >
           <Hexagon
-            iconSize={championSize}
+            iconSize={90}
             imageSrc={champ.icon}
             name={champ.name}
           />
         </IconTooltip>
       ) : (
         <Hexagon
-          iconSize={championSize}
+          iconSize={90}
           imageSrc={champ.icon}
           name={champ.name}
         />
@@ -79,7 +79,7 @@ function HexagonIcons({
                 }
               >
                 <Hexagon
-                  iconSize={itemSize}
+                  iconSize={30}
                   imageSrc={itemsMap[item]?.icon}
                   name={itemsMap[item]?.name}
                   className={clsx(
@@ -91,7 +91,7 @@ function HexagonIcons({
             ) : (
               <Hexagon
                 key={index}
-                iconSize={itemSize}
+                iconSize={30}
                 imageSrc={itemsMap[item]?.icon}
                 name={itemsMap[item]?.name}
                 className={clsx(
@@ -105,8 +105,8 @@ function HexagonIcons({
       )}
       <div
         className={clsx(
-          "absolute left-2/4 -translate-x-1/2 whitespace-nowrap z-10 [text-shadow:0px_0px_10px_black,0px_0px_10px_black,0px_0px_10px_black] pointer-events-none text-[8px] md:text-xs",
-          itemLength > 0 ? "-bottom-4 md:-bottom-6" : "-bottom-3 md:-bottom-5"
+          "absolute left-2/4 -translate-x-1/2 whitespace-nowrap z-10 [text-shadow:0px_0px_10px_black,0px_0px_10px_black,0px_0px_10px_black] pointer-events-none",
+          itemLength > 0 ? styleHasItem : styleNotItem
         )}
       >
         {champ.name}
