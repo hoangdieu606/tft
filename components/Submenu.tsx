@@ -23,6 +23,12 @@ const submenuLinks = [
       { href: "/augments", text: "Lõi" },
     ],
   },
+  {
+    group: "Khác",
+    items: [
+      { href: "/patch-notes", text: "Bản cập nhật mới nhất" },
+    ],
+  },
 ];
 
 const Submenu = () => {
