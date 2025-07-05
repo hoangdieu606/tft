@@ -70,8 +70,7 @@ export default function CompHeadCoppy({
 
         <MenuItems
           transition
-          anchor="bottom end"
-          className="flex flex-col gap-1 w-48 text-black origin-top-right rounded-xl border border-white/5 bg-slate-950 p-1 text-sm/6 transition duration-100 ease-out [--anchor-gap:--spacing(1)] focus:outline-none data-closed:scale-95 data-closed:opacity-0"
+          className="absolute right-0 mt-8 w-48 flex flex-col gap-1 text-black rounded-xl border border-white/5 bg-slate-950 p-1 text-sm/6 transition duration-100 ease-out [--anchor-gap:--spacing(1)] focus:outline-none data-closed:scale-95 data-closed:opacity-0"
         >
           <MenuItem>
             <button
