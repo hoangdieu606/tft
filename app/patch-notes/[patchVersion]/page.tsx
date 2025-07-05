@@ -15,16 +15,38 @@ interface PatchNote {
   season?: string;
 }
 
-function getPatchNotes(): PatchNote[] {
+interface PatchNoteMeta {
+  patchVersion: string;
+  registeredAt?: number;
+  season?: string;
+}
+
+function getPatchNotesMeta(): PatchNoteMeta[] {
   const filePath = join(
     process.cwd(),
     "public",
     "data",
-    "auto",
+    "patch-notes",
     "patch-notes.json"
   );
   const fileContent = readFileSync(filePath, "utf-8");
-  return JSON.parse(fileContent) as PatchNote[];
+  return JSON.parse(fileContent) as PatchNoteMeta[];
+}
+
+function getPatchNoteContent(patchVersion: string): PatchNote | null {
+  try {
+    const filePath = join(
+      process.cwd(),
+      "public",
+      "data",
+      "patch-notes",
+      `${patchVersion}.json`
+    );
+    const fileContent = readFileSync(filePath, "utf-8");
+    return JSON.parse(fileContent) as PatchNote;
+  } catch {
+    return null;
+  }
 }
 
 function formatVNTime(timestamp?: number) {
@@ -34,7 +56,7 @@ function formatVNTime(timestamp?: number) {
 }
 
 export async function generateStaticParams() {
-  const patchNotes = getPatchNotes();
+  const patchNotes = getPatchNotesMeta();
   return patchNotes.map((patch) => ({ patchVersion: patch.patchVersion }));
 }
 
@@ -44,17 +66,21 @@ export async function generateMetadata({
   params: Promise<{ patchVersion: string }>; // Định nghĩa params là Promise
 }) {
   const { patchVersion } = await params; // Await params để truy cập patchVersion
-  const patchNotes = getPatchNotes();
+  const patchNotes = getPatchNotesMeta();
   const patch = patchNotes.find((p) => p.patchVersion === patchVersion);
   if (!patch) return {};
+  
+  const patchContent = getPatchNoteContent(patchVersion);
+  if (!patchContent) return {};
+  
   const isLatest = patchNotes.length > 0 && patchNotes[0].patchVersion === patchVersion;
   const title = `${isLatest ? "Bản cập nhật TFT mới nhất Patch " : "Bản cập nhật TFT Patch "}${patch.patchVersion}`;
   let description = "";
-  if (patch.content && patch.content.length > 0) {
-    const descArr = patch.content[0].descs || [];
+  if (patchContent.content && patchContent.content.length > 0) {
+    const descArr = patchContent.content[0].descs || [];
     description = descArr.join(" ").slice(0, 200);
-    if (description.length < 160 && patch.content.length > 1) {
-      description += " " + (patch.content[1].descs || []).join(" ").slice(0, 200 - description.length);
+    if (description.length < 160 && patchContent.content.length > 1) {
+      description += " " + (patchContent.content[1].descs || []).join(" ").slice(0, 200 - description.length);
     }
     description = description.trim();
   }
@@ -70,9 +96,13 @@ export default async function PatchNotePage({
   params: Promise<{ patchVersion: string }>; // Định nghĩa params là Promise
 }) {
   const { patchVersion } = await params; // Await params để truy cập patchVersion
-  const patchNotes = getPatchNotes();
+  const patchNotes = getPatchNotesMeta();
   const patch = patchNotes.find((p) => p.patchVersion === patchVersion);
   if (!patch) return notFound();
+  
+  const patchContent = getPatchNoteContent(patchVersion);
+  if (!patchContent) return notFound();
+  
   const isLatest = patchNotes.length > 0 && patchNotes[0].patchVersion === patchVersion;
   return (
     <div className="max-w-2xl mx-auto p-4">
@@ -84,7 +114,7 @@ export default async function PatchNotePage({
         Mùa: {patch.season?.replace("set", "") || "-"} - Ngày cập nhật:{" "}
         {formatVNTime(patch.registeredAt)}
       </div>
-      {patch.content.map((section, idx) => (
+      {patchContent.content.map((section, idx) => (
         <div key={idx} className="mb-6">
           <h2 className="text-xl font-semibold mb-2">{section.title}</h2>
           <ul className="list-disc list-inside space-y-1">

@@ -10,16 +10,16 @@ export const metadata: Metadata = {
       "Tổng hợp đầy đủ các bản cập nhật TFT mới nhất qua từng mùa. Xem nhanh thay đổi, meta, cập nhật tướng, hệ, trang bị và các thông tin quan trọng cho mọi kỳ thủ Đấu Trường Chân Lý.",
 };
 
-interface PatchNote {
+interface PatchNoteMeta {
   patchVersion: string;
   registeredAt?: number;
   season?: string;
 }
 
-function getPatchNotes(): PatchNote[] {
-  const filePath = join(process.cwd(), "public", "data", "auto", "patch-notes.json");
+function getPatchNotesMeta(): PatchNoteMeta[] {
+  const filePath = join(process.cwd(), "public", "data", "patch-notes", "patch-notes.json");
   const fileContent = readFileSync(filePath, "utf-8");
-  return JSON.parse(fileContent) as PatchNote[];
+  return JSON.parse(fileContent) as PatchNoteMeta[];
 }
 
 function formatVNTime(timestamp?: number) {
@@ -28,8 +28,8 @@ function formatVNTime(timestamp?: number) {
   return date.toLocaleString("vi-VN", { hour12: false });
 }
 
-function groupBySeason(patchNotes: PatchNote[]) {
-  const groups: Record<string, PatchNote[]> = {};
+function groupBySeason(patchNotes: PatchNoteMeta[]) {
+  const groups: Record<string, PatchNoteMeta[]> = {};
   patchNotes.forEach((patch) => {
     const season = patch.season || "Khác";
     if (!groups[season]) groups[season] = [];
@@ -39,7 +39,7 @@ function groupBySeason(patchNotes: PatchNote[]) {
 }
 
 export default function PatchNotesPage() {
-  const patchNotes = getPatchNotes();
+  const patchNotes = getPatchNotesMeta();
   const grouped = groupBySeason(patchNotes);
   const seasonOrder = Object.keys(grouped).sort((a, b) => b.localeCompare(a));
   return (

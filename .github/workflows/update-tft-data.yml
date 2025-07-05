@@ -2,13 +2,13 @@ name: Update TFT Data
 
 on:
   schedule:
-    - cron: '30 0 * * *'  # 00:30 UTC mỗi ngày
-    - cron: '30 12 * * *' # 12:30 UTC mỗi ngày
+    - cron: "01 0 * * *" # 00:30 UTC mỗi ngày
+    - cron: "01 12 * * *" # 12:30 UTC mỗi ngày
   workflow_dispatch:
 
 permissions:
   contents: write # Quyền đọc và ghi nội dung repository
-  
+
 jobs:
   update-data:
     runs-on: ubuntu-latest
@@ -19,19 +19,50 @@ jobs:
 
       - name: Fetch Data from Worker
         run: |
-          mkdir -p public/data/auto
-          
-          DATA_FILES=("champions.json" "traits.json" "augments.json" "items.json" "guides.json" "guides-revival.json" "champions-revival.json" "traits-revival.json" "augments-revival.json" "items-revival.json")
+          mkdir -p public/data/auto public/data/patch-notes
 
-          # Tải file từ Worker (tftdata)
-          for filename in "${DATA_FILES[@]}"; do
-            echo "Attempting to download $filename from tftdata..."
-            curl -X GET "https://tftdata.hoquocdieu.workers.dev/?file=$filename" -o "public/data/auto/$filename" || echo "File $filename not found in tftdata, skipping..."
+          # Lấy danh sách key từ TFT_DATA
+          echo "Fetching list of keys from TFT_DATA..."
+          TFT_DATA_FILES=$(curl -X GET "https://patch-notes.hoquocdieu.workers.dev/list?namespace=TFT_DATA" | jq -r '.[]')
+
+          # Tải từng file từ TFT_DATA
+          for filename in $TFT_DATA_FILES; do
+            echo "Attempting to download $filename from TFT_DATA..."
+            curl -X GET "https://patch-notes.hoquocdieu.workers.dev/file?namespace=TFT_DATA&file=$filename" -o "public/data/auto/$filename" || echo "File $filename not found in TFT_DATA, skipping..."
+          done
+
+          # Lấy danh sách key từ PATCH_NOTES
+          echo "Fetching list of keys from PATCH_NOTES..."
+          PATCH_NOTES_FILES=$(curl -X GET "https://patch-notes.hoquocdieu.workers.dev/list?namespace=PATCH_NOTES" | jq -r '.[]')
+
+          # Tải từng file từ PATCH_NOTES
+          for filename in $PATCH_NOTES_FILES; do
+            echo "Attempting to download $filename from PATCH_NOTES..."
+            curl -X GET "https://patch-notes.hoquocdieu.workers.dev/file?namespace=PATCH_NOTES&file=$filename" -o "public/data/patch-notes/$filename" || echo "File $filename not found in PATCH_NOTES, skipping..."
           done
 
       - name: Validate JSON Files
         run: |
+          # Validate file trong public/data/auto
           for file in public/data/auto/*.json; do
+            if [ -f "$file" ]; then
+              if [ ! -s "$file" ]; then
+                echo "File $file is empty, removing..."
+                rm "$file"
+                continue
+              fi
+              jq . "$file" > /dev/null || { echo "Invalid JSON in $file, removing..."; rm "$file"; continue; }
+              if jq -e '.error' "$file" > /dev/null; then
+                echo "File $file contains an error, removing..."
+                rm "$file"
+              else
+                echo "Validated $file"
+              fi
+            fi
+          done
+
+          # Validate file trong public/data/patch-notes
+          for file in public/data/patch-notes/*.json; do
             if [ -f "$file" ]; then
               if [ ! -s "$file" ]; then
                 echo "File $file is empty, removing..."
@@ -81,10 +112,11 @@ jobs:
           fi
 
           echo "Committing changes..."
-          git commit -m "Update TFT data on $(date +'%Y-%m-%d')"
+          git commit -m "Update TFT data and patch notes on $(date +'%Y-%m-%d')"
           git push
 
-          echo "Files in public/data/auto after commit:"
+          echo "Files in public/data after commit:"
           ls -l public/data/auto/
+          ls -l public/data/patch-notes/
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
