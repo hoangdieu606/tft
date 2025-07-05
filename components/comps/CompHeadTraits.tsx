@@ -103,6 +103,15 @@ export default function CompHeadTraits({
     6: "bg-[radial-gradient(#25B6F8ff,_#23BBF8ff,_#6CCCFBff,_#35C3FAff,_#8EC6FBff)]",
     4: "bg-[radial-gradient(#F6A717ff,_#F45905ff,_#CC3333ff,_#F47706ff,_#F43C07ff)]",
   };
+  const styleComp: { [key: string]: string } = {
+    0: "bg-gray-800",
+    1: "bg-amber-700",
+    3: "bg-slate-400",
+    5: "bg-yellow-400",
+    6: "bg-blue-300",
+    4: "bg-red-500",
+  };
+
   // Render kết quả
   return isBuilder ? (
     <div className="flex min-h-14 overflow-auto p-2 gap-2 border-2 border-green-900 rounded-sm lg:flex-col lg:overflow-x-hidden lg:w-full lg:h-full">
@@ -149,7 +158,12 @@ export default function CompHeadTraits({
       ))}
     </div>
   ) : (
-    <div className="grid grid-cols-5 gap-4 items-center">
+    <div
+      className={clsx(
+        "flex flex-wrap gap-4 w-71",
+        result.length < 5 && "justify-center"
+      )}
+    >
       {result.map((trait) => (
         <IconTooltip
           key={trait.apiName}
@@ -160,7 +174,12 @@ export default function CompHeadTraits({
             />
           }
         >
-          <div className="flex justify-center items-center gap-1 text-xl text-black px-1 bg-[#f6a928] rounded-sm">
+          <div
+            className={clsx(
+              "flex justify-center items-center gap-1 text-xl text-black px-1 rounded-sm",
+              styleComp[trait.colors ?? 0] || styleComp[0]
+            )}
+          >
             <Image
               src={trait.icon}
               alt={`${trait.name} icon`}
@@ -168,7 +187,7 @@ export default function CompHeadTraits({
               height={20}
               className="invert"
             />
-            <span className="trait-count">{trait.maxTraits}</span>
+            <span className="leading-[normal]">{trait.maxTraits}</span>
           </div>
         </IconTooltip>
       ))}

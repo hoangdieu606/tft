@@ -102,9 +102,9 @@ export default function CompHead({
         />
       </div>
       <div className="flex flex-col gap-4 justify-center items-center font-semibold sm:w-1/2">
-        <div className="flex flex-col gap-4 justify-center items-center mt-6">
+        <div className="flex flex-col gap-2 sm:gap-4 justify-center items-center sm:mt-6">
           <h2 className="uppercase text-center">Những Lõi Mạnh</h2>
-          <div className="flex flex-wrap justify-center gap-5 mt-2 w-[300px]">
+          <div className="flex flex-wrap justify-center gap-3 sm:gap-5 sm:mt-2 w-[300px]">
             {augments.map(({ apiName }) => (
               <IconTooltip
                 key={apiName}

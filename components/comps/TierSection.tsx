@@ -28,24 +28,25 @@ export default function TierSection({
           <Image
             src={`/assets/images/${tier}-Tier.webp`}
             alt={`Tier ${tier} icon for ranking`}
-            width={130}
-            height={130}
+            width={500}
+            height={500}
             priority
             className="hidden lg:flex w-[130px] h-[130px] object-cover"
           />
           <Image
             src={`/assets/images/${tier}-Tier-Wide.webp`}
             alt={`Wide Tier ${tier} icon for mobile`}
-            width={160}
-            height={46}
-            className="flex lg:hidden absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2"
+            width={630}
+            height={182}
+            className="flex lg:hidden absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[160px] h-[46px]"
           />
           <Image
             src={`/assets/images/${tier}-Tier-Texture.webp`}
             alt={`Tier ${tier} texture background`}
-            width={444}
-            height={56}
-            className="lg:hidden object-cover w-full"
+            width={1842}
+            height={239}
+            priority={true}
+            className="lg:hidden object-cover w-full h-auto"
           />
         </div>
         <div
