@@ -75,9 +75,8 @@ export default function Builder({
         return [];
       }
     }
-    const storedComps = localStorage.getItem("finalComp");
+    const storedComps = sessionStorage.getItem("finalComp");
     if (storedComps) {
-      localStorage.removeItem("finalComp");
       return JSON.parse(storedComps);
     }
     return [];
@@ -96,9 +95,8 @@ export default function Builder({
         return [];
       }
     }
-    const storedAugs = localStorage.getItem("augments");
+    const storedAugs = sessionStorage.getItem("augments");
     if (storedAugs) {
-      localStorage.removeItem("augments");
       return JSON.parse(storedAugs);
     }
     return [];
@@ -109,6 +107,30 @@ export default function Builder({
   const [selectedAugments, setSelectedAugments] = useState<Augment[]>(
     getInitialSelectedAugments
   );
+
+  // State để track việc đã load từ sessionStorage
+  const [hasLoadedFromStorage, setHasLoadedFromStorage] = useState(false);
+
+  // Xóa sessionStorage sau khi đã load dữ liệu thành công
+  useEffect(() => {
+    if (!hasLoadedFromStorage) {
+      // Kiểm tra xem có dữ liệu từ sessionStorage không
+      const hasStoredComps = sessionStorage.getItem("finalComp");
+      const hasStoredAugs = sessionStorage.getItem("augments");
+      
+      // Nếu có dữ liệu từ sessionStorage thì xóa sessionStorage
+      if ((hasStoredComps || hasStoredAugs)) {
+        // Đợi một frame để đảm bảo component đã render xong
+        requestAnimationFrame(() => {
+          sessionStorage.removeItem("finalComp");
+          sessionStorage.removeItem("augments");
+        });
+      }
+      setHasLoadedFromStorage(true);
+    }
+  }, [hasLoadedFromStorage]);
+
+
   const [activeTab, setActiveTab] = useState<
     "champions" | "items" | "augments"
   >("champions");

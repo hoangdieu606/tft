@@ -51,8 +51,8 @@ export default function CompHeadCoppy({
           .filter((aug): aug is Augment => !!aug) // Lọc ra các giá trị undefined và đảm bảo kiểu dữ liệu
       : [];
 
-    localStorage.setItem("finalComp", JSON.stringify(finalComp));
-    localStorage.setItem("augments", JSON.stringify(selectedAugments));
+      sessionStorage.setItem("finalComp", JSON.stringify(finalComp));
+      sessionStorage.setItem("augments", JSON.stringify(selectedAugments));
 
     // Điều hướng đến trang builder
     router.push("/builder");

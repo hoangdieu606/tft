@@ -176,7 +176,7 @@ export default function CompHeadTraits({
         >
           <div
             className={clsx(
-              "flex justify-center items-center gap-1 text-xl text-black px-1 rounded-sm",
+              "flex justify-center items-center w-11 gap-1 text-xl text-black px-1 rounded-sm",
               styleComp[trait.colors ?? 0] || styleComp[0]
             )}
           >
