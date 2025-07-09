@@ -105,11 +105,11 @@ export default function CompHeadTraits({
   };
   const styleComp: { [key: string]: string } = {
     0: "bg-gray-800",
-    1: "bg-amber-700",
+    1: "bg-yellow-700",
     3: "bg-slate-400",
     5: "bg-yellow-400",
     6: "bg-blue-300",
-    4: "bg-red-500",
+    4: "bg-orange-500",
   };
 
   // Render kết quả

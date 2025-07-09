@@ -7,7 +7,8 @@ import {
   ArrowUpCircleIcon,
   ArrowDownCircleIcon,
   PlusCircleIcon,
-} from "@heroicons/react/24/solid";
+} from "@heroicons/react/24/outline";
+import Tooltip from "@mui/material/Tooltip";
 
 interface TierItemProps {
   guide: Guide;
@@ -30,8 +31,8 @@ const TierBadge = ({ tier, tierAugment }: TierBadgeProps) => {
     <div
       className={clsx(
         `tier-${tierAugment}`,
-        "absolute w-[30px] h-[30px] z-20 right-[10px] -top-[5px]",
-        "flex justify-center items-center bg-[var(--tier-color)] rounded-[50%] text-black"
+        "absolute w-[24px] h-[24px] z-20 right-[12px]",
+        "flex justify-center items-center bg-[var(--tier-color)] rounded-[50%] text-black text-xs font-extrabold"
       )}
     >
       {tierAugment}
@@ -45,28 +46,53 @@ interface StickerProps {
 }
 
 const Sticker = ({ sticker }: StickerProps) => {
+  const style =
+    "absolute w-[28px] h-[28px] z-40 right-[10px] -top-[2px] flex justify-center items-center";
+  let tooltipTitle = "";
+  let icon = null;
+
   if (sticker === 2) {
-    return (
-      <div className="absolute w-[30px] h-[30px] z-40 right-[10px] -top-[5px]">
-        <ArrowUpCircleIcon className="h-6 w-6 text-lime-500" />
-      </div>
+    tooltipTitle = "Lên hạng";
+    icon = (
+      <ArrowUpCircleIcon className="absolute inset-0 h-full w-full text-lime-500 fill-[#0f1510]" />
     );
-  }
-  if (sticker === 3) {
-    return (
-      <div className="absolute w-[30px] h-[30px] z-40 right-[10px] -top-[5px]">
-        <ArrowDownCircleIcon className="h-6 w-6 text-red-500" />
-      </div>
+  } else if (sticker === 3) {
+    tooltipTitle = "Xuống hạng";
+    icon = (
+      <ArrowDownCircleIcon className="absolute inset-0 h-full w-full text-red-500 fill-[#0f1510]" />
     );
-  }
-  if (sticker === 1) {
-    return (
-      <div className="absolute w-[30px] h-[30px] z-40 right-[10px] -top-[5px]">
-        <PlusCircleIcon className="h-6 w-6 text-yellow-400" />
-      </div>
+  } else if (sticker === 1) {
+    tooltipTitle = "New";
+    icon = (
+      <PlusCircleIcon className="absolute inset-0 h-full w-full text-yellow-500 fill-[#0f1510]" />
     );
+  } else {
+    return null;
   }
-  return null;
+
+  return (
+    <Tooltip
+      title={tooltipTitle}
+      placement="top"
+      componentsProps={{
+        tooltip: {
+          sx: {
+            backgroundColor: "#0f1510 !important",
+            borderRadius: "4px !important",
+            color: "#fff !important",
+            padding: "4px 8px !important",
+            fontSize: "0.6875rem !important",
+            maxWidth: "300px",
+            margin: "2px",
+            wordWrap: "break-word",
+            fontWeight: 500,
+          },
+        },
+      }}
+    >
+      <div className={style}>{icon}</div>
+    </Tooltip>
+  );
 };
 
 interface SubItemProps {
@@ -121,7 +147,7 @@ export default function TierItem({
       href={`/${page}/${compSlug}`}
     >
       <TierBadge tier={tier} tierAugment={tierAugment} />
-      <Sticker sticker={sticker || 0} />
+      <Sticker sticker={sticker} />
       <div className="flex relative w-[90px] h-[90px]">
         <Hexagon
           iconSize={90}
