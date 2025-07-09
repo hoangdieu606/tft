@@ -3,6 +3,11 @@ import Link from "next/link";
 import Hexagon from "@/components/comps/Hexagon";
 import { DataPageKeys } from "@/lib/dataFilter";
 import { Guide, Champion, Item, Augment } from "@/lib/types";
+import {
+  ArrowUpCircleIcon,
+  ArrowDownCircleIcon,
+  PlusCircleIcon,
+} from "@heroicons/react/24/solid";
 
 interface TierItemProps {
   guide: Guide;
@@ -34,6 +39,36 @@ const TierBadge = ({ tier, tierAugment }: TierBadgeProps) => {
   );
 };
 
+// Sticker
+interface StickerProps {
+  sticker: number;
+}
+
+const Sticker = ({ sticker }: StickerProps) => {
+  if (sticker === 2) {
+    return (
+      <div className="absolute w-[30px] h-[30px] z-40 right-[10px] -top-[5px]">
+        <ArrowUpCircleIcon className="h-6 w-6 text-lime-500" />
+      </div>
+    );
+  }
+  if (sticker === 3) {
+    return (
+      <div className="absolute w-[30px] h-[30px] z-40 right-[10px] -top-[5px]">
+        <ArrowDownCircleIcon className="h-6 w-6 text-red-500" />
+      </div>
+    );
+  }
+  if (sticker === 1) {
+    return (
+      <div className="absolute w-[30px] h-[30px] z-40 right-[10px] -top-[5px]">
+        <PlusCircleIcon className="h-6 w-6 text-yellow-400" />
+      </div>
+    );
+  }
+  return null;
+};
+
 interface SubItemProps {
   iconSrc?: string;
   name?: string;
@@ -62,7 +97,15 @@ export default function TierItem({
   augmentsMap,
   page,
 }: TierItemProps) {
-  const { mainChampion, mainItem, mainAugment, tier, title, compSlug } = guide;
+  const {
+    mainChampion,
+    mainItem,
+    mainAugment,
+    tier,
+    title,
+    compSlug,
+    sticker,
+  } = guide;
 
   const iconChamp = championsMap[mainChampion?.apiName]?.icon;
   const costChamp = championsMap[mainChampion?.apiName]?.cost;
@@ -78,7 +121,7 @@ export default function TierItem({
       href={`/${page}/${compSlug}`}
     >
       <TierBadge tier={tier} tierAugment={tierAugment} />
-
+      <Sticker sticker={sticker || 0} />
       <div className="flex relative w-[90px] h-[90px]">
         <Hexagon
           iconSize={90}
