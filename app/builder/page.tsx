@@ -65,7 +65,6 @@ export default async function BuilderPage() {
 
   const championsMap = keyBy(champions, "apiName");
   const itemsMap = keyBy(items, "apiName");
-  const augmentsMap = keyBy(augments, "apiName");
   const traitsMap = keyBy(traits, "apiName");
 
   // get Initial Data champions 1 cost, items type: craftables, augments tier: silver
@@ -83,7 +82,6 @@ export default async function BuilderPage() {
         championsMap={championsMap}
         itemsMap={itemsMap}
         traitsMap={traitsMap}
-        augmentsMap={augmentsMap}
         initialListChampions={initialListChampions}
         initialListItems={initialListItems}
         initialListAugments={initialListAugments}

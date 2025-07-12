@@ -81,10 +81,8 @@ export default async function TierDetailRevivalPage({
   }
 
   const championsMap = keyBy(dataChampions.data, "apiName");
-  const setNumber =
-    typeof dataChampions.set === "number"
-      ? dataChampions.set
-      : parseFloat(dataChampions.set as string) || 0;
+  const setNumber = dataChampions.set || 13;
+  const currentSet = dataChampions.currentSet || 15;
 
   const traitsMap = keyBy(dataTraits.data, "apiName");
   const itemsMap = keyBy(dataItems.data, "apiName");
@@ -98,6 +96,7 @@ export default async function TierDetailRevivalPage({
       itemsMap={itemsMap}
       augmentsMap={augmentsMap}
       setNumber={setNumber}
+      currentSet={currentSet}
     />
   );
 }

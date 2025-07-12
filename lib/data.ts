@@ -90,3 +90,50 @@ export const DataFetcher = cache(async <T extends DataType>(
     return null as FetchDataReturn<T>;
   }
 });
+
+// Function để lấy thông tin set version
+export const getSetVersionInfo = cache(async () => {
+  try {
+    // Đọc từ file champions.json để lấy metadata
+    const filePath = join(process.cwd(), 'public', 'data', 'auto', 'champions.json');
+    const fileContent = readFileSync(filePath, 'utf-8');
+    const data = JSON.parse(fileContent);
+
+    if (data && typeof data.set === 'number' && typeof data.revivalSet === 'number') {
+      return {
+        currentSet: data.set,
+        revivalSet: data.revivalSet,
+        version: data.version || 'unknown'
+      };
+    }
+
+    // Fallback: đọc từ file riêng biệt
+    try {
+      const setVersionPath = join(process.cwd(), 'public', 'data', 'auto', 'setVersion');
+      const revivalSetPath = join(process.cwd(), 'public', 'data', 'auto', 'revivalSet');
+      
+      const currentSet = parseInt(readFileSync(setVersionPath, 'utf-8').trim());
+      const revivalSet = parseInt(readFileSync(revivalSetPath, 'utf-8').trim());
+      
+      return {
+        currentSet,
+        revivalSet,
+        version: 'unknown'
+      };
+    } catch (fallbackError) {
+      console.error('Lỗi khi đọc file fallback:', fallbackError);
+      return {
+        currentSet: 14,
+        revivalSet: 10,
+        version: 'unknown'
+      };
+    }
+  } catch (error) {
+    console.error('Lỗi khi lấy thông tin set version:', error);
+    return {
+      currentSet: 14,
+      revivalSet: 10,
+      version: 'unknown'
+    };
+  }
+});

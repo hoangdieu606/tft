@@ -9,12 +9,16 @@ interface Props {
   page: DataPageKeys;
   filterType: string;
   setNumber: number;
+  currentSet?: number;
+  revivalSet?: number;
 }
 
 export default function PageMenu({
   page,
   filterType = "Show All",
   setNumber,
+  currentSet = 15,
+  revivalSet = 13,
 }: Props) {
   const { linkList, filterList } = dataFilter(page);
   const router = useRouter();
@@ -56,11 +60,11 @@ export default function PageMenu({
 
   const setOptions = [
     {
-      text: `Set 14`,
+      text: `Set ${currentSet}`,
       href: pageSet,
     },
     {
-      text: "Set 10",
+      text: `Set ${revivalSet}`,
       href: pageRevival,
     },
   ];

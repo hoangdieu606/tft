@@ -38,7 +38,6 @@ interface BuilderProps {
   championsMap: Record<string, Champion>;
   traitsMap: Record<string, Trait>;
   itemsMap: Record<string, Item>;
-  augmentsMap: Record<string, Augment>;
   initialListChampions: Champion[];
   initialListItems: Item[];
   initialListAugments: Augment[];
@@ -53,7 +52,6 @@ export default function Builder({
   championsMap,
   traitsMap,
   itemsMap,
-  augmentsMap,
   initialListChampions,
   initialListItems,
   initialListAugments,

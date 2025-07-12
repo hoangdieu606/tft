@@ -40,21 +40,21 @@ export default async function TierItems() {
 
   const itemsMap = keyBy(items, "apiName");
 
-  const set =
-    typeof dataItems.set === "number"
-      ? dataItems.set
-      : parseFloat(dataItems.set as string) || 0;
+  const setNumber = dataItems.set || 15;
+  const revivalSet = dataItems.revivalSet || 13;
   const patch = dataItems.version;
 
   return (
     <>
-      <Title page="tierlist-items" set={set} patch={patch} />
+      <Title page="tierlist-items" set={setNumber} patch={patch} />
       <Suspense fallback={<div>Đang tải dữ liệu...</div>}>
         <TierItemsDisplay
           items={items}
           itemsMap={itemsMap}
           page="tierlist-items"
-          setNumber={set}
+          setNumber={setNumber}
+          currentSet={setNumber}
+          revivalSet={revivalSet}
         />
       </Suspense>
     </>

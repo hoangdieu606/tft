@@ -14,6 +14,7 @@ interface CompPostProps {
   itemsMap: Record<string, Item>;
   augmentsMap: Record<string, Augment>;
   setNumber: number;
+  currentSet: number;
 }
 export default function CompPost({
   selectedGuide,
@@ -22,6 +23,7 @@ export default function CompPost({
   itemsMap,
   augmentsMap,
   setNumber,
+  currentSet,
 }: CompPostProps) {
   const { finalComp, earlyComp, altBuilds, carousel, tips } = selectedGuide;
   return (
@@ -33,6 +35,7 @@ export default function CompPost({
         itemsMap={itemsMap}
         augmentsMap={augmentsMap}
         setNumber={setNumber}
+        currentSet={currentSet}
       />
       <div className="flex flex-col border-t-2 border-t-green-900 md:border-2 md:border-green-900 pt-8 pb-10 gap-8 -mt-[2px]">
         <h2 className="uppercase text-center">Đội hình hoàn thiện</h2>

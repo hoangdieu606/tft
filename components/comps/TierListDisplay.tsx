@@ -19,6 +19,8 @@ interface TierListDisplayProps {
   augmentsMap: Record<string, Augment>;
   page: DataPageKeys;
   setNumber: number;
+  currentSet?: number;
+  revivalSet?: number;
 }
 export default function TierListDisplay({
   guides,
@@ -26,7 +28,9 @@ export default function TierListDisplay({
   augmentsMap,
   itemsMap,
   page,
-  setNumber
+  setNumber,
+  currentSet = 15,
+  revivalSet = 13
 }: TierListDisplayProps) {
   const searchParams = useSearchParams();
   const filterType = searchParams.get("type") ?? "Show All";
@@ -51,7 +55,13 @@ export default function TierListDisplay({
 
   return (
     <>
-      <PageMenu page={page} filterType={filterType} setNumber={setNumber} />
+      <PageMenu 
+        page={page} 
+        filterType={filterType} 
+        setNumber={setNumber}
+        currentSet={currentSet}
+        revivalSet={revivalSet}
+      />
       <div className="flex flex-col gap-5" role="navigation">
         {(["S", "A", "B", "C", "X"] as const).map(
           (tier) =>

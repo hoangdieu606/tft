@@ -17,10 +17,14 @@ export async function generateMetadata({ params }: TierDetailPageProps) {
   const guidesData = (await DataFetcher(
     "guides"
   )) as GuidesDataResponse<Guide> | null;
+  const championsData = (await DataFetcher(
+    "champions"
+  )) as GenericDataResponse<Champion> | null;
   const guide = guidesData?.guides.find((g) => g.compSlug === compSlug);
+  const patch = championsData?.version;
 
   return {
-    title: guide?.title || `Tier List - ${compSlug}`,
+    title: `${guide?.title} - Patch ${patch}` || `Tier List - ${compSlug}`,
     description: guide?.augmentsTip,
   };
 }
@@ -34,7 +38,6 @@ export async function generateStaticParams() {
       console.error("Failed to fetch guides data for generateStaticParams");
       return [];
     }
-    console.log("Generated compSlugs:", guidesData.guides.length);
     return guidesData.guides.map((guide) => ({
       compSlug: guide.compSlug,
     }));
@@ -77,10 +80,7 @@ export default async function TierDetailPage({ params }: TierDetailPageProps) {
   }
 
   const championsMap = keyBy(dataChampions.data, "apiName");
-  const setNumber =
-    typeof dataChampions.set === "number"
-      ? dataChampions.set
-      : parseFloat(dataChampions.set as string) || 0;
+  const setNumber = dataChampions.set || 15;
 
   const traitsMap = keyBy(dataTraits.data, "apiName");
   const itemsMap = keyBy(dataItems.data, "apiName");
@@ -94,6 +94,7 @@ export default async function TierDetailPage({ params }: TierDetailPageProps) {
       itemsMap={itemsMap}
       augmentsMap={augmentsMap}
       setNumber={setNumber}
+      currentSet={setNumber}
     />
   );
 }

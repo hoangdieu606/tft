@@ -15,12 +15,16 @@ interface AugmentsDisplayProps {
   augments: Augment[];
   page: DataPageKeys;
   setNumber: number;
+  currentSet?: number;
+  revivalSet?: number;
 }
 
 export default function AugmentsDisplay({
   augments,
   page,
   setNumber,
+  currentSet = 15,
+  revivalSet = 13,
 }: AugmentsDisplayProps) {
   const searchParams = useSearchParams();
   const filterType = searchParams.get("type") ?? "Show All";
@@ -37,7 +41,13 @@ export default function AugmentsDisplay({
 
   return (
     <>
-      <PageMenu page={page} filterType={filterType} setNumber={setNumber} />
+      <PageMenu 
+        page={page} 
+        filterType={filterType} 
+        setNumber={setNumber}
+        currentSet={currentSet}
+        revivalSet={revivalSet}
+      />
       <AugsList augments={filteredAugments} />
     </>
   );

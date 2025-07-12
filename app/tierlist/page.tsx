@@ -35,7 +35,7 @@ export default async function TierListPage() {
     await Promise.all([
       DataFetcher("guides") as Promise<{ guides: Guide[] } | undefined>,
       DataFetcher("champions") as Promise<
-        { data: Champion[]; set: string | number; version: string } | undefined
+        { data: Champion[]; set: string | number; version: string; revivalSet?: number } | undefined
       >,
       DataFetcher("items") as Promise<{ data: Item[] } | undefined>,
       DataFetcher("augments") as Promise<{ data: Augment[] } | undefined>,
@@ -63,8 +63,10 @@ export default async function TierListPage() {
   const set =
     typeof dataChampions.set === "number"
       ? dataChampions.set
-      : parseFloat(dataChampions.set as string) || 0;
+      : parseFloat(dataChampions.set as string) || 15;
   const patch = dataChampions.version;
+  
+  const revivalSet = dataChampions.revivalSet || 13;
 
   return (
     <>
@@ -77,6 +79,8 @@ export default async function TierListPage() {
           augmentsMap={augmentsMap}
           page="tierlist"
           setNumber={set}
+          currentSet={set}
+          revivalSet={revivalSet}
         />
       </Suspense>
     </>

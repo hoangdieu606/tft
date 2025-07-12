@@ -1,5 +1,12 @@
 import { DataFetcher } from "@/lib/data";
-import { Champion, Item, Augment, Guide } from "@/lib/types";
+import {
+  Champion,
+  Item,
+  Augment,
+  Guide,
+  GenericDataResponse,
+  GuidesDataResponse,
+} from "@/lib/types";
 import keyBy from "lodash/keyBy";
 import TierListDisplay from "@/components/comps/TierListDisplay";
 import Title from "@/components/Title";
@@ -33,12 +40,16 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function TierListRevivalPage() {
   const [guidesData, dataChampions, dataItems, dataAugments] =
     await Promise.all([
-      DataFetcher("guides-revival") as Promise<{ guides: Guide[] } | undefined>,
-      DataFetcher("champions-revival") as Promise<
-        { data: Champion[]; set: string | number; version: string } | undefined
+      DataFetcher("guides-revival") as Promise<
+        GuidesDataResponse<Guide> | undefined
       >,
-      DataFetcher("items-revival") as Promise<{ data: Item[] } | undefined>,
-      DataFetcher("augments-revival") as Promise<{ data: Augment[] } | undefined>,
+      DataFetcher(
+        "champions-revival"
+      ) as Promise<GenericDataResponse<Champion> | null>,
+      DataFetcher("items-revival") as Promise<GenericDataResponse<Item> | null>,
+      DataFetcher(
+        "augments-revival"
+      ) as Promise<GenericDataResponse<Augment> | null>,
     ]);
 
   if (
@@ -60,15 +71,13 @@ export default async function TierListRevivalPage() {
   const itemsMap = keyBy(items, "apiName");
   const augmentsMap = keyBy(augments, "apiName");
 
-  const set =
-    typeof dataChampions.set === "number"
-      ? dataChampions.set
-      : parseFloat(dataChampions.set as string) || 0;
+  const setNumber = dataChampions.set || 13;
+  const currentSet = dataChampions.currentSet;
   const patch = dataChampions.version;
 
   return (
     <>
-      <Title page="tierlist" set={set} patch={patch} />
+      <Title page="tierlist" set={setNumber} patch={patch} />
       <Suspense fallback={<div>Đang tải dữ liệu...</div>}>
         <TierListDisplay
           guides={guides}
@@ -76,7 +85,9 @@ export default async function TierListRevivalPage() {
           itemsMap={itemsMap}
           augmentsMap={augmentsMap}
           page="tierlist-revival"
-          setNumber={10}
+          setNumber={setNumber}
+          currentSet={currentSet}
+          revivalSet={setNumber}
         />
       </Suspense>
     </>

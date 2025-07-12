@@ -95,15 +95,15 @@ export default function BuilderAugments({
           </div>
           <div className="rounded-2xl h-[68vh] pt-2 pb-8 overflow-y-auto">
             <div className="grid grid-cols-[repeat(auto-fill,minmax(44px,1fr))] md:grid-cols-[repeat(auto-fill,minmax(60px,1fr))] gap-2">
-              {listAugments.map((aug) => {
+              {listAugments.map((aug, index) => {
                 const isSelected = selectedAugments.some(
                   (a) => a.apiName === aug.apiName
                 );
                 return (
                   <div
-                    key={aug.apiName}
+                    key={index}
                     className={clsx(
-                     `tier-${aug.tier2} text-[10px] text-center cursor-pointer`,
+                      `tier-${aug.tier2} text-[10px] text-center cursor-pointer`,
                       isSelected && "border-2  border-(--tier-color) rounded-md"
                     )}
                     onClick={() => onAugmentClick(aug)}

@@ -17,12 +17,16 @@ interface TierItemsDisplayProps {
   itemsMap: Record<string, Item>;
   page: DataPageKeys;
   setNumber: number;
+  currentSet?: number;
+  revivalSet?: number;
 }
 export default function TierItemsDisplay({
   items,
   itemsMap,
   page,
   setNumber,
+  currentSet = 15,
+  revivalSet = 13,
 }: TierItemsDisplayProps) {
   const searchParams = useSearchParams();
   const filterType = searchParams.get("type") ?? "Show All";
@@ -51,7 +55,13 @@ export default function TierItemsDisplay({
 
   return (
     <>
-      <PageMenu page={page} filterType={filterType} setNumber={setNumber} />
+      <PageMenu
+        page={page}
+        filterType={filterType}
+        setNumber={setNumber}
+        currentSet={currentSet}
+        revivalSet={revivalSet}
+      />
       <div
         className="tier-comp-container flex flex-col gap-5"
         role="navigation"

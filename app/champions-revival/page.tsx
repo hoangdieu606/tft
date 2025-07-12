@@ -47,10 +47,8 @@ export default async function ChampionsRevivalPage() {
   const champions = dataChampions.data || [];
   const traits = dataTraits.data || [];
   const traitsMap = keyBy(traits, "apiName");
-  const setNumber =
-    typeof dataChampions.set === "number"
-      ? dataChampions.set
-      : parseFloat(dataChampions.set as string) || 0;
+  const setNumber = dataChampions.set || 13;
+  const currentSet = dataChampions.currentSet;
 
   return (
     <>
@@ -61,6 +59,8 @@ export default async function ChampionsRevivalPage() {
           champions={champions}
           traitsMap={traitsMap}
           setNumber={setNumber}
+          currentSet={currentSet}
+          revivalSet={setNumber}
         />
       </Suspense>
     </>

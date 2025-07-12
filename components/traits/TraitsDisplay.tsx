@@ -17,6 +17,8 @@ interface TraitsDisplayProps {
   traitsMap: Record<string, Trait>;
   page: DataPageKeys;
   setNumber: number;
+  currentSet?: number;
+  revivalSet?: number;
 }
 
 export default function TraitsDisplay({
@@ -25,6 +27,8 @@ export default function TraitsDisplay({
   traitsMap,
   page,
   setNumber,
+  currentSet = 15,
+  revivalSet = 13,
 }: TraitsDisplayProps) {
   const searchParams = useSearchParams();
   const filterType = searchParams.get("type") ?? "Show All";
@@ -42,7 +46,13 @@ export default function TraitsDisplay({
 
   return (
     <>
-      <PageMenu page={page} filterType={filterType} setNumber={setNumber} />
+      <PageMenu 
+        page={page} 
+        filterType={filterType} 
+        setNumber={setNumber}
+        currentSet={currentSet}
+        revivalSet={revivalSet}
+      />
       <TraitList
         traits={filteredTraits}
         championsMap={championsMap}

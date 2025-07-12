@@ -18,9 +18,17 @@ interface ItemsDisplayProps {
   items: Item[];
   page: DataPageKeys;
   setNumber: number;
+  currentSet?: number;
+  revivalSet?: number;
 }
 
-export default function ItemsDisplay({ items, page, setNumber }: ItemsDisplayProps) {
+export default function ItemsDisplay({ 
+  items, 
+  page, 
+  setNumber, 
+  currentSet = 15, 
+  revivalSet = 13 
+}: ItemsDisplayProps) {
   const searchParams = useSearchParams();
   const filterType = searchParams.get("type") ?? "Show All";
 
@@ -37,7 +45,13 @@ export default function ItemsDisplay({ items, page, setNumber }: ItemsDisplayPro
 
   return (
     <>
-      <PageMenu page={page} filterType={filterType} setNumber={setNumber} />
+      <PageMenu 
+        page={page} 
+        filterType={filterType} 
+        setNumber={setNumber}
+        currentSet={currentSet}
+        revivalSet={revivalSet}
+      />
       {/* Truyền cả danh sách đã lọc và danh sách đầy đủ */}
       <ItemsList items={filteredItems} itemsMap={itemsMap} />
     </>

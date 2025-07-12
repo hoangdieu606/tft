@@ -2,6 +2,8 @@
 export interface GenericDataResponse<T> {
   set: number;
   version: string;
+  currentSet?:number;
+  revivalSet?: number;
   data: T[];
 }
 

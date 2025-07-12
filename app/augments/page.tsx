@@ -41,12 +41,21 @@ export default async function AugsPage() {
   const set =
     typeof mainData.set === "number"
       ? mainData.set
-      : parseFloat(mainData.set as string) || 0;
+      : parseFloat(mainData.set as string) || 15;
+  
+  const revivalSet = mainData.revivalSet || 13;
+  
   return (
     <>
       <Title page="augments" set={set} patch={mainData.version} />
       <Suspense fallback={<div>Đang tải dữ liệu...</div>}>
-        <AugmentsDisplay augments={augments} page="augments" setNumber={set} />
+        <AugmentsDisplay 
+          augments={augments} 
+          page="augments" 
+          setNumber={set}
+          currentSet={set}
+          revivalSet={revivalSet}
+        />
       </Suspense>
     </>
   );

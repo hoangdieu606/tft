@@ -38,10 +38,8 @@ export default async function ItemsRevivalPage() {
   }
 
   const items = mainData.data || [];
-  const setNumber =
-    typeof mainData.set === "number"
-      ? mainData.set
-      : parseFloat(mainData.set as string) || 0;
+  const setNumber = mainData.set || 13;
+  const currentSet = mainData.currentSet;
 
   return (
     <>
@@ -51,6 +49,8 @@ export default async function ItemsRevivalPage() {
           items={items}
           page="items-revival"
           setNumber={setNumber}
+          currentSet={currentSet}
+          revivalSet={setNumber}
         />
       </Suspense>
     </>

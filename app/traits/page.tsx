@@ -50,7 +50,9 @@ export default async function TraitsPage() {
   const setNumber =
     typeof mainData.set === "number"
       ? mainData.set
-      : parseFloat(mainData.set as string) || 0;
+      : parseFloat(mainData.set as string) || 15;
+  
+  const revivalSet = mainData.revivalSet || 13;
 
   return (
     <>
@@ -62,6 +64,8 @@ export default async function TraitsPage() {
           traitsMap={traitsMap}
           page="traits"
           setNumber={setNumber}
+          currentSet={setNumber}
+          revivalSet={revivalSet}
         />
       </Suspense>
     </>

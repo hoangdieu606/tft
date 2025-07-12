@@ -18,6 +18,7 @@ interface CompHeadCoppyProps {
   championsMap: Record<string, Champion>;
   augmentsMap: Record<string, Augment>;
   setNumber: number;
+  currentSet: number;
   filterType?: string;
 }
 export default function CompHeadCoppy({
@@ -26,6 +27,7 @@ export default function CompHeadCoppy({
   championsMap,
   augmentsMap,
   setNumber,
+  currentSet,
 }: CompHeadCoppyProps) {
   const router = useRouter();
 
@@ -52,14 +54,15 @@ export default function CompHeadCoppy({
           .filter((aug): aug is Augment => !!aug) // Lọc ra các giá trị undefined và đảm bảo kiểu dữ liệu
       : [];
 
-      sessionStorage.setItem("finalComp", JSON.stringify(finalComp));
-      sessionStorage.setItem("augments", JSON.stringify(selectedAugments));
+    sessionStorage.setItem("finalComp", JSON.stringify(finalComp));
+    sessionStorage.setItem("augments", JSON.stringify(selectedAugments));
 
-    // Điều hướng đến trang builder
-    router.push("/builder");
-  };
-  const handleGoBack = () => {
-    router.back(); // Sử dụng phương thức .back() của router
+    // Điều hướng đến trang builder hoặc builder-revival
+    if (setNumber === currentSet) {
+      router.push("/builder");
+    } else {
+      router.push("/builder-revival");
+    }
   };
 
   return (
@@ -112,7 +115,7 @@ export default function CompHeadCoppy({
         </MenuItems>
       </Menu>
       <Link
-        href="/tierlist"
+        href={setNumber === currentSet ? "/tierlist" : "/tierlist-revival"}
         className="bg-green-500 w-full px-4 py-[2px] rounded-full hover:bg-green-700 data-focus:bg-green-700 cursor-pointer"
       >
         <XMarkIcon className="size-4 fill-black" />

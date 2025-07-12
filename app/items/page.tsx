@@ -38,16 +38,20 @@ export default async function ItemsPage() {
   }
 
   const items = mainData.data || [];
-  const setNumber =
-    typeof mainData.set === "number"
-      ? mainData.set
-      : parseFloat(mainData.set as string) || 0;
+  const setNumber = mainData.set || 15;
+  const revivalSet = mainData.revivalSet || 13;
 
   return (
     <>
       <Title page="items" set={setNumber} patch={mainData.version} />
       <Suspense fallback={<div>Đang tải dữ liệu...</div>}>
-        <ItemsDisplay items={items} page="items" setNumber={setNumber} />
+        <ItemsDisplay
+          items={items}
+          page="items"
+          setNumber={setNumber}
+          currentSet={setNumber}
+          revivalSet={revivalSet}
+        />
       </Suspense>
     </>
   );
