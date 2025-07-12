@@ -574,7 +574,6 @@ export default function Builder({
               championsMap={championsMap}
               traitsMap={traitsMap}
               itemsMap={itemsMap}
-              augmentsMap={augmentsMap}
               isBuilder={true}
             />
           ) : (

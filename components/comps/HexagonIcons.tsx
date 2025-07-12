@@ -16,6 +16,7 @@ interface HexagonIconsProps {
   isTooltip?: boolean;
   styleHasItem?: string;
   styleNotItem?: string;
+  sizeHexagon?: string;
 }
 
 function HexagonIcons({
@@ -26,21 +27,27 @@ function HexagonIcons({
   traitsMap,
   stars,
   isTooltip = true,
-  styleHasItem="-bottom-6 md:-bottom-6",
-  styleNotItem="-bottom-5 md:-bottom-5"
+  styleHasItem = "-bottom-6 md:-bottom-6",
+  styleNotItem = "-bottom-5 md:-bottom-5",
+  sizeHexagon,
 }: HexagonIconsProps) {
   const champ = championsMap[apiName] ?? {};
   const itemLength = items.length;
   return (
     <div
-      className={`post-cost-${champ.cost} flex relative w-full aspect-square text-xs`}
+      className={clsx(
+        `post-cost-${champ.cost} flex relative text-xs`,
+        sizeHexagon ? sizeHexagon : "w-full aspect-square"
+      )}
     >
       {(stars === 3 || stars === 4) && (
         <div
           className={clsx(
             "absolute h-[22%] flex justify-center items-center -top-[6px] left-2/4 -translate-x-1/2 -skew-x-[8deg] text-xs px-1 z-10",
-            stars === 3 && "bg-[#ffc107] [box-shadow:0_0_10px_2px_#ffc10766] w-[75%]",
-            stars === 4 && "bg-[#00ff90] [box-shadow:0_0_10px_2px_#28cd5766] w-[80%]"
+            stars === 3 &&
+              "bg-[#ffc107] [box-shadow:0_0_10px_2px_#ffc10766] w-[75%]",
+            stars === 4 &&
+              "bg-[#00ff90] [box-shadow:0_0_10px_2px_#28cd5766] w-[80%]"
           )}
         >
           {Array.from({ length: stars }).map((_, i) => (
@@ -54,18 +61,10 @@ function HexagonIcons({
             <ChampionCard champion={champ} traitsMap={traitsMap} />
           }
         >
-          <Hexagon
-            iconSize={90}
-            imageSrc={champ.icon}
-            name={champ.name}
-          />
+          <Hexagon iconSize={90} imageSrc={champ.icon} name={champ.name} />
         </IconTooltip>
       ) : (
-        <Hexagon
-          iconSize={90}
-          imageSrc={champ.icon}
-          name={champ.name}
-        />
+        <Hexagon iconSize={90} imageSrc={champ.icon} name={champ.name} />
       )}
 
       {itemLength > 0 && (

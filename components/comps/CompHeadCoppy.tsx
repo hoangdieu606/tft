@@ -10,6 +10,7 @@ import {
 import { FinalComp, Champion, Carousel, Augment } from "@/lib/types";
 import { useRouter } from "next/navigation";
 import { copyToClipboard, teamCode } from "@/lib/tools";
+import Link from "next/link";
 
 interface CompHeadCoppyProps {
   finalComp: FinalComp[];
@@ -110,12 +111,12 @@ export default function CompHeadCoppy({
           </MenuItem>
         </MenuItems>
       </Menu>
-      <button
-        onClick={handleGoBack}
+      <Link
+        href="/tierlist"
         className="bg-green-500 w-full px-4 py-[2px] rounded-full hover:bg-green-700 data-focus:bg-green-700 cursor-pointer"
       >
         <XMarkIcon className="size-4 fill-black" />
-      </button>
+      </Link>
     </div>
   );
 }

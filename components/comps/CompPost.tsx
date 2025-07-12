@@ -38,16 +38,16 @@ export default function CompPost({
         <h2 className="uppercase text-center">Đội hình hoàn thiện</h2>
         <div className="flex flex-wrap justify-center items-center gap-6">
           {finalComp.map((obj, index) => (
-            <div key={index} className="w-24 h-24">
-              <HexagonIcons
-                apiName={obj.apiName}
-                championsMap={championsMap}
-                items={obj.items}
-                itemsMap={itemsMap}
-                traitsMap={traitsMap}
-                stars={obj.stars}
-              />
-            </div>
+            <HexagonIcons
+              key={index}
+              apiName={obj.apiName}
+              championsMap={championsMap}
+              items={obj.items}
+              itemsMap={itemsMap}
+              traitsMap={traitsMap}
+              stars={obj.stars}
+              sizeHexagon="w-24 h-24"
+            />
           ))}
         </div>
       </div>
@@ -56,16 +56,16 @@ export default function CompPost({
         <h2 className="uppercase text-center">Đội hình đầu trận</h2>
         <div className="flex flex-wrap justify-center items-center gap-4">
           {earlyComp.map((obj, index) => (
-            <div key={index} className="w-18 h-18">
-              <HexagonIcons
-                apiName={obj.apiName}
-                championsMap={championsMap}
-                items={obj.items}
-                itemsMap={itemsMap}
-                traitsMap={traitsMap}
-                stars={obj.stars}
-              />
-            </div>
+            <HexagonIcons
+              key={index}
+              apiName={obj.apiName}
+              championsMap={championsMap}
+              items={obj.items}
+              itemsMap={itemsMap}
+              traitsMap={traitsMap}
+              stars={obj.stars}
+              sizeHexagon="w-18 h-18"
+            />
           ))}
         </div>
       </div>
@@ -97,16 +97,16 @@ export default function CompPost({
           <h2 className="uppercase text-center">Tạo tác nếu có</h2>
           <div className="flex flex-wrap justify-center items-center gap-4">
             {altBuilds.map((obj, index) => (
-              <div key={index} className="w-24 h-24">
-                <HexagonIcons
-                  apiName={obj.apiName}
-                  championsMap={championsMap}
-                  items={obj.items}
-                  itemsMap={itemsMap}
-                  traitsMap={traitsMap}
-                  stars={obj.stars}
-                />
-              </div>
+              <HexagonIcons
+                key={index}
+                apiName={obj.apiName}
+                championsMap={championsMap}
+                items={obj.items}
+                itemsMap={itemsMap}
+                traitsMap={traitsMap}
+                stars={obj.stars}
+                sizeHexagon="w-24 h-24"
+              />
             ))}
           </div>
         </div>

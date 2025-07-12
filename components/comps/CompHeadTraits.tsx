@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { FinalComp, Champion, Trait, Item, Augment } from "@/lib/types";
+import { FinalComp, Champion, Trait, Item } from "@/lib/types";
 import IconTooltip from "../IconTooltip";
 import TraitCard from "../traits/TraitCard";
 import clsx from "clsx";
@@ -19,7 +19,6 @@ interface CompHeadTraitsProps {
   championsMap: Record<string, Champion>;
   traitsMap: Record<string, Trait>;
   itemsMap: Record<string, Item>;
-  augmentsMap: Record<string, Augment>;
   isBuilder?: boolean;
 }
 

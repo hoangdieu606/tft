@@ -98,7 +98,6 @@ export default function CompHead({
           championsMap={championsMap}
           traitsMap={traitsMap}
           itemsMap={itemsMap}
-          augmentsMap={augmentsMap}
         />
       </div>
       <div className="flex flex-col gap-4 justify-center items-center font-semibold sm:w-1/2">

@@ -1,6 +1,6 @@
 // lib/types.ts
 export interface GenericDataResponse<T> {
-  set: string | number;
+  set: number;
   version: string;
   data: T[];
 }
