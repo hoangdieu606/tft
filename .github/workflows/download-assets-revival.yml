@@ -15,7 +15,7 @@ concurrency:
 jobs:
   download-assets:
     runs-on: ubuntu-latest
-    timeout-minutes: 30 # Dừng workflow sau 30 phút
+    timeout-minutes: 10 # Dừng workflow sau 10 phút
 
     steps:
       - name: Checkout repository

@@ -1,0 +1,297 @@
+name: Download TFT PBE Assets
+
+on:
+  schedule:
+    - cron: "20 00 * * *" # Chạy lúc 00:20 UTC (07:20 +7)
+  workflow_dispatch:
+
+permissions:
+  contents: write # Quyền đọc và ghi nội dung repository
+
+concurrency:
+  group: tft-pbe-assets-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  download-assets:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10 # Dừng workflow sau 10 phút
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Kiểm tra sự tồn tại và so sánh setVersion và setPBE
+        run: |
+          if [ ! -f public/data/auto/setVersion ] || [ ! -f public/data/auto/setPBE ]; then
+            echo "Một trong hai file setVersion hoặc setPBE không tồn tại, thoát workflow"
+            exit 0
+          fi
+          set_version=$(cat public/data/auto/setVersion)
+          set_pbe=$(cat public/data/auto/setPBE)
+          if [ "$set_version" = "$set_pbe" ]; then
+            echo "chưa có mùa TFT mới trên PBE"
+            exit 0
+          fi
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Kiểm tra trạng thái repository và xử lý thay đổi chưa commit
+        run: |
+          git config --global user.name 'github-actions[bot]'
+          git config --global user.email 'github-actions[bot]@users.noreply.github.com'
+          if [ -n "$(git status --porcelain)" ]; then
+            echo "Unstaged changes detected, stashing them..."
+            git add .
+            git stash
+          fi
+
+      - name: Pull với rebase từ remote
+        run: |
+          git pull origin main --rebase || { echo "Pull failed, aborting rebase"; git rebase --abort; exit 1; }
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Áp dụng stash nếu có
+        run: |
+          if git stash list | grep -q "stash"; then
+            echo "Applying stashed changes..."
+            git stash pop || { echo "Stash pop failed, resolving conflicts may be needed"; exit 1; }
+          fi
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Cache node modules
+        uses: actions/cache@v4
+        with:
+          path: ~/.npm
+          key: ${{ runner.os }}-node-${{ hashFiles('package-lock.json') }}
+          restore-keys: |
+            ${{ runner.os }}-node-
+
+      - name: Install dependencies
+        run: npm ci
+        # Sử dụng npm ci để đảm bảo tái hiện chính xác dependencies từ package-lock.json
+
+      - name: Tạo script JavaScript
+        run: |
+          mkdir -p .github/scripts
+          cat << 'EOF' > .github/scripts/download_tft_pbe_assets.cjs
+          const axios = require('axios');
+          const fs = require('fs').promises;
+          const path = require('path');
+          const { default: PQueue } = require('p-queue');
+
+          async function getCurrentSet(filePath) {
+            try {
+              const data = await fs.readFile(filePath, 'utf8');
+              return data.trim();
+            } catch (error) {
+              return '0';
+            }
+          }
+
+          async function downloadImageWithRetry(imageUrl, savePath, retries = 3, delay = 10000) {
+            // Thêm protocol https:// nếu URL thiếu
+            if (imageUrl && !imageUrl.startsWith('http://') && !imageUrl.startsWith('https://')) {
+              imageUrl = 'https:' + imageUrl;
+            }
+
+            for (let i = 0; i < retries; i++) {
+              try {
+                const response = await axios.get(imageUrl, { responseType: 'stream', timeout: 120000 });
+                if (response.status === 200) {
+                  await fs.mkdir(path.dirname(savePath), { recursive: true });
+                  const writer = require('fs').createWriteStream(savePath);
+                  response.data.pipe(writer);
+                  await new Promise((resolve, reject) => {
+                    writer.on('finish', () => {
+                      console.log(`Đã tải thành công: ${savePath}`);
+                      resolve();
+                    });
+                    writer.on('error', reject);
+                  });
+                  return true;
+                } else {
+                  throw new Error(`Tải thất bại: ${imageUrl}, status: ${response.status}`);
+                }
+              } catch (error) {
+                if (i === retries - 1) {
+                  console.error(`Lỗi khi tải ${imageUrl} sau ${retries} lần thử: ${error.message}`);
+                  return false;
+                }
+                console.log(`Thử lại tải ${imageUrl} lần ${i + 1}/${retries} sau ${delay}ms...`);
+                await new Promise(resolve => setTimeout(resolve, delay));
+              }
+            }
+          }
+
+          async function fetchWithRetry(url, retries = 3, delay = 10000) {
+            for (let i = 0; i < retries; i++) {
+              try {
+                const response = await axios.get(url, { timeout: 120000 });
+                return response;
+              } catch (error) {
+                if (i === retries - 1) throw error;
+                console.log(`Thử lại ${url} lần ${i + 1}/${retries} sau ${delay}ms...`);
+                await new Promise(resolve => setTimeout(resolve, delay));
+              }
+            }
+          }
+
+          async function processApi(apiUrl, subDir, imageUrlGenerator) {
+            const outputDir = `public/assets/images/setPBE/${subDir}`;
+            let successCount = 0;
+            let failCount = 0;
+
+            try {
+              const response = await fetchWithRetry(apiUrl);
+              if (response.status !== 200) {
+                console.error(`Gọi API thất bại: ${apiUrl}, status: ${response.status}`);
+                return { successCount, failCount };
+              }
+
+              const dataKey = subDir === 'champions' ? 'champions' : subDir === 'traits' ? 'traits' : subDir === 'augments' ? 'augments' : 'items';
+              const items = response.data[dataKey] || [];
+
+              const images = [];
+              items.forEach(item => {
+                const imageUrls = imageUrlGenerator(item);
+                images.push(...imageUrls.filter(urlObj => urlObj.url)); // Loại bỏ URL trống
+              });
+
+              console.log(`Chuẩn bị tải ${images.length} ảnh từ ${apiUrl} vào ${outputDir}...`);
+              const queue = new PQueue({ concurrency: 5 });
+              await queue.addAll(
+                images.map(({ url, filename }) => async () => {
+                  if (!url) {
+                    console.warn(`URL trống cho ${filename}, bỏ qua...`);
+                    failCount++;
+                    return;
+                  }
+                  const savePath = path.join(outputDir, filename);
+                  const success = await downloadImageWithRetry(url, savePath);
+                  if (success) successCount++;
+                  else failCount++;
+                })
+              );
+              console.log(`Hoàn tất tải từ ${apiUrl}: ${successCount} thành công, ${failCount} thất bại`);
+              return { successCount, failCount };
+            } catch (error) {
+              console.error(`Lỗi xử lý API ${apiUrl}: ${error.message}`);
+              return { successCount, failCount };
+            }
+          }
+
+          async function main() {
+            const setVersion = await getCurrentSet('public/data/auto/setVersion');
+            const setPBE = await getCurrentSet('public/data/auto/setPBE');
+
+            console.log(`setVersion: ${setVersion}, setPBE: ${setPBE}`);
+            if (setVersion === setPBE) {
+              console.log('Set không thay đổi, bỏ qua tải assets');
+              return;
+            }
+
+            console.log(`Phát hiện setPBE: ${setPBE}. Bắt đầu tải assets...`);
+            const baseDir = `public/assets/images/setPBE`;
+            await fs.rm(baseDir, { recursive: true, force: true }).catch(() => {});
+            await fs.mkdir(baseDir, { recursive: true });
+
+            const apiConfigs = [
+              {
+                url: `https://tft.dakgg.io/api/v1/data/champions?hl=vi&season=set${setPBE}`,
+                subDir: 'champions',
+                imageUrlGenerator: (item) => [
+                  { url: item.imageUrl, filename: `${item.key}.webp` },
+                  { url: item.skill.imageUrl, filename: `ability_${item.key}.webp` },
+                ]
+              },
+              {
+                url: `https://tft.dakgg.io/api/v1/data/traits?hl=vi&season=set${setPBE}`,
+                subDir: 'traits',
+                imageUrlGenerator: (item) => [{ url: item.imageUrl, filename: `${item.key}.svg` }]
+              },
+              {
+                url: `https://tft.dakgg.io/api/v1/data/augments?hl=vi&season=set${setPBE}`,
+                subDir: 'augments',
+                imageUrlGenerator: (item) => [{ url: item.imageUrl, filename: `${item.key}.webp` }]
+              },
+              {
+                url: `https://tft.dakgg.io/api/v1/data/items?hl=vi&season=set${setPBE}`,
+                subDir: 'items',
+                imageUrlGenerator: (item) => [{ url: item.imageUrl, filename: `${item.key}.webp` }]
+              }
+            ];
+
+            const response = await fetchWithRetry(apiConfigs[0].url).catch(err => {
+              console.error(`Không thể lấy dữ liệu từ API: ${err.message}`);
+              return null;
+            });
+            if (!response || response.data.error?.status === 400) {
+              console.log('Không có mùa mới trên PBE, không tải ảnh');
+              return;
+            }
+
+            let totalSuccess = 0;
+            let totalFail = 0;
+            for (const config of apiConfigs) {
+              const { successCount, failCount } = await processApi(config.url, config.subDir, config.imageUrlGenerator);
+              totalSuccess += successCount;
+              totalFail += failCount;
+            }
+
+            console.log(`Tổng kết: ${totalSuccess} ảnh tải thành công, ${totalFail} ảnh thất bại`);
+
+            // Xuất setPBE vào GITHUB_ENV để sử dụng trong bước commit
+            require('fs').appendFileSync(process.env.GITHUB_ENV, `SET=${setPBE}\n`);
+          }
+
+          main().catch(error => {
+            console.error(`Lỗi chính: ${error.message}`);
+            process.exit(1);
+          });
+          EOF
+
+      - name: Chạy script tải assets
+        run: node .github/scripts/download_tft_pbe_assets.cjs
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Kiểm tra số lượng ảnh và kích thước thư mục
+        run: |
+          echo "Số lượng ảnh tải được trong mỗi thư mục:"
+          base_dir="public/assets/images/setPBE"
+          if [ -d "$base_dir" ]; then
+            for dir in "$base_dir/champions" "$base_dir/traits" "$base_dir/augments" "$base_dir/items"; do
+              if [ -d "$dir" ]; then
+                count=$(find "$dir" -type f | wc -l)
+                echo "$dir: $count ảnh"
+              fi
+            done
+            echo "Tổng số ảnh tải được:"
+            find "$base_dir" -type f | wc -l
+            echo "Kích thước thư mục:"
+            du -sh "$base_dir"
+          else
+            echo "Thư mục $base_dir không tồn tại, có thể do set không thay đổi hoặc chưa tải lần nào."
+          fi
+
+      - name: Commit và push thay đổi
+        run: |
+          git config --global user.name 'github-actions[bot]'
+          git config --global user.email 'github-actions[bot]@users.noreply.github.com'
+          git add -A
+          if git diff --staged --quiet; then
+            echo "No changes to commit"
+            exit 0
+          fi
+          git commit -m "Update TFT PBE assets for set ${SET} on $(date +'%d-%m-%Y')"
+          git push https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
