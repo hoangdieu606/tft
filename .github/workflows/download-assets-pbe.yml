@@ -66,17 +66,22 @@ jobs:
         with:
           node-version: "20"
 
-      - name: Cache node modules
+      - name: Enable pnpm via corepack
+        run: |
+          corepack enable
+          corepack prepare pnpm@latest --activate
+
+      - name: Cache pnpm dependencies
         uses: actions/cache@v4
         with:
-          path: ~/.npm
-          key: ${{ runner.os }}-node-${{ hashFiles('package-lock.json') }}
+          path: ~/.pnpm-store
+          key: ${{ runner.os }}-pnpm-${{ hashFiles('pnpm-lock.yaml') }}
           restore-keys: |
-            ${{ runner.os }}-node-
+            ${{ runner.os }}-pnpm-
 
       - name: Install dependencies
-        run: npm ci
-        # Sử dụng npm ci để đảm bảo tái hiện chính xác dependencies từ package-lock.json
+        run: pnpm install --frozen-lockfile
+        # Sử dụng pnpm install với --frozen-lockfile để đảm bảo khớp với pnpm-lock.yaml
 
       - name: Tạo script JavaScript
         run: |
@@ -97,7 +102,6 @@ jobs:
           }
 
           async function downloadImageWithRetry(imageUrl, savePath, retries = 3, delay = 10000) {
-            // Thêm protocol https:// nếu URL thiếu
             if (imageUrl && !imageUrl.startsWith('http://') && !imageUrl.startsWith('https://')) {
               imageUrl = 'https:' + imageUrl;
             }
@@ -162,7 +166,7 @@ jobs:
               const images = [];
               items.forEach(item => {
                 const imageUrls = imageUrlGenerator(item);
-                images.push(...imageUrls.filter(urlObj => urlObj.url)); // Loại bỏ URL trống
+                images.push(...imageUrls.filter(urlObj => urlObj.url));
               });
 
               console.log(`Chuẩn bị tải ${images.length} ảnh từ ${apiUrl} vào ${outputDir}...`);
@@ -248,7 +252,6 @@ jobs:
 
             console.log(`Tổng kết: ${totalSuccess} ảnh tải thành công, ${totalFail} ảnh thất bại`);
 
-            // Xuất setPBE vào GITHUB_ENV để sử dụng trong bước commit
             require('fs').appendFileSync(process.env.GITHUB_ENV, `SET=${setPBE}\n`);
           }
 
