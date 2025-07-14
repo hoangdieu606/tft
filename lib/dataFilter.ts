@@ -21,6 +21,14 @@ const guideRevivalLinks = [
   { text: "Nâng Cấp", href: "/tierlist-augments" },
   { text: "Trang Bị", href: "/tierlist-items" },
 ];
+
+const dataPbeLinks = [
+  { text: "Tướng", href: "/champions-pbe" },
+  { text: "Tộc Hệ", href: "/traits-pbe" },
+  { text: "Nâng Cấp", href: "/augments-pbe" },
+  { text: "Trang Bị", href: "/items-pbe" },
+];
+
 const championsFilter = [
   "Show All",
   "1 Cost",
@@ -60,12 +68,20 @@ const dataPage = {
     linkList: dataRevivalLinks,
     filterList: championsFilter,
   },
+  "champions-pbe": {
+    linkList: dataPbeLinks,
+    filterList: championsFilter,
+  },
   traits: {
     linkList: dataLinks,
     filterList: traitsFilter,
   },
   "traits-revival": {
     linkList: dataRevivalLinks,
+    filterList: traitsFilter,
+  },
+  "traits-pbe": {
+    linkList: dataPbeLinks,
     filterList: traitsFilter,
   },
   augments: {
@@ -76,12 +92,20 @@ const dataPage = {
     linkList: dataRevivalLinks,
     filterList: augmentsFilter,
   },
+  "augments-pbe": {
+    linkList: dataPbeLinks,
+    filterList: augmentsFilter,
+  },
   items: {
     linkList: dataLinks,
     filterList: itemsFilter,
   },
   "items-revival": {
     linkList: dataRevivalLinks,
+    filterList: itemsFilter,
+  },
+  "items-pbe": {
+    linkList: dataPbeLinks,
     filterList: itemsFilter,
   },
   tierlist: {

@@ -44,15 +44,15 @@ export default async function ChampionsRevivalPage() {
     );
   }
 
-  const champions = dataChampions.data || [];
-  const traits = dataTraits.data || [];
+  const champions = dataChampions.data;
+  const traits = dataTraits.data;
   const traitsMap = keyBy(traits, "apiName");
   const setNumber = dataChampions.set || 13;
   const currentSet = dataChampions.currentSet || 14;
 
   return (
     <>
-      {/* <Title page="champions" set={setNumber} patch={dataChampions.version} /> */}
+      <Title page="champions" set={setNumber} patch={dataChampions.version} />
       <Suspense fallback={<div>Đang tải dữ liệu...</div>}>
         <ChampionsDisplay
           page="champions-revival"

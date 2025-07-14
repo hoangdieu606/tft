@@ -12,7 +12,7 @@ export default function ChampionList({ champions, traitsMap }: ChampionListProps
     <div className="grid grid-cols-[repeat(auto-fill,minmax(270px,1fr))] gap-4 mt-4">
       {champions.map((champion) => (
         <ChampionCard
-          key={champion.id}
+          key={champion.apiName}
           champion={champion}
           traitsMap={traitsMap}
           styles={championCardListStyles}
