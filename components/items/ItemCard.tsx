@@ -24,6 +24,14 @@ export default function ItemCard({
   const itemComps = composition?.length
     ? composition.map((compoApi) => itemsMap[compoApi])
     : [];
+  const itemCompIcon1 = itemComps[0]?.icon
+    ? itemComps[0]?.icon
+    : "/assets/images/icon-unknown.png";
+  const itemCompName1 = itemComps[0]?.name ? itemComps[0]?.name : "unknow";
+  const itemCompIcon2 = itemComps[1]?.icon
+    ? itemComps[1]?.icon
+    : "/assets/images/icon-unknown.png";
+  const itemCompName2 = itemComps[1]?.name ? itemComps[1]?.name : "unknow";
 
   return (
     <div className={`tier-${tier} flex rounded-lg ${styles.container}`}>
@@ -44,8 +52,8 @@ export default function ItemCard({
           <span className="flex flex-col items-center p-1 gap-1 bg-white/10">
             <span>
               <Image
-                src={itemComps[0].icon}
-                alt={itemComps[0].name}
+                src={itemCompIcon1}
+                alt={itemCompName1}
                 width={styles.compIconSize}
                 height={styles.compIconSize}
                 className="max-w-none"
@@ -54,8 +62,8 @@ export default function ItemCard({
             <span>+</span>
             <span>
               <Image
-                src={itemComps[1].icon}
-                alt={itemComps[1].name}
+                src={itemCompIcon2}
+                alt={itemCompName2}
                 width={styles.compIconSize}
                 height={styles.compIconSize}
               />

@@ -56,13 +56,11 @@ export default function PageMenu({
     "tierlist-items": "Trang Bị",
   };
 
-  const pageSet = page.replace("-revival", "");
-  const pageRevival =
-    pageSet !== "tierlist-augments" && pageSet !== "tierlist-items"
-      ? pageSet + "-revival"
-      : pageSet;
+  const pageSet = page.replace(/-revival|-pbe/g, "");
+  const pageRevival = pageSet + "-revival";
+  const pagePbe = pageSet + "-pbe";
 
-  const setOptions = [
+  let setOptions = [
     {
       text: `Set ${currentSet}`,
       href: pageSet,
@@ -71,7 +69,21 @@ export default function PageMenu({
       text: `Set ${revivalSet}`,
       href: pageRevival,
     },
+    {
+      text: `Set ${currentSet + 1}`,
+      href: pagePbe,
+    },
   ];
+
+  if (page === "tierlist-augments" || page === "tierlist-items") {
+    setOptions = [
+      {
+        text: `Set ${currentSet}`,
+        href: pageSet,
+      },
+    ];
+  }
+
   return (
     <div className="grid grid-cols-3 gap-4">
       <div className="flex">

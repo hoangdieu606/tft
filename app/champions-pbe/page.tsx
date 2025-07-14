@@ -48,6 +48,7 @@ export default async function ChampionsPage() {
   const traits = dataTraits.data || [];
   const traitsMap = keyBy(traits, "apiName");
   const setNumber = dataChampions.set || 15;
+  const currentSet = dataChampions.currentSet
   const revivalSet = dataChampions.revivalSet || 13;
 
   return (
@@ -59,7 +60,7 @@ export default async function ChampionsPage() {
           champions={champions}
           traitsMap={traitsMap}
           setNumber={setNumber}
-          currentSet={setNumber}
+          currentSet={currentSet}
           revivalSet={revivalSet}
         />
       </Suspense>

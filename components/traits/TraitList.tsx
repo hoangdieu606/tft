@@ -13,7 +13,7 @@ export default function TraitList({ traits, championsMap, traitsMap }: TraitList
     <div className="grid grid-cols-[repeat(auto-fill,minmax(288px,1fr))] gap-5 mt-5">
       {traits.map((trait) => (
         <TraitCard
-          key={trait.id}
+          key={trait.apiName}
           trait={trait}
           championsMap={championsMap}
           traitsMap={traitsMap}

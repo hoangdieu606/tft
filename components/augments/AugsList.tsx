@@ -11,7 +11,7 @@ export default function AugsList({ augments }: AugsListProps) {
   return (
     <div className="grid grid-cols-[repeat(auto-fill,minmax(360px,1fr))] gap-5 mt-5">
       {augments.map((augment) => (
-        <AugmentCard key={augment.id} augment={augment} styles={augmentCardListStyles}/>
+        <AugmentCard key={augment.apiName} augment={augment} styles={augmentCardListStyles}/>
       ))}
     </div>
   );
