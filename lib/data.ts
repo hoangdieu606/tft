@@ -1,135 +1,50 @@
-// lib/data.ts
 import { cache } from 'react';
 import { readFileSync } from 'fs';
 import { join } from 'path';
-import { Champion, Trait, Augment, Item, Guide, GenericDataResponse, GuidesDataResponse } from './types';
+import { Champion, Trait, Augment, Item, Guide } from './types';
 
-
-type DataType =
-  | 'champions'
-  | 'traits'
-  | 'items'
-  | 'augments'
-  | 'champions-revival'
-  | 'traits-revival'
-  | 'items-revival'
-  | 'augments-revival'
-  | 'guides'
-  | 'guides-revival';
-
-type DataTypeMap = {
-  champions: Champion;
-  'champions-revival': Champion;
-  traits: Trait;
-  'traits-revival': Trait;
-  items: Item;
-  'items-revival': Item;
-  augments: Augment;
-  'augments-revival': Augment;
-  guides: Guide;
-  'guides-revival': Guide;
-};
-
-type FetchDataReturn<T extends DataType> = T extends 'guides' | 'guides-revival'
-  ? GuidesDataResponse<DataTypeMap[T]> | null
-  : GenericDataResponse<DataTypeMap[T]> | null;
-
-function isGuidesDataResponse<T extends DataType>(
-  data: unknown,
-  type: T
-): data is GuidesDataResponse<DataTypeMap[T]> {
-  return (
-    (type === 'guides' || type === 'guides-revival') &&
-    !!data &&
-    typeof data === 'object' &&
-    'guides' in data &&
-    Array.isArray((data as Record<string, unknown>).guides) &&
-    'status' in data &&
-    typeof (data as Record<string, unknown>).status === 'string' &&
-    'totalGuides' in data &&
-    typeof (data as Record<string, unknown>).totalGuides === 'number' &&
-    'updated' in data &&
-    typeof (data as Record<string, unknown>).updated === 'string'
-  );
+interface DataResponse<T> {
+  data: T[];
+  set: number;
+  version?: string;
+  currentSet?:number;
+  revivalSet?:number;
+  status?: string;
+  totalGuides?: number;
+  updated?: string;
 }
 
-function isGenericDataResponse<T extends DataType>(
-  data: unknown,
-  type: T
-): data is GenericDataResponse<DataTypeMap[T]> {
-  return (
-    !['guides', 'guides-revival'].includes(type) &&
-    !!data &&
-    typeof data === 'object' &&
-    'set' in data &&
-    (typeof (data as Record<string, unknown>).set === 'string' ||
-      typeof (data as Record<string, unknown>).set === 'number') &&
-    'version' in data &&
-    typeof (data as Record<string, unknown>).version === 'string' &&
-    'data' in data &&
-    Array.isArray((data as Record<string, unknown>).data)
-  );
-}
-
-export const DataFetcher = cache(async <T extends DataType>(
-  type: T
-): Promise<FetchDataReturn<T>> => {
+const DataFetcher = cache(async <T>(type: string): Promise<DataResponse<T> | null> => {
   try {
     const filePath = join(process.cwd(), 'public', 'data', 'auto', `${type}.json`);
     const fileContent = readFileSync(filePath, 'utf-8');
     const data = JSON.parse(fileContent);
-
-    if (isGuidesDataResponse(data, type) || isGenericDataResponse(data, type)) {
-      return data as FetchDataReturn<T>;
+    
+    if (data && typeof data === 'object' && Array.isArray(data.data)) {
+      return data as DataResponse<T>;
     }
-
-    console.error(`Cấu trúc dữ liệu ${type} không hợp lệ`);
-    return null as FetchDataReturn<T>;
+    
+    console.error(`Invalid data structure for ${type}`);
+    return null;
   } catch (error) {
-    console.error(`Lỗi khi đọc file ${type}:`, error);
-    return null as FetchDataReturn<T>;
+    console.error(`Error reading ${type} file:`, error);
+    return null;
   }
 });
 
-// Function để lấy thông tin set version
-export const getSetVersionInfo = cache(async () => {
+const getSetVersionInfo = cache(async () => {
   try {
-    // Đọc từ file champions.json để lấy metadata
     const filePath = join(process.cwd(), 'public', 'data', 'auto', 'champions.json');
     const fileContent = readFileSync(filePath, 'utf-8');
     const data = JSON.parse(fileContent);
 
-    if (data && typeof data.set === 'number' && typeof data.revivalSet === 'number') {
-      return {
-        currentSet: data.set,
-        revivalSet: data.revivalSet,
-        version: data.version || 'unknown'
-      };
-    }
-
-    // Fallback: đọc từ file riêng biệt
-    try {
-      const setVersionPath = join(process.cwd(), 'public', 'data', 'auto', 'setVersion');
-      const revivalSetPath = join(process.cwd(), 'public', 'data', 'auto', 'revivalSet');
-      
-      const currentSet = parseInt(readFileSync(setVersionPath, 'utf-8').trim());
-      const revivalSet = parseInt(readFileSync(revivalSetPath, 'utf-8').trim());
-      
-      return {
-        currentSet,
-        revivalSet,
-        version: 'unknown'
-      };
-    } catch (fallbackError) {
-      console.error('Lỗi khi đọc file fallback:', fallbackError);
-      return {
-        currentSet: 14,
-        revivalSet: 10,
-        version: 'unknown'
-      };
-    }
+    return {
+      currentSet: data.set || 14,
+      revivalSet: data.revivalSet || 10,
+      version: data.version || 'unknown'
+    };
   } catch (error) {
-    console.error('Lỗi khi lấy thông tin set version:', error);
+    console.error('Error getting set version info:', error);
     return {
       currentSet: 14,
       revivalSet: 10,
@@ -137,3 +52,5 @@ export const getSetVersionInfo = cache(async () => {
     };
   }
 });
+
+export { DataFetcher, getSetVersionInfo };

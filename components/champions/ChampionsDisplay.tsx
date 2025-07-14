@@ -43,13 +43,13 @@ export default function ChampionsDisplay({
 
   return (
     <>
-      <PageMenu 
+      {/* <PageMenu 
         page={page} 
         filterType={filterType} 
         setNumber={setNumber}
         currentSet={currentSet}
         revivalSet={revivalSet}
-      />
+      /> */}
       <ChampionList champions={filteredChampions} traitsMap={traitsMap} />
     </>
   );
