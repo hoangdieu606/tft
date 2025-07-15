@@ -10,35 +10,41 @@
     --champion-border-color: var(--color-gray-400);
     --champion-cost-background: linear-gradient(162.51deg, #6b7280 23.73%, #d1d5db 61.57%, #9ca3af 99.42%);
     --border-color-cost: #acacac;
+    order: 1;
   }
 
   .champ-cost-2 {
     --champion-border-color: var(--color-lime-400);
     --champion-cost-background: linear-gradient(162.51deg, #14cf11 23.73%, #93f592 61.57%, #03b900 99.42%);
     --border-color-cost: #22c55e;
+    order: 2;
   }
 
   .champ-cost-3 {
     --champion-border-color: var(--color-sky-400);
     --champion-cost-background: linear-gradient(162.51deg, #1e40af 23.73%, #93c5fd 61.57%, #3b82f6 99.42%);
     --border-color-cost: #0090ff;
+    order: 3;
   }
 
   .champ-cost-4 {
     --champion-border-color: #E537A2;
     --champion-cost-background: linear-gradient(162.51deg, #6b21a8 23.73%, #d8b4fe 61.57%, #a855f7 99.42%);
     --border-color-cost: #a855f7;
+    order: 4;
   }
 
   .champ-cost-5 {
     --champion-border-color: var(--color-orange-400);
     --champion-cost-background: linear-gradient(162.51deg, #ea610c 23.73%, #ffc195 61.57%, #bf6423 99.42%);
     --border-color-cost: #eab308;
+    order: 5;
   }
 
   .champ-cost-6 {
     --champion-border-color: var(--color-indigo-400);
     --champion-cost-background: linear-gradient(162.51deg, #4c55db 23.73%, #43a5d7 61.57%, #a761df 99.42%);
+    order: 6;
   }
 
   .post-cost-1 {

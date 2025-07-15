@@ -17,6 +17,7 @@ interface NavLinkProps {
   iconSize?: string; // Class Tailwind cho kích thước icon
   className?: string;
   onClick?: () => void;
+  setNumber?: number;
 }
 
 const iconMap = {

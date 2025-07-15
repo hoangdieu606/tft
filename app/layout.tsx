@@ -6,7 +6,7 @@ import { ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import { GoogleAnalytics } from "@next/third-parties/google";
 import Link from "next/link";
-import GoogleAdsense from "@/components/GoogleAdsense";
+// import GoogleAdsense from "@/components/GoogleAdsense";
 
 const nunitoSans = Nunito_Sans({
   subsets: ["latin"],
@@ -57,7 +57,7 @@ export default function RootLayout({
         </footer>
         <ToastContainer position="bottom-left" autoClose={2000} theme="dark" />
       </body>
-      <GoogleAdsense pId="5781463553069081" />
+      {/* <GoogleAdsense pId="5781463553069081" /> */}
       <GoogleAnalytics gaId="G-FE7ZMBTWRP" />
     </html>
   );

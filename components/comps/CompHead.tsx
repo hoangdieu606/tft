@@ -93,7 +93,7 @@ export default function CompHead({
             </IconTooltip>
           )}
         </div>
-        <h1 className="uppercase">{title}</h1>
+        <h1 className="uppercase text-lime-500">{title}</h1>
         <div className="uppercase text-xs leading-4 font-bold">
           Phong Cách: {style}
         </div>

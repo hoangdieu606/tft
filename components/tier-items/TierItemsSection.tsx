@@ -47,7 +47,7 @@ export default function TierItemsSection({
         </div>
         <div
           className={clsx(
-            `flex-[1] bg-[#1d1d1d] rounded-3xl p-4 relative [box-shadow:15px_12px_20px_#061b1266] w-full min-h-[132px] grid grid-cols-[repeat(auto-fill,minmax(60px,1fr))] justify-items-center gap-4 before:content-[''] before:absolute before:-top-[1.5px] before:-left-[1.5px] before:-right-[1.5px] before:bottom-[2px] before:-z-[5] before:pointer-events-none before:[border-radius:inherit] before:bg-[linear-gradient(to_bottom,var(--tier-bg),transparent)]`,
+            `flex-[1] bg-[#1d1d1d] rounded-3xl p-4 relative [box-shadow:15px_12px_20px_#061b1266] w-full min-h-[132px] grid grid-cols-[repeat(auto-fill,minmax(48px,1fr))] justify-items-center gap-4 before:content-[''] before:absolute before:-top-[1.5px] before:-left-[1.5px] before:-right-[1.5px] before:bottom-[2px] before:-z-[5] before:pointer-events-none before:[border-radius:inherit] before:bg-[linear-gradient(to_bottom,var(--tier-bg),transparent)]`,
             tier === "X" && "pt-8 mt-4 lg:mt-0"
           )}
         >

@@ -36,7 +36,7 @@ function HexagonIcons({
   return (
     <div
       className={clsx(
-        `post-cost-${champ.cost} flex relative text-xs`,
+        `champ-cost-${champ.cost} flex relative text-xs`,
         sizeHexagon ? sizeHexagon : "w-full aspect-square"
       )}
     >
