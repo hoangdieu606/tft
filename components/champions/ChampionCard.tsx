@@ -58,28 +58,36 @@ export function ChampionCard({
       </div>
       <div className={styles.padding}>
         <div className="flex justify-between mb-4">
-          <Image
-            src={icon}
-            alt={name}
-            width={styles.iconSize}
-            height={styles.iconSize}
-            className={`champ-border rounded-lg ${styles.championIcon}`}
-          />
+          {icon ? (
+            <Image
+              src={icon}
+              alt={name}
+              width={styles.iconSize}
+              height={styles.iconSize}
+              className={`champ-border rounded-lg ${styles.championIcon}`}
+            />
+          ) : (
+            <span className="text-red-500">Không có icon</span>
+          )}
           <div className="flex flex-col gap-1">
-            {champTraits.map((trait, index) => (
-              <span key={index} className={`flex items-center gap-1`}>
-                {trait.icon && (
-                  <Image
-                    src={trait.icon}
-                    alt={trait.name}
-                    width={18}
-                    height={18}
-                    className={styles.traitIcon}
-                  />
-                )}
-                {trait.name}
-              </span>
-            ))}
+            {champTraits.map((trait, index) =>
+              trait ? (
+                <span key={index} className={`flex items-center gap-1`}>
+                  {trait.icon && (
+                    <Image
+                      src={trait.icon}
+                      alt={trait.name}
+                      width={18}
+                      height={18}
+                      className={styles.traitIcon}
+                    />
+                  )}
+                  {trait.name}
+                </span>
+              ) : (
+                <span key={index} className="text-red-500">Trait không tồn tại</span>
+              )
+            )}
           </div>
         </div>
         <div>
