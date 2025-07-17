@@ -63,6 +63,10 @@ export default function PageMenu({
       href: pageSet,
     },
     {
+      text: `Set ${currentSet - 1}`,
+      href: pageFinnally,
+    },
+    {
       text: `Set ${revivalSet}`,
       href: pageRevival,
     },
@@ -73,22 +77,6 @@ export default function PageMenu({
       {
         text: `Set ${currentSet}`,
         href: pageSet,
-      },
-    ];
-  }
-  if (page === "tierlist") {
-    setOptions = [
-      {
-        text: `Set ${currentSet}`,
-        href: pageSet,
-      },
-      {
-        text: `Set ${currentSet - 1}`,
-        href: pageFinnally,
-      },
-      {
-        text: `Set ${revivalSet}`,
-        href: pageRevival,
       },
     ];
   }

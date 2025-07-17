@@ -2,7 +2,6 @@ import { DataFetcher } from "@/lib/data";
 import {
   Champion,
   Item,
-  Trait,
   Augment,
   Guide,
   GenericDataResponse,
@@ -39,13 +38,18 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function TierListPage() {
-  const [guidesData, dataChampions, dataTraits, dataItems, dataAugments, dataChampsFinal] =
+  const [guidesData, dataChampions, dataItems, dataAugments, dataChampsFinal] =
     await Promise.all([
-      DataFetcher("guides-finally") as Promise<GuidesDataResponse<Guide> | null>,
-      DataFetcher("champions-finally") as Promise<GenericDataResponse<Champion> | null>,
-      DataFetcher("traits-finally") as Promise<GenericDataResponse<Trait> | null>,
+      DataFetcher(
+        "guides-finally"
+      ) as Promise<GuidesDataResponse<Guide> | null>,
+      DataFetcher(
+        "champions-finally"
+      ) as Promise<GenericDataResponse<Champion> | null>,
       DataFetcher("items-finally") as Promise<GenericDataResponse<Item> | null>,
-      DataFetcher("augments-finally") as Promise<GenericDataResponse<Augment> | null>,
+      DataFetcher(
+        "augments-finally"
+      ) as Promise<GenericDataResponse<Augment> | null>,
       DataFetcher("champions") as Promise<GenericDataResponse<Champion> | null>,
     ]);
 
@@ -71,7 +75,7 @@ export default async function TierListPage() {
 
   const set = dataChampions.set || 15;
   const patch = dataChampions.version;
-  const currentSet = dataChampsFinal.set
+  const currentSet = dataChampsFinal.set;
 
   const revivalSet = dataChampions.revivalSet || 13;
 

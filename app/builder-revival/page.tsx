@@ -64,10 +64,7 @@ export default async function BuilderPage() {
   const items = dataItems?.data || [];
   const augments = dataAugments?.data || [];
   const traits = dataTraits?.data || [];
-  const setNumber =
-    typeof dataChampions?.set === "number"
-      ? dataChampions?.set
-      : parseFloat(dataChampions?.set as string) || 0;
+  const setNumber = dataChampions?.set || 0;
 
   const championsMap = keyBy(champions, "apiName");
   const itemsMap = keyBy(items, "apiName");

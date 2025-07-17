@@ -60,6 +60,8 @@ export default function CompHeadCoppy({
     // Điều hướng đến trang builder hoặc builder-revival
     if (setNumber === currentSet) {
       router.push("/builder");
+    } else if (setNumber + 1 === currentSet) {
+      router.push("/builder-finally");
     } else {
       router.push("/builder-revival");
     }
@@ -115,7 +117,13 @@ export default function CompHeadCoppy({
         </MenuItems>
       </Menu>
       <Link
-        href={setNumber === currentSet ? "/tierlist" : "/tierlist-revival"}
+        href={
+          setNumber === currentSet
+            ? "/tierlist"
+            : setNumber + 1 === currentSet
+            ? "/tierlist-finally"
+            : "/tierlist-revival"
+        }
         className="bg-green-500 w-full px-4 py-[2px] rounded-full hover:bg-green-700 data-focus:bg-green-700 cursor-pointer"
       >
         <XMarkIcon className="size-4 fill-black" />

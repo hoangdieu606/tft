@@ -53,7 +53,7 @@ interface TierDetailPageProps {
 
 export default async function TierDetailPage({ params }: TierDetailPageProps) {
   const { compSlug } = await params;
-console.log(compSlug)
+
   const [guidesData, dataChampions, dataTraits, dataItems, dataAugments] =
     await Promise.all([
       DataFetcher("guides-finally") as Promise<GuidesDataResponse<Guide> | null>,
@@ -94,7 +94,7 @@ console.log(compSlug)
       itemsMap={itemsMap}
       augmentsMap={augmentsMap}
       setNumber={setNumber}
-      currentSet={setNumber}
+      currentSet={setNumber+1}
     />
   );
 }
