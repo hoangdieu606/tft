@@ -48,6 +48,7 @@ export default function PageMenu({
     "items-revival": "Trang Bị",
     tierlist: "Đội Hình",
     "tierlist-revival": "Đội Hình",
+    "tierlist-finally": "Đội Hình",
     "tierlist-augments": "Nâng Cấp",
     "tierlist-items": "Trang Bị",
   };

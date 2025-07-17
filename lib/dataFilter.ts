@@ -21,6 +21,7 @@ const guideRevivalLinks = [
   { text: "Nâng Cấp", href: "/tierlist-augments" },
   { text: "Trang Bị", href: "/tierlist-items" },
 ];
+const guideFinallyLinks = [{ text: "Tierlist", href: "/tierlist-finally" }];
 
 const championsFilter = [
   "Show All",
@@ -95,6 +96,10 @@ const dataPage = {
   },
   "tierlist-revival": {
     linkList: guideRevivalLinks,
+    filterList: tierlistFilter,
+  },
+  "tierlist-finally": {
+    linkList: guideFinallyLinks,
     filterList: tierlistFilter,
   },
   "tierlist-augments": {

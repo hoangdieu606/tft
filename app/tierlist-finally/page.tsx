@@ -18,7 +18,7 @@ import { getMetadataContent } from "@/lib/metadataContent";
 import { DataPageKeys } from "@/lib/dataFilter";
 
 export async function generateMetadata(): Promise<Metadata> {
-  const data = await DataFetcher("champions");
+  const data = await DataFetcher("champions-finally");
 
   if (!data || !("set" in data) || !("version" in data)) {
     return metadata;
@@ -39,13 +39,14 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function TierListPage() {
-  const [guidesData, dataChampions, dataTraits, dataItems, dataAugments] =
+  const [guidesData, dataChampions, dataTraits, dataItems, dataAugments, dataChampsFinal] =
     await Promise.all([
       DataFetcher("guides-finally") as Promise<GuidesDataResponse<Guide> | null>,
       DataFetcher("champions-finally") as Promise<GenericDataResponse<Champion> | null>,
       DataFetcher("traits-finally") as Promise<GenericDataResponse<Trait> | null>,
       DataFetcher("items-finally") as Promise<GenericDataResponse<Item> | null>,
       DataFetcher("augments-finally") as Promise<GenericDataResponse<Augment> | null>,
+      DataFetcher("champions") as Promise<GenericDataResponse<Champion> | null>,
     ]);
 
   if (
@@ -53,7 +54,8 @@ export default async function TierListPage() {
     !guidesData.guides ||
     !dataChampions ||
     !dataItems ||
-    !dataAugments
+    !dataAugments ||
+    !dataChampsFinal
   ) {
     throw new Error("Không thể tải dữ liệu tier list");
   }
@@ -67,11 +69,9 @@ export default async function TierListPage() {
   const itemsMap = keyBy(items, "apiName");
   const augmentsMap = keyBy(augments, "apiName");
 
-  const set =
-    typeof dataChampions.set === "number"
-      ? dataChampions.set
-      : parseFloat(dataChampions.set as string) || 15;
+  const set = dataChampions.set || 15;
   const patch = dataChampions.version;
+  const currentSet = dataChampsFinal.set
 
   const revivalSet = dataChampions.revivalSet || 13;
 
@@ -84,9 +84,9 @@ export default async function TierListPage() {
           championsMap={championsMap}
           itemsMap={itemsMap}
           augmentsMap={augmentsMap}
-          page="tierlist"
+          page="tierlist-finally"
           setNumber={set}
-          currentSet={set}
+          currentSet={currentSet}
           revivalSet={revivalSet}
         />
       </Suspense>
