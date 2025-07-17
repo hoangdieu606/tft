@@ -60,7 +60,8 @@ async function fetchWithRetry(url, retries = 3, delay = 10000) {
 }
 
 async function processApi(apiUrl, subDir, imageUrlGenerator) {
-  const outputDir = `public/assets/images/setPBE/${subDir}`;
+  const setVersion = await getCurrentSet('public/data/auto/setVersion');
+  const outputDir = `public/assets/images/set${setVersion}/${subDir}`;
   let successCount = 0;
   let failCount = 0;
 
@@ -105,42 +106,35 @@ async function processApi(apiUrl, subDir, imageUrlGenerator) {
 
 async function main() {
   const setVersion = await getCurrentSet('public/data/auto/setVersion');
-  const setPBE = await getCurrentSet('public/data/auto/setPBE');
 
-  console.log(`setVersion: ${setVersion}, setPBE: ${setPBE}`);
-  if (setVersion === setPBE) {
-    console.log('Set không thay đổi, bỏ qua tải assets');
-    return;
-  }
-
-  console.log(`Phát hiện setPBE: ${setPBE}. Bắt đầu tải assets...`);
-  const baseDir = `public/assets/images/setPBE`;
+  console.log(`Phát hiện setVersion: ${setVersion}. Bắt đầu tải assets...`);
+  const baseDir = `public/assets/images/set${setVersion}`;
   await fs.rm(baseDir, { recursive: true, force: true }).catch(() => {});
   await fs.mkdir(baseDir, { recursive: true });
 
   const apiConfigs = [
     {
-      url: `https://tft.dakgg.io/api/v1/data/champions?hl=vi&season=set${setPBE}`,
+      url: `https://tft.dakgg.io/api/v1/data/champions?hl=vi&season=set${setVersion}`,
       subDir: 'champions',
       imageUrlGenerator: (item) => [
-        { url: item.imageUrl, filename: `${item.key}.webp` },
-        { url: item.skill.imageUrl, filename: `ability_${item.key}.webp` },
+        { url: item.imageUrl, filename: `${item.ingameKey}.webp` },
+        { url: item.skill.imageUrl, filename: `ability_${item.ingameKey}.webp` },
       ]
     },
     {
-      url: `https://tft.dakgg.io/api/v1/data/traits?hl=vi&season=set${setPBE}`,
+      url: `https://tft.dakgg.io/api/v1/data/traits?hl=vi&season=set${setVersion}`,
       subDir: 'traits',
-      imageUrlGenerator: (item) => [{ url: item.imageUrl, filename: `${item.key}.svg` }]
+      imageUrlGenerator: (item) => [{ url: item.imageUrl, filename: `${item.ingameKey}.svg` }]
     },
     {
-      url: `https://tft.dakgg.io/api/v1/data/augments?hl=vi&season=set${setPBE}`,
+      url: `https://tft.dakgg.io/api/v1/data/augments?hl=vi&season=set${setVersion}`,
       subDir: 'augments',
-      imageUrlGenerator: (item) => [{ url: item.imageUrl, filename: `${item.key}.webp` }]
+      imageUrlGenerator: (item) => [{ url: item.imageUrl, filename: `${item.ingameKey}.webp` }]
     },
     {
-      url: `https://tft.dakgg.io/api/v1/data/items?hl=vi&season=set${setPBE}`,
+      url: `https://tft.dakgg.io/api/v1/data/items?hl=vi&season=set${setVersion}`,
       subDir: 'items',
-      imageUrlGenerator: (item) => [{ url: item.imageUrl, filename: `${item.key}.webp` }]
+      imageUrlGenerator: (item) => [{ url: item.imageUrl, filename: `${item.ingameKey}.webp` }]
     }
   ];
 
@@ -163,7 +157,7 @@ async function main() {
 
   console.log(`Tổng kết: ${totalSuccess} ảnh tải thành công, ${totalFail} ảnh thất bại`);
 
-  require('fs').appendFileSync(process.env.GITHUB_ENV, `SET=${setPBE}\n`);
+  require('fs').appendFileSync(process.env.GITHUB_ENV, `SET=${setVersion}\n`);
 }
 
 main().catch(error => {
