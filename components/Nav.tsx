@@ -12,7 +12,7 @@ const navLinks = [
 
 export default async function Nav() {
   const data = await DataFetcher("traits");
-  const setNumber = data && typeof data.set === "number" ? data.set : null;
+  const setNumber =  data ? data.set: 14
 
   return (
     <nav className="fixed top-0 md:[max-width:1024px] w-full z-50">
@@ -27,7 +27,7 @@ export default async function Nav() {
             className={clsx({ "hidden md:flex": link.hideOnMobile })}
           />
         ))}
-        <Submenu />
+        <Submenu setNumber={setNumber} />
       </div>
     </nav>
   );

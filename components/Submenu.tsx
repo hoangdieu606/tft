@@ -4,37 +4,35 @@ import { useState } from "react";
 import { Bars3Icon } from "@heroicons/react/24/solid";
 import { NavLink } from "./NavLink";
 
-const submenuLinks = [
-  {
-    group: "Tierlist",
-    items: [
-      { href: "/tierlist", text: "Tierlist" },
-      { href: "/tierlist-augments", text: "Tierlist Augments" },
-      { href: "/tierlist-items", text: "Tierlist Items" },
-    ],
-  },
-  {
-    group: "Champions",
-    items: [
-      { href: "/champions", text: "SET 14" },
-      { href: "/champions", text: "Tướng" },
-      { href: "/traits", text: "Tộc hệ" },
-      { href: "/items", text: "Trang bị" },
-      { href: "/augments", text: "Lõi" },
-    ],
-  },
-  {
-    group: "Khác",
-    items: [
-      { href: "/patch-notes", text: "Bản cập nhật mới nhất" },
-      { href: "/cay-thue-tft", text: "Cày thuê TFT uy tín" },
-    ],
-  },
-];
-
-const Submenu = () => {
+const Submenu = ({ setNumber }: { setNumber: number }) => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-
+  const submenuLinks = [
+    {
+      group: "Tierlist",
+      items: [
+        { href: "/tierlist", text: "Tierlist" },
+        { href: "/tierlist-augments", text: "Tierlist Augments" },
+        { href: "/tierlist-items", text: "Tierlist Items" },
+      ],
+    },
+    {
+      group: "Champions",
+      items: [
+        { href: "/champions", text: `SET ${setNumber}` },
+        { href: "/champions", text: "Tướng" },
+        { href: "/traits", text: "Tộc hệ" },
+        { href: "/items", text: "Trang bị" },
+        { href: "/augments", text: "Lõi" },
+      ],
+    },
+    {
+      group: "Khác",
+      items: [
+        { href: "/patch-notes", text: "Bản cập nhật mới nhất" },
+        { href: "/cay-thue-tft", text: "Cày thuê TFT uy tín" },
+      ],
+    },
+  ];
   const toggleMenu = () => {
     setIsMenuOpen(!isMenuOpen);
   };

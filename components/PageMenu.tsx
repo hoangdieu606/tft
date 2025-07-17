@@ -40,25 +40,21 @@ export default function PageMenu({
   const mapping = {
     champions: "Tướng",
     "champions-revival": "Tướng",
-    "champions-pbe": "Tướng",
     traits: "Tộc Hệ",
     "traits-revival": "Tộc Hệ",
-    "traits-pbe": "Tộc Hệ",
     augments: "Nâng Cấp",
     "augments-revival": "Nâng Cấp",
-    "augments-pbe": "Nâng Cấp",
     items: "Trang Bị",
     "items-revival": "Trang Bị",
-    "items-pbe": "Trang Bị",
     tierlist: "Đội Hình",
     "tierlist-revival": "Đội Hình",
     "tierlist-augments": "Nâng Cấp",
     "tierlist-items": "Trang Bị",
   };
 
-  const pageSet = page.replace(/-revival|-pbe/g, "");
+  const pageSet = page.replace(/-revival|-finally/g, "");
   const pageRevival = pageSet + "-revival";
-  const pagePbe = pageSet + "-pbe";
+  const pageFinnally = pageSet + "-finally";
 
   let setOptions = [
     {
@@ -69,10 +65,6 @@ export default function PageMenu({
       text: `Set ${revivalSet}`,
       href: pageRevival,
     },
-    {
-      text: `Set ${currentSet + 1}`,
-      href: pagePbe,
-    },
   ];
 
   if (page === "tierlist-augments" || page === "tierlist-items") {
@@ -80,6 +72,22 @@ export default function PageMenu({
       {
         text: `Set ${currentSet}`,
         href: pageSet,
+      },
+    ];
+  }
+  if (page === "tierlist") {
+    setOptions = [
+      {
+        text: `Set ${currentSet}`,
+        href: pageSet,
+      },
+      {
+        text: `Set ${currentSet - 1}`,
+        href: pageFinnally,
+      },
+      {
+        text: `Set ${revivalSet}`,
+        href: pageRevival,
       },
     ];
   }
