@@ -192,8 +192,8 @@ jobs:
                 url: 'https://tftacademy.com/api/assets/champions',
                 subDir: 'champions',
                 imageUrlGenerator: (item) => [
-                  { url: `https://assets.tftacademy.com/champions/${item.apiName}.webp`, filename: `${item.apiName}.webp` },
-                  { url: `https://assets.tftacademy.com/champions/${item.apiName}_ability.webp`, filename: `ability_${item.apiName}.webp` },
+                  { url: `https://assets.tftacademy.com/champions/champion_icons/${item.apiName}.webp`, filename: `${item.apiName}.webp` },
+                  { url: `https://assets.tftacademy.com/champions/champion_abilities/${item.apiName}.webp`, filename: `ability_${item.apiName}.webp` },
                 ]
               },
               {
