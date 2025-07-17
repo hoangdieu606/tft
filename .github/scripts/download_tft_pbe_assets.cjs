@@ -114,27 +114,27 @@ async function main() {
 
   const apiConfigs = [
     {
-      url: `https://tft.dakgg.io/api/v1/data/champions?hl=vi&season=set${setVersion}`,
+      url: 'https://tftacademy.com/api/assets/champions',
       subDir: 'champions',
       imageUrlGenerator: (item) => [
-        { url: item.imageUrl, filename: `${item.ingameKey}.webp` },
-        { url: item.skill.imageUrl, filename: `ability_${item.ingameKey}.webp` },
+        { url: `https://assets.tftacademy.com/champions/champion_icons/${item.apiName}.webp`, filename: `${item.apiName}.webp` },
+        { url: `https://assets.tftacademy.com/champions/champion_abilities/${item.apiName}.webp`, filename: `ability_${item.apiName}.webp` },
       ]
     },
     {
-      url: `https://tft.dakgg.io/api/v1/data/traits?hl=vi&season=set${setVersion}`,
+      url: 'https://tftacademy.com/api/assets/traits',
       subDir: 'traits',
-      imageUrlGenerator: (item) => [{ url: item.imageUrl, filename: `${item.ingameKey}.svg` }]
+      imageUrlGenerator: (item) => [{ url: `https://assets.tftacademy.com/traits/${item.apiName}.webp`, filename: `${item.apiName}.webp` }]
     },
     {
-      url: `https://tft.dakgg.io/api/v1/data/augments?hl=vi&season=set${setVersion}`,
+      url: 'https://tftacademy.com/api/assets/augments',
       subDir: 'augments',
-      imageUrlGenerator: (item) => [{ url: item.imageUrl, filename: `${item.ingameKey}.webp` }]
+      imageUrlGenerator: (item) => [{ url: `https://assets.tftacademy.com/augments/${item.apiName}.webp`, filename: `${item.apiName}.webp` }]
     },
     {
-      url: `https://tft.dakgg.io/api/v1/data/items?hl=vi&season=set${setVersion}`,
+      url: 'https://tftacademy.com/api/assets/items',
       subDir: 'items',
-      imageUrlGenerator: (item) => [{ url: item.imageUrl, filename: `${item.ingameKey}.webp` }]
+      imageUrlGenerator: (item) => [{ url: `https://assets.tftacademy.com/items/${item.apiName}.webp`, filename: `${item.apiName}.webp` }]
     }
   ];
 
@@ -143,7 +143,7 @@ async function main() {
     return null;
   });
   if (!response || response.data.error?.status === 400) {
-    console.log('Không có mùa mới trên PBE, không tải ảnh');
+    console.log('Không có dữ liệu từ API, không tải ảnh');
     return;
   }
 
