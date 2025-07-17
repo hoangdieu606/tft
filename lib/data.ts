@@ -20,23 +20,33 @@ type DataType =
   | "traits-revival"
   | "items-revival"
   | "augments-revival"
+  | "champions-finally"
+  | "traits-finally"
+  | "items-finally"
+  | "augments-finally"
   | "guides"
+  | "guides-finally"
   | "guides-revival";
 
 type DataTypeMap = {
   champions: Champion;
   "champions-revival": Champion;
+  "champions-finally": Champion;
   traits: Trait;
   "traits-revival": Trait;
+  "traits-finally": Trait;
   items: Item;
   "items-revival": Item;
+  "items-finally": Item;
   augments: Augment;
   "augments-revival": Augment;
+  "augments-finally": Augment;
   guides: Guide;
+  "guides-finally": Guide;
   "guides-revival": Guide;
 };
 
-type FetchDataReturn<T extends DataType> = T extends "guides" | "guides-revival"
+type FetchDataReturn<T extends DataType> = T extends "guides" | "guides-revival"| "guides-finally"
   ? GuidesDataResponse<DataTypeMap[T]> | null
   : GenericDataResponse<DataTypeMap[T]> | null;
 
@@ -45,7 +55,7 @@ function isGuidesDataResponse<T extends DataType>(
   type: T
 ): data is GuidesDataResponse<DataTypeMap[T]> {
   return (
-    (type === "guides" || type === "guides-revival") &&
+    (type === "guides" || type === "guides-revival"|| type === "guides-finally") &&
     !!data &&
     typeof data === "object" &&
     "guides" in data &&
@@ -64,7 +74,7 @@ function isGenericDataResponse<T extends DataType>(
   type: T
 ): data is GenericDataResponse<DataTypeMap[T]> {
   return (
-    !["guides", "guides-revival"].includes(type) &&
+    !["guides", "guides-revival", "guides-finally"].includes(type) &&
     !!data &&
     typeof data === "object" &&
     "set" in data &&

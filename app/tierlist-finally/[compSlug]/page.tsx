@@ -15,10 +15,10 @@ import CompPost from "@/components/comps/CompPost";
 export async function generateMetadata({ params }: TierDetailPageProps) {
   const { compSlug } = await params;
   const guidesData = (await DataFetcher(
-    "guides"
+    "guides-finally"
   )) as GuidesDataResponse<Guide> | null;
   const championsData = (await DataFetcher(
-    "champions"
+    "champions-finally"
   )) as GenericDataResponse<Champion> | null;
   const guide = guidesData?.guides.find((g) => g.compSlug === compSlug);
   const patch = championsData?.version;
@@ -32,7 +32,7 @@ export async function generateMetadata({ params }: TierDetailPageProps) {
 export async function generateStaticParams() {
   try {
     const guidesData = (await DataFetcher(
-      "guides"
+      "guides-finally"
     )) as GuidesDataResponse<Guide> | null;
     if (!guidesData || !guidesData.guides) {
       console.error("Failed to fetch guides data for generateStaticParams");
@@ -56,11 +56,11 @@ export default async function TierDetailPage({ params }: TierDetailPageProps) {
 
   const [guidesData, dataChampions, dataTraits, dataItems, dataAugments] =
     await Promise.all([
-      DataFetcher("guides") as Promise<GuidesDataResponse<Guide> | null>,
-      DataFetcher("champions") as Promise<GenericDataResponse<Champion> | null>,
-      DataFetcher("traits") as Promise<GenericDataResponse<Trait> | null>,
-      DataFetcher("items") as Promise<GenericDataResponse<Item> | null>,
-      DataFetcher("augments") as Promise<GenericDataResponse<Augment> | null>,
+      DataFetcher("guides-finally") as Promise<GuidesDataResponse<Guide> | null>,
+      DataFetcher("champions-finally") as Promise<GenericDataResponse<Champion> | null>,
+      DataFetcher("traits-finally") as Promise<GenericDataResponse<Trait> | null>,
+      DataFetcher("items-finally") as Promise<GenericDataResponse<Item> | null>,
+      DataFetcher("augments-finally") as Promise<GenericDataResponse<Augment> | null>,
     ]);
 
   if (
