@@ -1,4 +1,4 @@
-name: Download TFT PBE Assets 2
+name: Download TFT Main Assets
 
 on:
   # schedule:
