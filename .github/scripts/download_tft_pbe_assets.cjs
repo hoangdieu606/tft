@@ -60,8 +60,7 @@ async function fetchWithRetry(url, retries = 3, delay = 10000) {
 }
 
 async function processApi(apiUrl, subDir, imageUrlGenerator) {
-  const setVersion = await getCurrentSet('public/data/auto/setVersion');
-  const outputDir = `public/assets/images/set${setVersion}/${subDir}`;
+  const outputDir = `public/assets/images/setPBE/${subDir}`;
   let successCount = 0;
   let failCount = 0;
 
@@ -106,35 +105,42 @@ async function processApi(apiUrl, subDir, imageUrlGenerator) {
 
 async function main() {
   const setVersion = await getCurrentSet('public/data/auto/setVersion');
+  const setPBE = await getCurrentSet('public/data/auto/setPBE');
 
-  console.log(`Phát hiện setVersion: ${setVersion}. Bắt đầu tải assets...`);
-  const baseDir = `public/assets/images/set${setVersion}`;
+  console.log(`setVersion: ${setVersion}, setPBE: ${setPBE}`);
+  if (setVersion === setPBE) {
+    console.log('Set không thay đổi, bỏ qua tải assets');
+    return;
+  }
+
+  console.log(`Phát hiện setPBE: ${setPBE}. Bắt đầu tải assets...`);
+  const baseDir = `public/assets/images/setPBE`;
   await fs.rm(baseDir, { recursive: true, force: true }).catch(() => {});
   await fs.mkdir(baseDir, { recursive: true });
 
   const apiConfigs = [
     {
-      url: 'https://tftacademy.com/api/assets/champions',
+      url: `https://tft.dakgg.io/api/v1/data/champions?hl=vi&season=set${setPBE}`,
       subDir: 'champions',
       imageUrlGenerator: (item) => [
-        { url: `https://assets.tftacademy.com/champions/champion_icons/${item.apiName}.webp`, filename: `${item.apiName}.webp` },
-        { url: `https://assets.tftacademy.com/champions/champion_abilities/${item.apiName}.webp`, filename: `ability_${item.apiName}.webp` },
+        { url: item.imageUrl, filename: `${item.key}.webp` },
+        { url: item.skill.imageUrl, filename: `ability_${item.key}.webp` },
       ]
     },
     {
-      url: 'https://tftacademy.com/api/assets/traits',
+      url: `https://tft.dakgg.io/api/v1/data/traits?hl=vi&season=set${setPBE}`,
       subDir: 'traits',
-      imageUrlGenerator: (item) => [{ url: `https://assets.tftacademy.com/traits/${item.apiName}.webp`, filename: `${item.apiName}.webp` }]
+      imageUrlGenerator: (item) => [{ url: item.imageUrl, filename: `${item.key}.svg` }]
     },
     {
-      url: 'https://tftacademy.com/api/assets/augments',
+      url: `https://tft.dakgg.io/api/v1/data/augments?hl=vi&season=set${setPBE}`,
       subDir: 'augments',
-      imageUrlGenerator: (item) => [{ url: `https://assets.tftacademy.com/augments/${item.apiName}.webp`, filename: `${item.apiName}.webp` }]
+      imageUrlGenerator: (item) => [{ url: item.imageUrl, filename: `${item.key}.webp` }]
     },
     {
-      url: 'https://tftacademy.com/api/assets/items',
+      url: `https://tft.dakgg.io/api/v1/data/items?hl=vi&season=set${setPBE}`,
       subDir: 'items',
-      imageUrlGenerator: (item) => [{ url: `https://assets.tftacademy.com/items/${item.apiName}.webp`, filename: `${item.apiName}.webp` }]
+      imageUrlGenerator: (item) => [{ url: item.imageUrl, filename: `${item.key}.webp` }]
     }
   ];
 
@@ -143,7 +149,7 @@ async function main() {
     return null;
   });
   if (!response || response.data.error?.status === 400) {
-    console.log('Không có dữ liệu từ API, không tải ảnh');
+    console.log('Không có mùa mới trên PBE, không tải ảnh');
     return;
   }
 
@@ -157,7 +163,7 @@ async function main() {
 
   console.log(`Tổng kết: ${totalSuccess} ảnh tải thành công, ${totalFail} ảnh thất bại`);
 
-  require('fs').appendFileSync(process.env.GITHUB_ENV, `SET=${setVersion}\n`);
+  require('fs').appendFileSync(process.env.GITHUB_ENV, `SET=${setPBE}\n`);
 }
 
 main().catch(error => {
