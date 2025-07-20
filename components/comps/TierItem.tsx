@@ -20,22 +20,35 @@ interface TierItemProps {
 
 // Sub-components
 interface TierBadgeProps {
-  tier: string;
-  tierAugment?: string;
+  sticker: number;
 }
 
-const TierBadge = ({ tier, tierAugment }: TierBadgeProps) => {
-  if (tier !== "X" || !tierAugment) return null;
+const TierBadge = ({ sticker }: TierBadgeProps) => {
+  let tier;
+  switch (sticker) {
+    case 8:
+      tier = "S";
+      break;
+    case 9:
+      tier = "A";
+      break;
+    case 10:
+      tier = "B";
+      break;
+    case 11:
+      tier = "C";
+      break;
+  }
 
   return (
     <div
       className={clsx(
-        `tier-${tierAugment}`,
+        `tier-${tier}`,
         "absolute w-[24px] h-[24px] z-20 right-[12px]",
         "flex justify-center items-center bg-[var(--tier-color)] rounded-[50%] text-black text-xs font-extrabold"
       )}
     >
-      {tierAugment}
+      {tier}
     </div>
   );
 };
@@ -138,7 +151,6 @@ export default function TierItem({
   const iconItem = itemsMap[mainItem?.apiName]?.icon;
   const nameItem = itemsMap[mainItem?.apiName]?.name;
   const iconAugment = augmentsMap[mainAugment?.apiName]?.icon;
-  const tierAugment = augmentsMap[mainAugment?.apiName]?.tier2;
   const nameAugment = augmentsMap[mainAugment?.apiName]?.name;
 
   return (
@@ -146,7 +158,7 @@ export default function TierItem({
       className={`champ-cost-${costChamp} w-[90px] hover:[filter:drop-shadow(0_0_10px_var(--border-color-cost))_drop-shadow(0_0_20px_var(--border-color-cost))] visited:text-purple-600 relative`}
       href={`/${page}/${compSlug}`}
     >
-      <TierBadge tier={tier} tierAugment={tierAugment} />
+      <TierBadge sticker={sticker} />
       <Sticker sticker={sticker} />
       <div className="flex relative w-[90px] h-[90px]">
         <Hexagon
