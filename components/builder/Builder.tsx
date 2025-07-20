@@ -12,7 +12,9 @@ import {
   DragOverlay,
 } from "@dnd-kit/core";
 import BuilderChampions from "./BuilderChampions";
+import FilterButtons from "./FilterButtons";
 import BuilderItems from "./BuilderItems";
+import FilterItemButtons from "./FilterItemButtons";
 import BuilderAugments from "./BuilderAugments";
 import BuilderChessboard from "./BuilderChessboard";
 import HexagonIcons from "../comps/HexagonIcons";
@@ -38,9 +40,6 @@ interface BuilderProps {
   championsMap: Record<string, Champion>;
   traitsMap: Record<string, Trait>;
   itemsMap: Record<string, Item>;
-  initialListChampions: Champion[];
-  initialListItems: Item[];
-  initialListAugments: Augment[];
   setNumber: number;
 }
 
@@ -48,20 +47,15 @@ export default function Builder({
   champions,
   items,
   augments,
-  // traits,
   championsMap,
   traitsMap,
   itemsMap,
-  initialListChampions,
-  initialListItems,
-  initialListAugments,
   setNumber,
 }: BuilderProps) {
   const router = useRouter();
   const pathname = usePathname();
   const searchParams = useSearchParams();
 
-  // Hàm thuần tuý lấy finalComps khởi tạo
   function getInitialFinalComp(): FinalComp[] {
     if (typeof window === "undefined") return [];
     const params = new URLSearchParams(window.location.search);
@@ -80,7 +74,6 @@ export default function Builder({
     return [];
   }
 
-  // Hàm thuần tuý lấy selectedAugments khởi tạo
   function getInitialSelectedAugments(): Augment[] {
     if (typeof window === "undefined") return [];
     const params = new URLSearchParams(window.location.search);
@@ -112,13 +105,9 @@ export default function Builder({
   // Xóa sessionStorage sau khi đã load dữ liệu thành công
   useEffect(() => {
     if (!hasLoadedFromStorage) {
-      // Kiểm tra xem có dữ liệu từ sessionStorage không
       const hasStoredComps = sessionStorage.getItem("finalComp");
       const hasStoredAugs = sessionStorage.getItem("augments");
-      
-      // Nếu có dữ liệu từ sessionStorage thì xóa sessionStorage
-      if ((hasStoredComps || hasStoredAugs)) {
-        // Đợi một frame để đảm bảo component đã render xong
+      if (hasStoredComps || hasStoredAugs) {
         requestAnimationFrame(() => {
           sessionStorage.removeItem("finalComp");
           sessionStorage.removeItem("augments");
@@ -127,7 +116,6 @@ export default function Builder({
       setHasLoadedFromStorage(true);
     }
   }, [hasLoadedFromStorage]);
-
 
   const [activeTab, setActiveTab] = useState<
     "champions" | "items" | "augments"
@@ -139,13 +127,8 @@ export default function Builder({
     stars?: number;
   } | null>(null);
   const [activeItem, setActiveItem] = useState<string | null>(null);
-  const [listChampions, setListChampions] =
-    useState<Champion[]>(initialListChampions);
   const [filterCost, setFilterCost] = useState("1 cost");
-  const [listItems, setListItems] = useState<Item[]>(initialListItems);
   const [filterTypeItem, setFilterTypeItem] = useState("craftables");
-  const [listAugments, setListAugments] =
-    useState<Augment[]>(initialListAugments);
   const [filterTierAugment, setFilterTierAugment] = useState("silver");
 
   const sensors = useSensors(
@@ -214,7 +197,6 @@ export default function Builder({
     }
 
     // Trường hợp 3: Thả trang bị vào tướng trên bàn cờ
-
     if (typeItem && over) {
       const targetPosition = Number(over.id);
       const championOnTarget = finalComps.find(
@@ -274,6 +256,7 @@ export default function Builder({
         );
       }
     }
+
     // --- XỬ LÝ KÉO-THẢ ITEM TRÊN BÀN CỜ ---
     // 1. Kéo item từ tướng trên bàn cờ ra ngoài để xóa
     if (active.data.current?.from === "board-item" && !over) {
@@ -312,7 +295,6 @@ export default function Builder({
       const toBoardIndex = Number(over.id);
       setFinalComps((prev) => {
         let newComps = prev;
-        // Xóa item đầu tiên khỏi tướng gốc
         newComps = newComps.map((c) =>
           c.boardIndex === fromBoardIndex
             ? {
@@ -379,7 +361,6 @@ export default function Builder({
       if (idx === -1) return prev;
       // idx là index trong mảng đảo ngược, cần chuyển về index gốc
       const realIdx = prev.length - 1 - idx;
-      // Thêm item vào tướng đó
       return prev.map((c, i) =>
         i === realIdx ? { ...c, items: [...c.items, item.apiName] } : c
       );
@@ -391,17 +372,14 @@ export default function Builder({
     setSelectedAugments((prev) => {
       const exists = prev.some((a) => a.apiName === augment.apiName);
       if (exists) {
-        // Nếu đã có thì loại bỏ (toggle)
         return prev.filter((a) => a.apiName !== augment.apiName);
       } else {
-        // Nếu chưa có thì thêm vào, nhưng chỉ tối đa 8 augment
         if (prev.length >= 8) return prev;
         return [...prev, augment];
       }
     });
   }, []);
 
-  // handleActionBuilderAgs với useCallback
   const handleActionBuilderAgs = useCallback((action: string) => {
     if (action === "clear") {
       setSelectedAugments([]);
@@ -411,55 +389,17 @@ export default function Builder({
     }
   }, []);
 
-  // handleFilterChampions với useCallback
-  const handleFilterChampions = useCallback(
-    (type: string) => {
-      const match = type.match(/^(\d) cost$/);
-      if (match) {
-        const cost = parseInt(match[1]);
-        setListChampions(champions.filter((champ) => champ.cost === cost));
-        setFilterCost(type);
-      } else {
-        // Lọc các champions có cost khác với các giá trị đã matched trước đó
-        const matchedCosts = [1, 2, 3, 4, 5];
-        setListChampions(
-          champions.filter((champ) => !matchedCosts.includes(champ.cost))
-        );
-        setFilterCost("Other");
-      }
-    },
-    [champions]
-  );
+  const handleFilterChampions = useCallback((type: string) => {
+    setFilterCost(type);
+  }, []);
 
-  // handleFilterItems với useCallback
-  const handleFilterItems = useCallback(
-    (type: string) => {
-      const validTypes = ["craftables", "radiants", "ornns", "emblems"];
-      if (validTypes.includes(type)) {
-        setListItems(items.filter((item) => item.type === type));
-        setFilterTypeItem(type);
-      } else {
-        setListItems(items.filter((item) => !validTypes.includes(item.type)));
-        setFilterTypeItem("other");
-      }
-    },
-    [items]
-  );
+  const handleFilterItems = useCallback((type: string) => {
+    setFilterTypeItem(type);
+  }, []);
 
-  // handleFilterAugments với useCallback
-  const handleFilterAugments = useCallback(
-    (type: string) => {
-      const validTypes = ["prism", "gold", "silver"];
-      if (validTypes.includes(type)) {
-        setListAugments(augments.filter((augment) => augment.tier === type));
-        setFilterTierAugment(type);
-      } else {
-        setListAugments(augments);
-        setFilterTierAugment("All");
-      }
-    },
-    [augments]
-  );
+  const handleFilterAugments = useCallback((type: string) => {
+    setFilterTierAugment(type);
+  }, []);
 
   // handleHexagonClick với useCallback
   const handleHexagonClick = useCallback((boardIndex: number) => {
@@ -475,7 +415,6 @@ export default function Builder({
     );
   }, []);
 
-  // handleRightClick với useCallback
   const handleRightClick = useCallback((boardIndex: number) => {
     setFinalComps((prev) => prev.filter((c) => c.boardIndex !== boardIndex));
   }, []);
@@ -500,21 +439,17 @@ export default function Builder({
     []
   );
 
-  // handleClear với useCallback
   const handleClear = useCallback(() => setFinalComps([]), []);
 
-  // handleCopyUrl với useCallback
   const handleCopyUrl = useCallback(() => {
     copyToClipboard(window.location.href, "Link copied!");
   }, []);
 
-  // handleCopyTeamCode với useCallback
   const handleCopyTeamCode = useCallback(() => {
     const fullCode = teamCode(finalComps, championsMap, setNumber);
     copyToClipboard(fullCode, "Team code copied!");
   }, [finalComps, championsMap, setNumber]);
 
-  // handleTabClick
   const handleTabClick = useCallback(
     (tab: "champions" | "items" | "augments") => {
       setActiveTab(tab);
@@ -539,7 +474,6 @@ export default function Builder({
       );
       params.set("b", encodedData);
     } else {
-      // Nếu không có dữ liệu, đảm bảo param 'b' bị xóa
       params.delete("b");
     }
 
@@ -595,32 +529,34 @@ export default function Builder({
             onCopyTeamCodeClick={handleCopyTeamCode}
             onItemRightClick={handleItemRightClick}
           />
-
           <SelectedAugs selectedAugments={selectedAugments} />
         </div>
         <div className="border-2 border-green-900 rounded-sm">
           <BuilderTabs activeTab={activeTab} onTabChange={handleTabClick} />
-          {/* Render Champions, Items, Augments */}
           {activeTab === "champions" && (
-            <BuilderChampions
-              champions={listChampions}
-              onChampionClick={handleChampionsListClick}
-              onFilterClick={handleFilterChampions}
-              filter={filterCost}
-            />
+            <>
+              <FilterButtons onFilterChange={handleFilterChampions} />
+              <BuilderChampions
+                champions={champions}
+                filter={filterCost}
+                onChampionClick={handleChampionsListClick}
+              />
+            </>
           )}
           {activeTab === "items" && (
-            <BuilderItems
-              items={listItems}
-              onItemClick={handleItemsListClick}
-              onFilterClick={handleFilterItems}
-              filter={filterTypeItem}
-            />
+            <>
+              <FilterItemButtons onFilterChange={handleFilterItems} />
+              <BuilderItems
+                items={items}
+                filter={filterTypeItem}
+                onItemClick={handleItemsListClick}
+              />
+            </>
           )}
           {activeTab === "augments" && (
             <BuilderAugments
               selectedAugments={selectedAugments}
-              listAugments={listAugments}
+              listAugments={augments} // Truyền toàn bộ augments
               onAugmentClick={handleAugmentClick}
               onFilterClick={handleFilterAugments}
               filter={filterTierAugment}
@@ -629,7 +565,6 @@ export default function Builder({
           )}
         </div>
       </div>
-      {/* DragOverlay */}
       {activeChampion && (
         <DragOverlay>
           {!activeChampion?.stars ? (

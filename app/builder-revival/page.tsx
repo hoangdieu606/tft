@@ -70,11 +70,6 @@ export default async function BuilderPage() {
   const itemsMap = keyBy(items, "apiName");
   const traitsMap = keyBy(traits, "apiName");
 
-  // get Initial Data champions 1 cost, items type: craftables, augments tier: silver
-  const initialListChampions = champions.filter((champ) => champ.cost === 1);
-  const initialListItems = items.filter((item) => item.type === "craftables");
-  const initialListAugments = augments.filter((augs) => augs.tier === "silver");
-
   return (
     <Suspense fallback={<div>Đang tải dữ liệu...</div>}>
       <Builder
@@ -85,9 +80,6 @@ export default async function BuilderPage() {
         championsMap={championsMap}
         itemsMap={itemsMap}
         traitsMap={traitsMap}
-        initialListChampions={initialListChampions}
-        initialListItems={initialListItems}
-        initialListAugments={initialListAugments}
         setNumber={setNumber}
       />
     </Suspense>

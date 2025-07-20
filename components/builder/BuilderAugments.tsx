@@ -1,8 +1,12 @@
+// "use client";
+
 import { Augment } from "@/lib/types";
-import Image from "next/image";
 import clsx from "clsx";
 import IconTooltip from "../IconTooltip";
 import AugmentCard from "../augments/AugmentCard";
+import Image from "next/image";
+import FilterAugmentButtons from "./FilterAugmentButtons";
+import AugmentList from "./AugmentList";
 
 interface BuilderAugmentsProps {
   selectedAugments: Augment[];
@@ -12,6 +16,7 @@ interface BuilderAugmentsProps {
   filter: string;
   onActionButton: (action: string) => void;
 }
+
 export default function BuilderAugments({
   selectedAugments,
   listAugments,
@@ -66,6 +71,7 @@ export default function BuilderAugments({
                   width={44}
                   height={44}
                   alt={aug.name}
+                  sizes="(max-width: 768px) 44px, 60px"
                   className="cursor-pointer"
                   onClick={() => onAugmentClick(aug)}
                 />
@@ -78,50 +84,15 @@ export default function BuilderAugments({
             </div>
           )}
         </div>
-        <div className="flex flex-col gap-4 p-2 md-p4">
-          <div className="flex gap-1">
-            {["silver", "gold", "prism"].map((label) => (
-              <button
-                key={label}
-                onClick={() => onFilterClick(label)}
-                className={clsx(
-                  "px-2 py-1 rounded-full text-xs font-semibold hover:bg-green-500 transition-colors uppercase",
-                  filter === label && "bg-green-600 text-white shadow"
-                )}
-              >
-                {label}
-              </button>
-            ))}
-          </div>
+        <div className="flex flex-col gap-4 p-2 md:p-4">
+          <FilterAugmentButtons onFilterChange={onFilterClick} />
           <div className="rounded-2xl h-[68vh] pt-2 pb-8 overflow-y-auto">
-            <div className="grid grid-cols-[repeat(auto-fill,minmax(44px,1fr))] md:grid-cols-[repeat(auto-fill,minmax(60px,1fr))] gap-2">
-              {listAugments.map((aug, index) => {
-                const isSelected = selectedAugments.some(
-                  (a) => a.apiName === aug.apiName
-                );
-                return (
-                  <div
-                    key={index}
-                    className={clsx(
-                      `tier-${aug.tier2} text-[10px] text-center cursor-pointer`,
-                      isSelected && "border-2  border-(--tier-color) rounded-md"
-                    )}
-                    onClick={() => onAugmentClick(aug)}
-                  >
-                    <IconTooltip tooltipContent={<AugmentCard augment={aug} />}>
-                      <Image
-                        src={aug.icon}
-                        width={60}
-                        height={60}
-                        alt={aug.name}
-                      />
-
-                      <span>{aug.name}</span>
-                    </IconTooltip>
-                  </div>
-                );
-              })}
-            </div>
+            <AugmentList
+              augments={listAugments}
+              filter={filter}
+              selectedAugments={selectedAugments}
+              onAugmentClick={onAugmentClick}
+            />
           </div>
         </div>
       </div>
