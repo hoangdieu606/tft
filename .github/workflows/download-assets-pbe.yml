@@ -1,8 +1,8 @@
 name: Download TFT PBE Assets
 
 on:
-  schedule:
-    - cron: "20 00 * * *" # Chạy lúc 00:20 UTC (07:20 +7)
+  # schedule:
+  #   - cron: "20 00 * * *" # Chạy lúc 00:20 UTC (07:20 +7)
   workflow_dispatch:
 
 permissions:
