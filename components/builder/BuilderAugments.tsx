@@ -1,5 +1,3 @@
-// "use client";
-
 import { Augment } from "@/lib/types";
 import clsx from "clsx";
 import IconTooltip from "../IconTooltip";
@@ -85,7 +83,10 @@ export default function BuilderAugments({
           )}
         </div>
         <div className="flex flex-col gap-4 p-2 md:p-4">
-          <FilterAugmentButtons onFilterChange={onFilterClick} />
+          <FilterAugmentButtons
+            onFilterChange={onFilterClick}
+            filter={filter}
+          />
           <div className="rounded-2xl h-[68vh] pt-2 pb-8 overflow-y-auto">
             <AugmentList
               augments={listAugments}

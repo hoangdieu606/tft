@@ -535,7 +535,10 @@ export default function Builder({
           <BuilderTabs activeTab={activeTab} onTabChange={handleTabClick} />
           {activeTab === "champions" && (
             <>
-              <FilterButtons onFilterChange={handleFilterChampions} />
+              <FilterButtons
+                onFilterChange={handleFilterChampions}
+                filter={filterCost}
+              />
               <BuilderChampions
                 champions={champions}
                 filter={filterCost}
@@ -545,7 +548,10 @@ export default function Builder({
           )}
           {activeTab === "items" && (
             <>
-              <FilterItemButtons onFilterChange={handleFilterItems} />
+              <FilterItemButtons
+                onFilterChange={handleFilterItems}
+                filter={filterTypeItem}
+              />
               <BuilderItems
                 items={items}
                 filter={filterTypeItem}
