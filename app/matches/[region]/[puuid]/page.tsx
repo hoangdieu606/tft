@@ -172,7 +172,7 @@ async function fetchStaticData(tft_set_number?: number, currentSet?: number) {
 
 const fetchChibiData = cache(async () => {
   try {
-    const response = await fetch("/data/auto/tft-chibi.json");
+    const response = await fetch("https://tftguide.org/data/auto/tft-chibi.json");
     if (!response.ok) {
       throw new Error(
         `Không thể tải tệp tft-chibi.json: ${response.statusText}`
