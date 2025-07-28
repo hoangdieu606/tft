@@ -5,6 +5,8 @@ import SearchBar from "@/components/leaderboard/SearchBar";
 import TierSelector from "@/components/leaderboard/TierSelector";
 import ModeSelector from "@/components/leaderboard/ModeSelector";
 
+export const runtime = 'edge';
+
 type Region =
   | "vn"
   | "na"

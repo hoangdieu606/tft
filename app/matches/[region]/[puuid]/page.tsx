@@ -40,6 +40,8 @@ const modeName: Record<number, string> = {
   0: "Special",
 };
 
+export const runtime = 'edge';
+
 async function fetchMatchData(
   region: string,
   puuid: string,

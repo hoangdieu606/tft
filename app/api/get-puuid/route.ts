@@ -2,6 +2,8 @@
 import { NextResponse } from "next/server";
 import { REGIONAL_MAP_3 } from "@/lib/leaderboard";
 
+export const runtime = 'edge';
+
 export async function GET(request: Request) {
   const { searchParams } = new URL(request.url);
   const gameName = searchParams.get("gameName");
