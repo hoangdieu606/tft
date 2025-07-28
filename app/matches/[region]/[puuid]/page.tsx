@@ -13,12 +13,11 @@ import RankedPlacements from "@/components/player/RankedPlacements";
 import Image from "next/image";
 import clsx from "clsx";
 import HexagonIcons from "@/components/comps/HexagonIcons";
-import { DataFetcher, getSetVersionInfo, DataType } from "@/lib/data";
 import keyBy from "lodash/keyBy";
 import MatchDetails from "@/components/player/MatchDetails";
-import { readFileSync } from "fs";
-import { join } from "path";
 import { cache } from "react";
+
+export const runtime = "edge";
 
 interface MatchHistoryPageParams {
   params: Promise<{
@@ -39,8 +38,6 @@ const modeName: Record<number, string> = {
   6120: "Pengu's Party",
   0: "Special",
 };
-
-export const runtime = 'edge';
 
 async function fetchMatchData(
   region: string,
@@ -104,9 +101,9 @@ async function fetchMatchData(
 
 async function fetchStaticData(tft_set_number?: number, currentSet?: number) {
   // Mặc định sử dụng file dữ liệu hiện tại
-  let championsFile: DataType = "champions";
-  let traitsFile: DataType = "traits";
-  let itemsFile: DataType = "items";
+  let championsFile = "champions";
+  let traitsFile = "traits";
+  let itemsFile = "items";
 
   // Nếu có tft_set_number và currentSet, kiểm tra để chọn file phù hợp
   if (tft_set_number !== undefined && currentSet !== undefined) {
@@ -121,38 +118,70 @@ async function fetchStaticData(tft_set_number?: number, currentSet?: number) {
     }
   }
 
-  const [dataChampions, dataTraits, dataItems] = await Promise.all([
-    DataFetcher(championsFile),
-    DataFetcher(traitsFile),
-    DataFetcher(itemsFile),
-  ]);
+  try {
+    const [championsResponse, traitsResponse, itemsResponse] =
+      await Promise.all([
+        fetch(`https://tftguide.org/data/auto/${championsFile}.json`),
+        fetch(`https://tftguide.org/data/auto/${traitsFile}.json`),
+        fetch(`https://tftguide.org/data/auto/${itemsFile}.json`),
+      ]);
 
-  const champions = dataChampions?.data || [];
-  const traits = dataTraits?.data || [];
-  const items = dataItems?.data || [];
+    // Kiểm tra phản hồi
+    if (!championsResponse.ok) {
+      throw new Error(
+        `Không thể tải tệp ${championsFile}.json: ${championsResponse.statusText}`
+      );
+    }
+    if (!traitsResponse.ok) {
+      throw new Error(
+        `Không thể tải tệp ${traitsFile}.json: ${traitsResponse.statusText}`
+      );
+    }
+    if (!itemsResponse.ok) {
+      throw new Error(
+        `Không thể tải tệp ${itemsFile}.json: ${itemsResponse.statusText}`
+      );
+    }
 
-  return {
-    championsMap: keyBy(champions, "apiName"),
-    traitsMap: keyBy(traits, "apiName"),
-    itemsMap: keyBy(items, "apiName"),
-    set: dataChampions?.set || 0, // Lưu set để sử dụng làm currentSet
-  };
+    const [dataChampions, dataTraits, dataItems] = await Promise.all([
+      championsResponse.json(),
+      traitsResponse.json(),
+      itemsResponse.json(),
+    ]);
+
+    const champions = dataChampions?.data || [];
+    const traits = dataTraits?.data || [];
+    const items = dataItems?.data || [];
+
+    return {
+      championsMap: keyBy(champions, "apiName"),
+      traitsMap: keyBy(traits, "apiName"),
+      itemsMap: keyBy(items, "apiName"),
+      set: dataChampions?.set || 0,
+    };
+  } catch (error) {
+    console.error("Lỗi khi tải dữ liệu tĩnh:", error);
+    return {
+      championsMap: {},
+      traitsMap: {},
+      itemsMap: {},
+      set: 0,
+    };
+  }
 }
 
 const fetchChibiData = cache(async () => {
   try {
-    const filePath = join(
-      process.cwd(),
-      "public",
-      "data",
-      "auto",
-      "tft-chibi.json"
-    );
-    const fileContent = readFileSync(filePath, "utf-8");
-    const data = JSON.parse(fileContent);
+    const response = await fetch("/data/tft-chibi.json");
+    if (!response.ok) {
+      throw new Error(
+        `Không thể tải tệp tft-chibi.json: ${response.statusText}`
+      );
+    }
+    const data = await response.json();
     return data as Record<string, string>;
   } catch (error) {
-    console.error("Lỗi khi đọc file tft-chibi.json:", error);
+    console.error("Lỗi khi tải file tft-chibi.json:", error);
     return {};
   }
 });
@@ -172,22 +201,19 @@ export default async function MatchHistoryPage({
   };
   const queueId = queueIdMap[tab || "all"];
 
-  const [matchData, setVersionInfo, chibiData] = await Promise.all([
+  const [matchData, defaultStaticData, chibiData] = await Promise.all([
     fetchMatchData(region, puuid, tab, queueId),
-    getSetVersionInfo(), // Lấy thông tin set version
+    fetchStaticData(undefined, undefined), // Không cần currentSet ở đây
     fetchChibiData(), // Fetch tft-chibi.json
   ]);
 
   const { matches, summoner, account, rank, isLive, playerRank, error } =
     matchData;
-  const { currentSet } = setVersionInfo;
-
-  // Lấy dữ liệu tĩnh mặc định
-  const defaultStaticData = await fetchStaticData(undefined, currentSet);
   const {
     championsMap: defaultChampionsMap,
     traitsMap: defaultTraitsMap,
     itemsMap: defaultItemsMap,
+    set: currentSet,
   } = defaultStaticData;
 
   if (error) {

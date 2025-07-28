@@ -1,6 +1,4 @@
 import { cache } from "react";
-import { readFileSync } from "fs";
-import { join } from "path";
 import {
   Champion,
   Trait,
@@ -46,7 +44,10 @@ type DataTypeMap = {
   "guides-revival": Guide;
 };
 
-type FetchDataReturn<T extends DataType> = T extends "guides" | "guides-revival"| "guides-finally"
+type FetchDataReturn<T extends DataType> = T extends
+  | "guides"
+  | "guides-revival"
+  | "guides-finally"
   ? GuidesDataResponse<DataTypeMap[T]> | null
   : GenericDataResponse<DataTypeMap[T]> | null;
 
@@ -55,7 +56,9 @@ function isGuidesDataResponse<T extends DataType>(
   type: T
 ): data is GuidesDataResponse<DataTypeMap[T]> {
   return (
-    (type === "guides" || type === "guides-revival"|| type === "guides-finally") &&
+    (type === "guides" ||
+      type === "guides-revival" ||
+      type === "guides-finally") &&
     !!data &&
     typeof data === "object" &&
     "guides" in data &&
@@ -90,15 +93,13 @@ function isGenericDataResponse<T extends DataType>(
 export const DataFetcher = cache(
   async <T extends DataType>(type: T): Promise<FetchDataReturn<T>> => {
     try {
-      const filePath = join(
-        process.cwd(),
-        "public",
-        "data",
-        "auto",
-        `${type}.json`
-      );
-      const fileContent = readFileSync(filePath, "utf-8");
-      const data = JSON.parse(fileContent);
+      const response = await fetch(`https://tftguide.org/data/auto/${type}.json`);
+      if (!response.ok) {
+        throw new Error(
+          `Không thể tải tệp ${type}.json: ${response.statusText}`
+        );
+      }
+      const data = await response.json();
 
       if (
         isGuidesDataResponse(data, type) ||
@@ -110,7 +111,7 @@ export const DataFetcher = cache(
       console.error(`Cấu trúc dữ liệu ${type} không hợp lệ`);
       return null as FetchDataReturn<T>;
     } catch (error) {
-      console.error(`Lỗi khi đọc file ${type}:`, error);
+      console.error(`Lỗi khi tải file ${type}:`, error);
       return null as FetchDataReturn<T>;
     }
   }
@@ -119,16 +120,13 @@ export const DataFetcher = cache(
 // Function để lấy thông tin set version
 export const getSetVersionInfo = cache(async () => {
   try {
-    // Đọc từ file champions.json để lấy metadata
-    const filePath = join(
-      process.cwd(),
-      "public",
-      "data",
-      "auto",
-      "champions.json"
-    );
-    const fileContent = readFileSync(filePath, "utf-8");
-    const data = JSON.parse(fileContent);
+    const response = await fetch("https://tftguide.org/data/auto/champions.json");
+    if (!response.ok) {
+      throw new Error(
+        `Không thể tải tệp champions.json: ${response.statusText}`
+      );
+    }
+    const data = await response.json();
 
     if (
       data &&
@@ -142,39 +140,12 @@ export const getSetVersionInfo = cache(async () => {
       };
     }
 
-    // Fallback: đọc từ file riêng biệt
-    try {
-      const setVersionPath = join(
-        process.cwd(),
-        "public",
-        "data",
-        "auto",
-        "setVersion"
-      );
-      const revivalSetPath = join(
-        process.cwd(),
-        "public",
-        "data",
-        "auto",
-        "revivalSet"
-      );
-
-      const currentSet = parseInt(readFileSync(setVersionPath, "utf-8").trim());
-      const revivalSet = parseInt(readFileSync(revivalSetPath, "utf-8").trim());
-
-      return {
-        currentSet,
-        revivalSet,
-        version: "unknown",
-      };
-    } catch (fallbackError) {
-      console.error("Lỗi khi đọc file fallback:", fallbackError);
-      return {
-        currentSet: 14,
-        revivalSet: 10,
-        version: "unknown",
-      };
-    }
+    console.error("Cấu trúc dữ liệu champions.json không hợp lệ");
+    return {
+      currentSet: 14,
+      revivalSet: 10,
+      version: "unknown",
+    };
   } catch (error) {
     console.error("Lỗi khi lấy thông tin set version:", error);
     return {
