@@ -17,6 +17,7 @@ interface HexagonIconsProps {
   styleHasItem?: string;
   styleNotItem?: string;
   sizeHexagon?: string;
+  isPlayer?: boolean;
 }
 
 function HexagonIcons({
@@ -30,8 +31,18 @@ function HexagonIcons({
   styleHasItem = "-bottom-6 md:-bottom-6",
   styleNotItem = "-bottom-5 md:-bottom-5",
   sizeHexagon,
+  isPlayer = false,
 }: HexagonIconsProps) {
   const champ = championsMap[apiName] ?? {};
+
+   // Kiểm tra nếu thiếu champ.icon hoặc champ.name thì return null
+  if (!champ.icon || !champ.name) {
+    console.warn(`Missing champ.icon or champ.name for apiName: ${apiName}`);
+    return null;
+  }
+
+
+
   const itemLength = items.length;
   return (
     <div
@@ -53,6 +64,16 @@ function HexagonIcons({
           {Array.from({ length: stars }).map((_, i) => (
             <StarIcon key={i} className={clsx("text-black h-5 w-5")} />
           ))}
+        </div>
+      )}
+      {isPlayer && stars === 2 && (
+        <div
+          className={clsx(
+            "absolute h-[18%] flex justify-center items-center -top-[4px] left-2/4 -translate-x-1/2 -skew-x-[8deg] text-xs px-1 z-10 bg-gray-400"
+          )}
+        >
+          <StarIcon className="text-black h-2 w-2" />
+          <StarIcon className="text-black h-2 w-2" />
         </div>
       )}
       {isTooltip ? (
@@ -102,14 +123,16 @@ function HexagonIcons({
           )}
         </div>
       )}
-      <div
-        className={clsx(
-          "absolute left-2/4 -translate-x-1/2 whitespace-nowrap z-10 [text-shadow:0px_0px_10px_black,0px_0px_10px_black,0px_0px_10px_black] pointer-events-none",
-          itemLength > 0 ? styleHasItem : styleNotItem
-        )}
-      >
-        {champ.name}
-      </div>
+      {!isPlayer && (
+        <div
+          className={clsx(
+            "absolute left-2/4 -translate-x-1/2 whitespace-nowrap z-10 [text-shadow:0px_0px_10px_black,0px_0px_10px_black,0px_0px_10px_black] pointer-events-none",
+            itemLength > 0 ? styleHasItem : styleNotItem
+          )}
+        >
+          {champ.name}
+        </div>
+      )}
     </div>
   );
 }

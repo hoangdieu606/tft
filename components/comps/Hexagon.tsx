@@ -28,7 +28,7 @@ export default function Hexagon({
     >
       <Image
         src={imageSrc}
-        alt={name}
+        alt={name || "icon"}
         width={iconSize}
         height={iconSize}
         className={clsx(

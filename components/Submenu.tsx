@@ -29,7 +29,9 @@ const Submenu = ({ setNumber }: { setNumber: number }) => {
       group: "Khác",
       items: [
         { href: "/patch-notes", text: "Bản cập nhật mới nhất" },
-        { href: "/cay-thue-tft", text: "Cày thuê TFT uy tín" },
+        // { href: "/cay-thue-tft", text: "Cày thuê TFT uy tín" },
+        { href: "/leaderboard", text: "Leaderboards Beta" },
+
       ],
     },
   ];

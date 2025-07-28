@@ -11,7 +11,7 @@ import {
   GuidesDataResponse,
 } from "./types";
 
-type DataType =
+export type DataType =
   | "champions"
   | "traits"
   | "items"
