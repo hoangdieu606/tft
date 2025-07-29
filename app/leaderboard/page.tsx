@@ -4,8 +4,15 @@ import RegionSelector from "@/components/leaderboard/RegionSelector";
 import SearchBar from "@/components/leaderboard/SearchBar";
 import TierSelector from "@/components/leaderboard/TierSelector";
 import ModeSelector from "@/components/leaderboard/ModeSelector";
+import { Suspense } from "react";
+import type { Metadata } from "next";
 
-export const runtime = 'edge';
+export const runtime = "edge";
+
+export const metadata: Metadata = {
+  title: "LeaderBoard | TFT Guide",
+  description: "Bảng xếp hạng người chơi trong TFT.",
+};
 
 type Region =
   | "vn"
@@ -90,12 +97,20 @@ export default async function LeaderboardPage({
         <TierSelector activeTier={activeTier} tiers={tiers} />
       </div>
 
-      <LeaderboardTable
-        region={activeRegion}
-        tier={activeTier}
-        page={page}
-        mode={activeMode}
-      />
+      <Suspense
+        fallback={
+          <div className="flex items-center gap-2 text-blue-500">
+            <span className="animate-spin">⏳</span> Đang xử lý vui lòng đợi...
+          </div>
+        }
+      >
+        <LeaderboardTable
+          region={activeRegion}
+          tier={activeTier}
+          page={page}
+          mode={activeMode}
+        />
+      </Suspense>
     </div>
   );
 }

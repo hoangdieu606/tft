@@ -93,7 +93,7 @@ function isGenericDataResponse<T extends DataType>(
 export const DataFetcher = cache(
   async <T extends DataType>(type: T): Promise<FetchDataReturn<T>> => {
     try {
-      const response = await fetch(`https://tftguide.org/data/auto/${type}.json`);
+      const response = await fetch(`${process.env.WEB_URL}/data/auto/${type}.json`);
       if (!response.ok) {
         throw new Error(
           `Không thể tải tệp ${type}.json: ${response.statusText}`
@@ -120,7 +120,7 @@ export const DataFetcher = cache(
 // Function để lấy thông tin set version
 export const getSetVersionInfo = cache(async () => {
   try {
-    const response = await fetch("https://tftguide.org/data/auto/champions.json");
+    const response = await fetch(`${process.env.WEB_URL}/data/auto/champions.json`);
     if (!response.ok) {
       throw new Error(
         `Không thể tải tệp champions.json: ${response.statusText}`

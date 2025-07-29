@@ -31,17 +31,11 @@ export default function MatchDetails({
   region,
 }: MatchDetailsProps) {
   const [isOpen, setIsOpen] = useState(false);
-  const [loadingStates, setLoadingStates] = useState<Record<string, boolean>>({}); // Trạng thái tải cho từng puuid
 
   // Sắp xếp participants theo placement
   const sortedParticipants = [...match.info.participants].sort(
     (a, b) => a.placement - b.placement
   );
-
-  // Hàm xử lý khi nhấp vào Link
-  const handleLinkClick = (puuid: string) => {
-    setLoadingStates((prev) => ({ ...prev, [puuid]: true }));
-  };
 
   return (
     <>
@@ -121,15 +115,8 @@ export default function MatchDetails({
                       playerInfo.puuid === puuid &&
                         "text-lime-500 font-semibold"
                     )}
-                    onClick={() => handleLinkClick(puuid)}
                   >
-                    {loadingStates[puuid] ? (
-                      <span>
-                        <span className="animate-spin">⏳</span> Loading...
-                      </span>
-                    ) : (
-                      riotIdGameName
-                    )}
+                    {riotIdGameName}
                   </Link>
                 </div>
                 <div className="flex gap-2 flex-wrap">

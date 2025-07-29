@@ -34,8 +34,12 @@ interface PlayerInfoProps {
   summoner: Summoner | null;
   tftRank: RankEntry | undefined;
   isLive: boolean;
-  playerRank: number | any;
+  playerRank: number | null;
   region: string;
+  stats: {
+    total: number;
+    topRate: string;
+  } | null;
 }
 
 export default function PlayerInfo({
@@ -45,15 +49,10 @@ export default function PlayerInfo({
   isLive,
   playerRank,
   region,
+  stats,
 }: PlayerInfoProps) {
-  const { tier, rank, wins, losses } = tftRank || {};
-
+  const { tier, rank, leaguePoints } = tftRank || {};
   const regionUpperCase = region.toUpperCase();
-  let total, topRate;
-  if (wins && losses) {
-    total = wins + losses;
-    topRate = ((wins / total) * 100).toFixed(1);
-  }
 
   return (
     <div className="flex flex-col gap-4">
@@ -119,36 +118,29 @@ export default function PlayerInfo({
                   tier !== "MASTER" &&
                   rank}
               </span>{" "}
-              {tftRank.leaguePoints} LP
+              {leaguePoints} LP
             </span>
           ) : (
             "Unrank"
           )}
         </p>
       </div>
-      {/* detail */}
       <div className="flex gap-3 justify-center">
         <div className="flex flex-col justify-center items-center bg-slate-800 rounded-lg py-1 px-2">
           <span className="bg-gradient-to-r from-blue-500 to-purple-500 text-transparent bg-clip-text font-black text-xl">
-            {total}
+            {stats?.total || 0}
           </span>
           <span>Games</span>
         </div>
         <div className="flex flex-col justify-center items-center bg-slate-800 rounded-lg py-1 px-2">
           <span className="bg-gradient-to-r from-blue-500 to-purple-500 text-transparent bg-clip-text font-black text-xl">
-            #{playerRank}
+            #{playerRank || "N/A"}
           </span>
           <span>{regionUpperCase}</span>
         </div>
         <div className="flex flex-col justify-center items-center bg-slate-800 rounded-lg py-1 px-2">
           <span className="bg-gradient-to-r from-blue-500 to-purple-500 text-transparent bg-clip-text font-black text-xl">
-            {wins}
-          </span>
-          <span>Top 4</span>
-        </div>
-        <div className="flex flex-col justify-center items-center bg-slate-800 rounded-lg py-1 px-2">
-          <span className="bg-gradient-to-r from-blue-500 to-purple-500 text-transparent bg-clip-text font-black text-xl">
-            {topRate}%
+            {stats?.topRate || "0.0"}%
           </span>
           <span>Top 4%</span>
         </div>

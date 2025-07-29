@@ -59,7 +59,6 @@ export default function SearchBar({ region = "vn" }: SearchBarProps) {
   const router = useRouter();
 
   // Đồng bộ selectedRegion với prop region khi region thay đổi
-  // eslint-disable-next-line react-hooks/exhaustive-deps
   useEffect(() => {
     if (regions.some((r) => r.id === region) && region !== selectedRegion) {
       setSelectedRegion(region as Region);

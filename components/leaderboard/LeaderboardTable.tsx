@@ -1,73 +1,82 @@
+"use client";
+
+import { useEffect, useState } from "react";
 import Link from "next/link";
-import { getTFTLeaderboard, Player, PLATFORM_MAP } from "@/lib/leaderboard";
-import Pagination from "./Pagination";
 import Image from "next/image";
 import clsx from "clsx";
+import Pagination from "./Pagination";
 import RankCutoff from "./RankCutoff";
+import { Player } from "@/lib/leaderboard";
+import { Suspense } from "react";
 
 interface LeaderboardTableProps {
   region: string;
   tier: string;
-  page?: number; // Trang hiện tại, mặc định là 1
+  page?: number;
   mode?: string;
 }
 
-// Server Component
-export default async function LeaderboardTable({
+export default function LeaderboardTable({
   region,
   tier,
   page = 1,
   mode,
 }: LeaderboardTableProps) {
+  const [data, setData] = useState<{
+    players: Player[];
+    totalEntries: number;
+  } | null>(null);
+  const [error, setError] = useState<string | null>(null);
+  const [isLoading, setIsLoading] = useState<boolean>(true);
   const entriesPerPage = 10;
-  const start = (page - 1) * entriesPerPage;
-  let players: Player[] = [];
-  let error: string | null = null;
-  let totalEntries = 0;
 
-  try {
-    // Lấy danh sách người chơi cho trang hiện tại
-    players = await getTFTLeaderboard(
-      region,
-      start,
-      entriesPerPage,
-      tier,
-      mode
-    );
-
-    // Lấy tổng số người chơi để tính số trang
-    const riotApiKey = process.env.RIOT_API_KEY;
-    if (!riotApiKey) {
-      throw new Error("API key is missing");
+  useEffect(() => {
+    async function fetchData() {
+      setIsLoading(true); // Bắt đầu tải dữ liệu
+      setError(null);
+      try {
+        const response = await fetch(
+          `/api/leaderboard?region=${region}&tier=${tier}&page=${page}&mode=${mode}&start=${
+            (page - 1) * entriesPerPage
+          }&count=${entriesPerPage}`,
+          { next: { revalidate: 60 } } // Cache 60 giây
+        );
+        if (!response.ok) {
+          throw new Error(
+            `Failed to fetch leaderboard: ${response.statusText}`
+          );
+        }
+        const result = await response.json();
+        if (result.error) {
+          throw new Error(result.error);
+        }
+        setData(result);
+      } catch (err: any) {
+        setError(err.message);
+      } finally {
+        setIsLoading(false); // Kết thúc tải dữ liệu
+      }
     }
-    const leagueUrl = `https://${
-      PLATFORM_MAP[region.toLowerCase()]
-    }.api.riotgames.com/tft/league/v1/${tier.toLowerCase()}`;
-    const leagueResponse = await fetch(leagueUrl, {
-      headers: { "X-Riot-Token": riotApiKey },
-    });
-    if (!leagueResponse.ok) {
-      throw new Error(
-        `Failed to fetch league data: ${leagueResponse.statusText}`
-      );
-    }
-    const leagueData = await leagueResponse.json();
-    totalEntries = leagueData.entries.length;
-  } catch (err: any) {
-    error = err.message;
-  }
+    fetchData();
+  }, [region, tier, page, mode]);
 
   if (error) {
     return <p className="text-center mt-8 text-red-500">Lỗi: {error}</p>;
   }
 
-  if (!players.length) {
+  if (isLoading || !data) {
     return (
-      <p className="text-center mt-8">Đang tải dữ liệu bảng xếp hạng...</p>
+      <div className="flex items-center justify-center gap-2 text-blue-500">
+        <span className="animate-spin">⏳</span> Loading data...
+      </div>
     );
   }
 
-  // console.log(players);
+  const { players, totalEntries } = data;
+
+  if (!players.length) {
+    return <p className="text-center mt-8">Không có dữ liệu bảng xếp hạng.</p>;
+  }
 
   return (
     <div className="overflow-x-auto shadow-lg rounded-lg">
@@ -76,9 +85,17 @@ export default async function LeaderboardTable({
           <div className="text-center text-gray-300 bg-slate-950 rounded-lg px-4 pt-2">
             <p className="font-bold">
               Có {totalEntries} {tier[0].toUpperCase() + tier.slice(1)} ở khu
-              vực {region.toUpperCase()}{" "}
+              vực {region.toUpperCase()}
             </p>
-            <RankCutoff region={region} />
+            <Suspense
+              fallback={
+                <div className="flex items-center gap-2 text-blue-500">
+                  <span className="animate-spin">⏳</span> Đang tải cutoff...
+                </div>
+              }
+            >
+              <RankCutoff region={region} />
+            </Suspense>
           </div>
         </div>
       )}
