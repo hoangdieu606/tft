@@ -18,6 +18,7 @@ interface HexagonIconsProps {
   styleNotItem?: string;
   sizeHexagon?: string;
   isPlayer?: boolean;
+  anomaliedChampions?: string[];
 }
 
 function HexagonIcons({
@@ -32,23 +33,20 @@ function HexagonIcons({
   styleNotItem = "-bottom-5 md:-bottom-5",
   sizeHexagon,
   isPlayer = false,
+  anomaliedChampions,
 }: HexagonIconsProps) {
   const champ = championsMap[apiName] ?? {};
-
-   // Kiểm tra nếu thiếu champ.icon hoặc champ.name thì return null
-  if (!champ.icon || !champ.name) {
-    console.warn(`Missing champ.icon or champ.name for apiName: ${apiName}`);
-    return null;
-  }
-
-
 
   const itemLength = items.length;
   return (
     <div
       className={clsx(
         `champ-cost-${champ.cost} flex relative text-xs`,
-        sizeHexagon ? sizeHexagon : "w-full aspect-square"
+        sizeHexagon ? sizeHexagon : "w-full aspect-square",
+        anomaliedChampions &&
+          champ &&
+          anomaliedChampions.includes(champ.id) &&
+          "[filter:drop-shadow(0_0_2px_var(--color-lime-400))_drop-shadow(0_0_4px_var(--color-lime-400))]"
       )}
     >
       {(stars === 3 || stars === 4) && (
@@ -76,6 +74,7 @@ function HexagonIcons({
           <StarIcon className="text-black h-2 w-2" />
         </div>
       )}
+
       {isTooltip ? (
         <IconTooltip
           tooltipContent={

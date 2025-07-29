@@ -25,7 +25,7 @@ export default function CompPost({
   setNumber,
   currentSet,
 }: CompPostProps) {
-  const { finalComp, earlyComp, altBuilds, carousel, tips } = selectedGuide;
+  const { finalComp, earlyComp, altBuilds, carousel, tips, anomaliedChampions, maxCap } = selectedGuide;
   return (
     <div className="w-full mx-[auto] overflow-hidden relative">
       <CompHead
@@ -37,7 +37,7 @@ export default function CompPost({
         setNumber={setNumber}
         currentSet={currentSet}
       />
-      <div className="flex flex-col border-t-2 border-t-green-900 md:border-2 md:border-green-900 pt-8 pb-10 gap-8 -mt-[2px]">
+      <div className="flex flex-col border-t-2 border-t-green-900 md:border-2 md:border-green-900 pt-6 pb-10 gap-4 -mt-[2px]">
         <h2 className="uppercase text-center">Đội hình hoàn thiện</h2>
         <div className="flex flex-wrap justify-center items-center gap-6">
           {finalComp.map((obj, index) => (
@@ -50,12 +50,13 @@ export default function CompPost({
               traitsMap={traitsMap}
               stars={obj.stars}
               sizeHexagon="w-24 h-24"
+              anomaliedChampions={anomaliedChampions}
             />
           ))}
         </div>
       </div>
       {/* 2 */}
-      <div className="flex flex-col border-t-2 border-t-green-900 md:border-2 md:border-green-900 pt-8 pb-10 gap-8 -mt-[2px]">
+      <div className="flex flex-col border-t-2 border-t-green-900 md:border-2 md:border-green-900 pt-6 pb-10 gap-4 -mt-[2px]">
         <h2 className="uppercase text-center">Đội hình đầu trận</h2>
         <div className="flex flex-wrap justify-center items-center gap-4">
           {earlyComp.map((obj, index) => (
@@ -73,7 +74,7 @@ export default function CompPost({
         </div>
       </div>
       {/* 3 */}
-      <div className="flex flex-col border-t-2 border-t-green-900 md:border-2 md:border-green-900 py-8 gap-8 -mt-[2px]">
+      <div className="flex flex-col border-t-2 border-t-green-900 md:border-2 md:border-green-900 py-6 gap-8 -mt-[2px]">
         <h2 className="uppercase text-center">Ưu tiên trang bị</h2>
         <div className="flex flex-wrap justify-center items-center gap-4">
           {carousel.map((obj, index) => (
@@ -96,7 +97,7 @@ export default function CompPost({
       </div>
       {/* 4 */}
       {altBuilds?.length > 0 && (
-        <div className="flex flex-col border-t-2 border-t-green-900 md:border-2 md:border-green-900 pt-8 pb-10 gap-8 -mt-[2px]">
+        <div className="flex flex-col border-t-2 border-t-green-900 md:border-2 md:border-green-900 pt-6 pb-10 gap-4 -mt-[2px]">
           <h2 className="uppercase text-center">Tạo tác nếu có</h2>
           <div className="flex flex-wrap justify-center items-center gap-4">
             {altBuilds.map((obj, index) => (
@@ -122,8 +123,30 @@ export default function CompPost({
           championsMap={championsMap}
           itemsMap={itemsMap}
           traitsMap={traitsMap}
+          anomaliedChampions={anomaliedChampions}
         />
       </div>
+
+      {/* Flex Max Cap */}
+      {maxCap?.length > 0 && (
+        <div className="flex flex-col border-t-2 border-t-green-900 md:border-2 md:border-green-900 pt-6 pb-10 gap-4 -mt-[2px]">
+          <h2 className="uppercase text-center">Flex</h2>
+          <div className="flex flex-wrap justify-center items-center gap-4">
+            {maxCap.map((obj, index) => (
+              <HexagonIcons
+                key={index}
+                apiName={obj.apiName}
+                championsMap={championsMap}
+                items={obj.items}
+                itemsMap={itemsMap}
+                traitsMap={traitsMap}
+                stars={obj.stars}
+                sizeHexagon="w-24 h-24"
+              />
+            ))}
+          </div>
+        </div>
+      )}
 
       {/* 6 */}
       <div className="flex flex-col border-t-2 border-t-green-900 md:border-2 md:border-green-900 py-8 gap-8 -mt-[2px]">

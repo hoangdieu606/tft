@@ -2,7 +2,7 @@
 export interface GenericDataResponse<T> {
   set: number;
   version: string;
-  currentSet?:number;
+  currentSet?: number;
   revivalSet?: number;
   data: T[];
 }
@@ -104,6 +104,7 @@ export interface FinalComp {
 export interface Guide {
   altBuilds: AltBuild[];
   anomaliedChampions: string[];
+  maxCap: AltBuild[];
   anomaliesOverride: Record<string, string | number>;
   augmentTypes: string[];
   augments: Carousel[];

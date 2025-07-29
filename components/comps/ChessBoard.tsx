@@ -12,6 +12,7 @@ interface ChessBoardProps {
   championsMap: Record<string, Champion>;
   itemsMap: Record<string, Item>;
   traitsMap: Record<string, Trait>;
+  anomaliedChampions?: string[];
 }
 
 export default function ChessBoard({
@@ -19,6 +20,7 @@ export default function ChessBoard({
   championsMap,
   itemsMap,
   traitsMap,
+  anomaliedChampions,
 }: ChessBoardProps) {
   return (
     <div className="chess-board grid grid-cols-7 grid-rows-4 gap-[0.5vmin] justify-center items-center max-w-3xl mx-auto">
@@ -48,6 +50,7 @@ export default function ChessBoard({
                   stars={comp.stars}
                   styleHasItem="-bottom-5 md:-bottom-6 text-[8px] md:text-xs"
                   styleNotItem="-bottom-3 md:-bottom-5 text-[8px] md:text-xs"
+                  anomaliedChampions={anomaliedChampions}
                 />
               </div>
             )}
