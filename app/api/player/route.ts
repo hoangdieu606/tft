@@ -8,6 +8,8 @@ import {
   getTFTMatchHistory,
 } from "@/lib/leaderboard";
 
+export const runtime = 'edge';
+
 export async function GET(request: Request) {
   const { searchParams } = new URL(request.url);
   const region = searchParams.get("region") || "vn";
