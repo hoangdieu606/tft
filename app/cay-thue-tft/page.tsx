@@ -114,7 +114,7 @@ export default function CayThueTFTPage() {
         nhất!
       </p>
       <div className="flex flex-col md:flex-row gap-4">
-        <div className="flex gap-2 items-center">
+        {/* <div className="flex gap-2 items-center">
           <Image
             src="/assets/images/zalo-icon.png"
             width={32}
@@ -130,7 +130,7 @@ export default function CayThueTFTPage() {
           >
             0347 309 168
           </a>
-        </div>
+        </div> */}
 
         <div className="flex gap-2 items-center">
           <Image
