@@ -34,7 +34,7 @@
     order: 4;
   }
 
-  .champ-cost-5 {
+  .champ-cost-5, .champ-cost-11 {
     --champion-border-color: var(--color-orange-400);
     --champion-cost-background: linear-gradient(162.51deg, #ea610c 23.73%, #ffc195 61.57%, #bf6423 99.42%);
     --border-color-cost: #eab308;
@@ -46,6 +46,7 @@
     --champion-cost-background: linear-gradient(162.51deg, #4c55db 23.73%, #43a5d7 61.57%, #a761df 99.42%);
     order: 6;
   }
+ 
 
   .post-cost-1 {
     --border-color-cost: #acacac;

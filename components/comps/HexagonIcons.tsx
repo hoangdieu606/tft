@@ -35,7 +35,30 @@ function HexagonIcons({
   isPlayer = false,
   anomaliedChampions,
 }: HexagonIconsProps) {
+  switch (apiName) {
+    case "tft15_leesin":
+      apiName = "TFT15_LeeSin";
+      break;
+    case "tft15_smolder":
+      apiName = "TFT15_Smolder";
+      break;
+    case "tft15_rammus":
+      apiName = "TFT15_Rammus";
+      break;
+    case "tft15_kogmaw":
+      apiName = "TFT15_KogMaw";
+      break;
+  }
+
   const champ = championsMap[apiName] ?? {};
+  if (!champ.icon || !champ.name) {
+    console.log(apiName);
+  }
+  items.forEach(item=>{
+    if(!itemsMap[item]) {
+      console.log(item)
+    }
+  })
 
   const itemLength = items.length;
   return (

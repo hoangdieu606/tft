@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useState } from 'react'
 import {
   HomeIcon,
   BookOpenIcon,
@@ -35,12 +36,15 @@ export const NavLink = ({
   className = "",
   onClick,
 }: NavLinkProps) => {
+  const [active, setActive] = useState(false)
   const pathname = usePathname();
   const isActive = pathname === href;
   const Icon = icon ? iconMap[icon as keyof typeof iconMap] : null;
   return (
     <Link
       href={href}
+      prefetch={href === "/" ? (active ? null : false) : undefined}
+      onMouseEnter={() => setActive(true)}
       className={clsx(
         "flex flex-col w-full h-[50px] justify-center items-center gap-1 text-xs sm:text-sm md:text-lg md:flex-row md:gap-2 text-white",
         {
