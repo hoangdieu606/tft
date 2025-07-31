@@ -5,6 +5,7 @@ import IconTooltip from "@/components/IconTooltip";
 import ItemCard from "@/components/items/ItemCard";
 import ChessBoard from "@/components/comps/ChessBoard";
 import HexagonIcons from "@/components/comps/HexagonIcons";
+import TeamCode from "./TeamCode";
 import { Champion, Item, Augment, Trait, Guide } from "@/lib/types";
 
 interface CompPostProps {
@@ -25,7 +26,15 @@ export default function CompPost({
   setNumber,
   currentSet,
 }: CompPostProps) {
-  const { finalComp, earlyComp, altBuilds, carousel, tips, anomaliedChampions, maxCap } = selectedGuide;
+  const {
+    finalComp,
+    earlyComp,
+    altBuilds,
+    carousel,
+    tips,
+    anomaliedChampions,
+    maxCap,
+  } = selectedGuide;
   return (
     <div className="w-full mx-[auto] overflow-hidden relative">
       <CompHead
@@ -116,8 +125,13 @@ export default function CompPost({
         </div>
       )}
       {/* Đặt component HexagonIcons vào Chess Board ở đây*/}
-      <div className="flex flex-col border-t-2 border-t-green-900 md:border-2 md:border-green-900 py-8 gap-8 -mt-[2px]">
+      <div className="flex flex-col border-t-2 border-t-green-900 md:border-2 md:border-green-900 pb-8 gap-8 pt-6 md:pt-8 -mt-[2px] relative">
         <h2 className="uppercase text-center">Ví dụ về xếp đội hình</h2>
+        <TeamCode
+          finalComp={finalComp}
+          championsMap={championsMap}
+          setNumber={setNumber}
+        />
         <ChessBoard
           finalComp={finalComp}
           championsMap={championsMap}

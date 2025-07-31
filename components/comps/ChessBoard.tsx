@@ -1,14 +1,9 @@
 import clsx from "clsx";
-import { Champion, Item, Trait } from "@/lib/types";
+import { Champion, Item, Trait, FinalComp } from "@/lib/types";
 import HexagonIcons from "./HexagonIcons";
 
 interface ChessBoardProps {
-  finalComp: Array<{
-    boardIndex: number;
-    apiName: string;
-    items: string[];
-    stars?: number;
-  }>;
+  finalComp: FinalComp[];
   championsMap: Record<string, Champion>;
   itemsMap: Record<string, Item>;
   traitsMap: Record<string, Trait>;
