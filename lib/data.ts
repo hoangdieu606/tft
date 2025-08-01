@@ -1,4 +1,7 @@
+// lib/data.ts
 import { cache } from "react";
+import { readFileSync } from "fs";
+import { join } from "path";
 import {
   Champion,
   Trait,
@@ -9,7 +12,7 @@ import {
   GuidesDataResponse,
 } from "./types";
 
-export type DataType =
+type DataType =
   | "champions"
   | "traits"
   | "items"
@@ -56,9 +59,7 @@ function isGuidesDataResponse<T extends DataType>(
   type: T
 ): data is GuidesDataResponse<DataTypeMap[T]> {
   return (
-    (type === "guides" ||
-      type === "guides-revival" ||
-      type === "guides-finally") &&
+    (type === "guides" || type === "guides-revival" || type === "guides-finally") &&
     !!data &&
     typeof data === "object" &&
     "guides" in data &&
@@ -93,13 +94,15 @@ function isGenericDataResponse<T extends DataType>(
 export const DataFetcher = cache(
   async <T extends DataType>(type: T): Promise<FetchDataReturn<T>> => {
     try {
-      const response = await fetch(`${process.env.WEB_URL}/data/auto/${type}.json`);
-      if (!response.ok) {
-        throw new Error(
-          `Không thể tải tệp ${type}.json: ${response.statusText}`
-        );
-      }
-      const data = await response.json();
+      const filePath = join(
+        process.cwd(),
+        "public",
+        "data",
+        "auto",
+        `${type}.json`
+      );
+      const fileContent = readFileSync(filePath, "utf-8");
+      const data = JSON.parse(fileContent);
 
       if (
         isGuidesDataResponse(data, type) ||
@@ -111,47 +114,8 @@ export const DataFetcher = cache(
       console.error(`Cấu trúc dữ liệu ${type} không hợp lệ`);
       return null as FetchDataReturn<T>;
     } catch (error) {
-      console.error(`Lỗi khi tải file ${type}:`, error);
+      console.error(`Lỗi khi đọc file ${type}:`, error);
       return null as FetchDataReturn<T>;
     }
   }
 );
-
-// Function để lấy thông tin set version
-export const getSetVersionInfo = cache(async () => {
-  try {
-    const response = await fetch(`${process.env.WEB_URL}/data/auto/champions.json`);
-    if (!response.ok) {
-      throw new Error(
-        `Không thể tải tệp champions.json: ${response.statusText}`
-      );
-    }
-    const data = await response.json();
-
-    if (
-      data &&
-      typeof data.set === "number" &&
-      typeof data.revivalSet === "number"
-    ) {
-      return {
-        currentSet: data.set,
-        revivalSet: data.revivalSet,
-        version: data.version || "unknown",
-      };
-    }
-
-    console.error("Cấu trúc dữ liệu champions.json không hợp lệ");
-    return {
-      currentSet: 14,
-      revivalSet: 10,
-      version: "unknown",
-    };
-  } catch (error) {
-    console.error("Lỗi khi lấy thông tin set version:", error);
-    return {
-      currentSet: 14,
-      revivalSet: 10,
-      version: "unknown",
-    };
-  }
-});

@@ -1,15 +1,15 @@
 import HomeCard from "../components/HomeCard";
-import SearchBar from "@/components/leaderboard/SearchBar";
-
+// import SearchBar from "@/components/leaderboard/SearchBar";
+// 
 export default function Home() {
   return (
     <>
       <h1 className="font-black text-xl mb-2">
         Đấu trường chân lý - TFT Guide
       </h1>
-      <div className="mb-6">
+      {/* <div className="mb-6">
         <SearchBar />
-      </div>
+      </div> */}
       <div className="flex md:gap-8 gap-4 overflow-x-auto">
         <HomeCard
           href="/tierlist"
