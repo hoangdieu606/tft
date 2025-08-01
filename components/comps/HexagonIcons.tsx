@@ -10,7 +10,7 @@ interface HexagonIconsProps {
   apiName: string;
   championsMap: Record<string, Champion>;
   items: string[];
-  itemsMap: Record<string, Item>;
+  itemsMap?: Record<string, Item>;
   traitsMap: Record<string, Trait>;
   stars?: number;
   isTooltip?: boolean;
@@ -25,7 +25,7 @@ function HexagonIcons({
   apiName,
   championsMap,
   items,
-  itemsMap,
+  itemsMap = {},
   traitsMap,
   stars,
   isTooltip = true,
@@ -51,6 +51,7 @@ function HexagonIcons({
   }
 
   const champ = championsMap[apiName] ?? {};
+
   if (!champ) {
     console.log(`${apiName} not found`);
     return;

@@ -6,6 +6,7 @@ import ItemCard from "@/components/items/ItemCard";
 import ChessBoard from "@/components/comps/ChessBoard";
 import HexagonIcons from "@/components/comps/HexagonIcons";
 import TeamCode from "./TeamCode";
+import Anomalied from "./Anomalied";
 import { Champion, Item, Augment, Trait, Guide } from "@/lib/types";
 
 interface CompPostProps {
@@ -16,6 +17,9 @@ interface CompPostProps {
   augmentsMap: Record<string, Augment>;
   setNumber: number;
   currentSet: number;
+  powerups?: any;
+  powerupChampions?: any;
+  championsIdMap?: Record<string, Champion>;
 }
 export default function CompPost({
   selectedGuide,
@@ -25,6 +29,9 @@ export default function CompPost({
   augmentsMap,
   setNumber,
   currentSet,
+  powerups,
+  powerupChampions,
+  championsIdMap,
 }: CompPostProps) {
   const {
     finalComp,
@@ -104,6 +111,26 @@ export default function CompPost({
           ))}
         </div>
       </div>
+
+       {/* Dị thường */}
+      {anomaliedChampions.length > 0 && powerups && championsIdMap && (
+        <div className="flex flex-col border-t-2 border-t-green-900 md:border-2 md:border-green-900 pt-6 pb-10 gap-4 -mt-[2px]">
+          <h2 className="uppercase text-center">THỨC TỈNH</h2>
+          <div className="flex flex-wrap justify-center items-center gap-4">
+            {anomaliedChampions.map((anomolied) => (
+              <Anomalied
+                key={anomolied}
+                anomalied={anomolied}
+                championsMap={championsMap}
+                championsIdMap={championsIdMap}
+                traitsMap={traitsMap}
+                powerups={powerups}
+                powerupChampions={powerupChampions}
+              />
+            ))}
+          </div>
+        </div>
+      )}
       {/* 4 */}
       {altBuilds?.length > 0 && (
         <div className="flex flex-col border-t-2 border-t-green-900 md:border-2 md:border-green-900 pt-6 pb-10 gap-4 -mt-[2px]">
@@ -161,6 +188,8 @@ export default function CompPost({
           </div>
         </div>
       )}
+
+     
 
       {/* 6 */}
       <div className="flex flex-col border-t-2 border-t-green-900 md:border-2 md:border-green-900 py-8 gap-8 -mt-[2px]">

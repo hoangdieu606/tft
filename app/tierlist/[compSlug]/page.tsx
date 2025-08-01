@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation";
 import { DataFetcher } from "@/lib/data";
+import { FetchAny } from "@/lib/fetchAny";
 import {
   Guide,
   Champion,
@@ -54,13 +55,15 @@ interface TierDetailPageProps {
 export default async function TierDetailPage({ params }: TierDetailPageProps) {
   const { compSlug } = await params;
 
-  const [guidesData, dataChampions, dataTraits, dataItems, dataAugments] =
+  const [guidesData, dataChampions, dataTraits, dataItems, dataAugments, powerups, powerupChampions] =
     await Promise.all([
       DataFetcher("guides") as Promise<GuidesDataResponse<Guide> | null>,
       DataFetcher("champions") as Promise<GenericDataResponse<Champion> | null>,
       DataFetcher("traits") as Promise<GenericDataResponse<Trait> | null>,
       DataFetcher("items") as Promise<GenericDataResponse<Item> | null>,
       DataFetcher("augments") as Promise<GenericDataResponse<Augment> | null>,
+      FetchAny("powerups"),
+      FetchAny("powerup-champions")
     ]);
 
   if (
@@ -80,6 +83,7 @@ export default async function TierDetailPage({ params }: TierDetailPageProps) {
   }
 
   const championsMap = keyBy(dataChampions.data, "apiName");
+  const championsIdMap = keyBy(dataChampions.data, "id");
   const setNumber = dataChampions.set || 15;
 
   const traitsMap = keyBy(dataTraits.data, "apiName");
@@ -95,6 +99,9 @@ export default async function TierDetailPage({ params }: TierDetailPageProps) {
       augmentsMap={augmentsMap}
       setNumber={setNumber}
       currentSet={setNumber}
+      powerups={powerups}
+      powerupChampions={powerupChampions}
+      championsIdMap={championsIdMap}
     />
   );
 }
