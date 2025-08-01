@@ -40,6 +40,7 @@ export default function CompPost({
     carousel,
     tips,
     anomaliedChampions,
+    anomaliesOverride,
     maxCap,
   } = selectedGuide;
   return (
@@ -126,6 +127,7 @@ export default function CompPost({
                 traitsMap={traitsMap}
                 powerups={powerups}
                 powerupChampions={powerupChampions}
+                anomaliesOverride={anomaliesOverride}
               />
             ))}
           </div>

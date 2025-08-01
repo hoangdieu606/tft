@@ -8,6 +8,7 @@ interface AnomaliedProps {
   anomalied: string;
   powerups: any;
   powerupChampions: any;
+  anomaliesOverride: Record<string, any>[];
   championsMap: Record<string, Champion>;
   championsIdMap: Record<string, Champion>;
   traitsMap: Record<string, Trait>;
@@ -17,6 +18,7 @@ export default function Anomalied({
   anomalied,
   powerups,
   powerupChampions,
+  anomaliesOverride,
   championsMap,
   championsIdMap,
   traitsMap,
@@ -24,7 +26,15 @@ export default function Anomalied({
   if (!championsIdMap) {
     return;
   }
-  // bg-gradient-to-r from-blue-500 to-purple-500 text-transparent bg-clip-text font-black
+  let anomalieChamp = powerupChampions[anomalied];
+  if (Array.isArray(anomaliesOverride)) {
+    anomaliesOverride.forEach((obj) => {
+      if (obj?.champion?.apiName === championsIdMap[anomalied].apiName) {
+        anomalieChamp = obj?.powerups;
+      }
+    });
+  }
+
   return (
     <div className="flex  gap-4 p-4 border-2 border-green-900 rounded-lg justify-center items-center w-full md:w-80">
       <div className="">
@@ -37,11 +47,8 @@ export default function Anomalied({
         />
       </div>
       <div className="flex flex-col grow">
-        {powerupChampions[anomalied].map((apiName: any, index: any) => (
-          <div
-            key={index}
-            className="flex flex-col gap-2 p-3 text-sm"
-          >
+        {anomalieChamp.map((id: any, index: any) => (
+          <div key={index} className="flex flex-col gap-2 p-3 text-sm">
             <span
               className={clsx(
                 "flex justify-center bg-slate-800 py-2 px-2 rounded-lg",
@@ -50,9 +57,15 @@ export default function Anomalied({
               )}
             >
               <IconTooltip
-                tooltipContent={<PowerCard name={powerups[apiName].name} desc={powerups[apiName].desc} />}
+                tooltipContent={
+                  <PowerCard
+                    name={powerups[id].name}
+                    desc={powerups[id].desc}
+                  />
+                }
+                className="grow text-center"
               >
-                {powerups[apiName].name}
+                {powerups[id].name}
               </IconTooltip>
             </span>
           </div>
