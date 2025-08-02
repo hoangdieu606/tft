@@ -9,6 +9,7 @@ import {
   PlusCircleIcon,
 } from "@heroicons/react/24/outline";
 import Tooltip from "@mui/material/Tooltip";
+import parse from "html-react-parser";
 
 interface TierItemProps {
   guide: Guide;
@@ -175,7 +176,7 @@ export default function TierItem({
         )}
       </div>
 
-      <div className="text-center text-xs mt-2.5">{title}</div>
+      <div className="text-center text-xs mt-2.5">{parse(title)}</div>
     </Link>
   );
 }
