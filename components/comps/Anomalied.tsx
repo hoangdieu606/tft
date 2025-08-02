@@ -36,8 +36,8 @@ export default function Anomalied({
   }
 
   return (
-    <div className="flex  gap-4 p-4 border-2 border-green-900 rounded-lg justify-center items-center w-full md:w-80">
-      <div className="">
+    <div className="flex gap-4 p-4 border-2 border-green-900 rounded-lg justify-center items-center w-full md:w-80">
+      <div>
         <HexagonIcons
           apiName={championsIdMap && championsIdMap[anomalied].apiName}
           championsMap={championsMap}
