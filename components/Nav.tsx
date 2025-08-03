@@ -16,7 +16,7 @@ export default async function Nav() {
 
   return (
     <nav className="fixed top-0 md:[max-width:1024px] w-full z-50">
-      <div className="flex bg-gradient-to-r from-[#657FFF] to-[#906EFF]">
+      <div className="flex bg-gradient-to-r from-blue-500 to-purple-500">
         {setNumber !== null && navLinks.map((link) => (
           <NavLink
             key={link.href}

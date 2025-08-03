@@ -55,7 +55,7 @@ const Submenu = ({ setNumber }: { setNumber: number }) => {
         <span>Menu</span>
       </button>
       <div
-        className={`absolute w-full left-0 top-[50px] bg-gradient-to-r from-[#657FFF] to-[#906EFF] transition-all duration-500 ease-in-out ${
+        className={`absolute w-full left-0 top-[50px] bg-gradient-to-r from-blue-500 to-purple-500 transition-all duration-500 ease-in-out ${
           isMenuOpen
             ? "max-h-[1000px] opacity-100"
             : "max-h-0 opacity-0 overflow-hidden"
