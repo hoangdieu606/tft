@@ -8,6 +8,7 @@ import HexagonIcons from "@/components/comps/HexagonIcons";
 import TeamCode from "./TeamCode";
 import Anomalied from "./Anomalied";
 import { Champion, Item, Augment, Trait, Guide } from "@/lib/types";
+import AdBanner from "../AdBanner";
 
 interface CompPostProps {
   selectedGuide: Guide;
@@ -121,7 +122,7 @@ export default function CompPost({
         <div className="flex flex-col border-t-2 border-t-green-900 md:border-2 md:border-green-900 pt-6 pb-10 gap-4 -mt-[2px]">
           <h2 className="uppercase text-center">THỨC TỈNH</h2>
           <div className="flex flex-wrap justify-center items-center gap-4">
-            {anomaliedChampions.map((anomolied) => (
+            {anomaliedChampions.map((anomolied, index) => (
               <Anomalied
                 key={anomolied}
                 anomalied={anomolied}
@@ -131,8 +132,12 @@ export default function CompPost({
                 powerups={powerups}
                 powerupChampions={powerupChampions}
                 anomaliesOverride={anomaliesOverride}
+                style={index === 0 ? "order-1" : "order-3"}
               />
             ))}
+            <div className="border-2 border-green-900 rounded-lg w-full min-h-40 md:w-80 order-2">
+              <AdBanner adSlot="2629058338" />
+            </div>
           </div>
         </div>
       )}
@@ -177,19 +182,24 @@ export default function CompPost({
       {maxCap?.length > 0 && (
         <div className="flex flex-col border-t-2 border-t-green-900 md:border-2 md:border-green-900 pt-6 pb-10 gap-4 -mt-[2px]">
           <h2 className="uppercase text-center">Flex</h2>
-          <div className="flex flex-wrap justify-center items-center gap-4">
-            {maxCap.map((obj, index) => (
-              <HexagonIcons
-                key={index}
-                apiName={obj.apiName}
-                championsMap={championsMap}
-                items={obj.items}
-                itemsMap={itemsMap}
-                traitsMap={traitsMap}
-                stars={obj.stars}
-                sizeHexagon="w-24 h-24"
-              />
-            ))}
+          <div className="flex gap-6 flex-wrap justify-center">
+            <div className="flex flex-wrap justify-center items-center gap-4">
+              {maxCap.map((obj, index) => (
+                <HexagonIcons
+                  key={index}
+                  apiName={obj.apiName}
+                  championsMap={championsMap}
+                  items={obj.items}
+                  itemsMap={itemsMap}
+                  traitsMap={traitsMap}
+                  stars={obj.stars}
+                  sizeHexagon="w-24 h-24"
+                />
+              ))}
+            </div>
+            <div className="border-2 border-green-900 rounded-lg w-full min-h-40 md:w-80">
+              <AdBanner adSlot="1260120431" />
+            </div>
           </div>
         </div>
       )}

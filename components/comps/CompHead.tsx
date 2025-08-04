@@ -7,6 +7,7 @@ import IconTooltip from "../IconTooltip";
 import AugmentCard from "../augments/AugmentCard";
 import ItemCard from "../items/ItemCard";
 import parse from "html-react-parser";
+import AdBanner from "../AdBanner";
 
 interface CompHeadProps {
   guide: Guide;
@@ -49,60 +50,66 @@ export default function CompHead({
     <div
       className={`tier-${tier} flex flex-col gap-8 sm:flex-row md:border-2 md:border-green-900 md:px-8 py-8 md:py-6 relative`}
     >
-      <div className="flex flex-col gap-3 justify-center items-center font-semibold sm:w-1/2">
-        <div className="absolute w-[400px] h-[450px] bg-[image:radial-gradient(ellipse_at_top_left,var(--tier-gradient)_400px)] pointer-events-none z-0 top-0 left-0" />
-        <div className="w-[150px] h-[150px] relative flex [filter:drop-shadow(var(--tier-bg)_0px_0px_10px)]">
-          <div className="text-(--tier-bg) text-[10rem] leading-none opacity-[.4] font-black absolute h-full -left-[90px]">
-            {tier}
-          </div>
-          <div className="flex justify-center items-center w-[150px] h-[150px] [clip-path:polygon(25%_5%,75%_5%,100%_50%,75%_95%,25%_95%,0%_50%)] bg-[var(--tier-bg)]">
-            <Image
-              src={iconChamp}
-              alt={title}
-              width={150 * 0.85}
-              height={150 * 0.85}
-              className="[clip-path:polygon(25%_5%,75%_5%,100%_50%,75%_95%,25%_95%,0%_50%)]"
-            />
-          </div>
-          {iconAugment && nameAugment && (
-            <IconTooltip
-              tooltipContent={
-                <AugmentCard augment={augmentsMap[mainAugment.apiName]} />
-              }
-              className="flex justify-center items-center absolute w-[40px] h-[40px] rounded-[50%] bottom-[20px] right-[0] border-4 border-[var(--tier-bg)] bg-[#1e1e1e] [filter:drop-shadow(var(--tier-bg)_0px_0px_10px)] overflow-hidden"
-            >
+      <div className="flex flex-col gap-4 justify-between sm:w-1/2">
+        <div className="flex flex-col gap-3 justify-center items-center font-semibold">
+          <div className="absolute w-[400px] h-[450px] bg-[image:radial-gradient(ellipse_at_top_left,var(--tier-gradient)_400px)] pointer-events-none z-0 top-0 left-0" />
+          <div className="w-[150px] h-[150px] relative flex [filter:drop-shadow(var(--tier-bg)_0px_0px_10px)]">
+            <div className="text-(--tier-bg) text-[10rem] leading-none opacity-[.4] font-black absolute h-full -left-[90px]">
+              {tier}
+            </div>
+            <div className="flex justify-center items-center w-[150px] h-[150px] [clip-path:polygon(25%_5%,75%_5%,100%_50%,75%_95%,25%_95%,0%_50%)] bg-[var(--tier-bg)]">
               <Image
-                src={iconAugment}
-                width={32}
-                height={32}
-                alt={nameAugment}
+                src={iconChamp}
+                alt={title}
+                width={150 * 0.85}
+                height={150 * 0.85}
+                className="[clip-path:polygon(25%_5%,75%_5%,100%_50%,75%_95%,25%_95%,0%_50%)]"
               />
-            </IconTooltip>
-          )}
-          {iconItem && nameItem && (
-            <IconTooltip
-              tooltipContent={
-                <ItemCard
-                  item={itemsMap[mainItem.apiName]}
-                  itemsMap={itemsMap}
+            </div>
+            {iconAugment && nameAugment && (
+              <IconTooltip
+                tooltipContent={
+                  <AugmentCard augment={augmentsMap[mainAugment.apiName]} />
+                }
+                className="flex justify-center items-center absolute w-[40px] h-[40px] rounded-[50%] bottom-[20px] right-[0] border-4 border-[var(--tier-bg)] bg-[#1e1e1e] [filter:drop-shadow(var(--tier-bg)_0px_0px_10px)] overflow-hidden"
+              >
+                <Image
+                  src={iconAugment}
+                  width={32}
+                  height={32}
+                  alt={nameAugment}
                 />
-              }
-              className="flex justify-center items-center absolute w-[40px] h-[40px] rounded-[50%] bottom-[20px] right-[0] border-4 border-[var(--tier-bg)] bg-[#1e1e1e] [filter:drop-shadow(var(--tier-bg)_0px_0px_10px)] overflow-hidden"
-            >
-              <Image src={iconItem} width={32} height={32} alt={nameItem} />
-            </IconTooltip>
-          )}
+              </IconTooltip>
+            )}
+            {iconItem && nameItem && (
+              <IconTooltip
+                tooltipContent={
+                  <ItemCard
+                    item={itemsMap[mainItem.apiName]}
+                    itemsMap={itemsMap}
+                  />
+                }
+                className="flex justify-center items-center absolute w-[40px] h-[40px] rounded-[50%] bottom-[20px] right-[0] border-4 border-[var(--tier-bg)] bg-[#1e1e1e] [filter:drop-shadow(var(--tier-bg)_0px_0px_10px)] overflow-hidden"
+              >
+                <Image src={iconItem} width={32} height={32} alt={nameItem} />
+              </IconTooltip>
+            )}
+          </div>
+          <h1 className="uppercase text-lime-500">{parse(title)}</h1>
+          <div className="uppercase text-xs leading-4 font-bold">
+            Phong Cách: {style}
+          </div>
+          <CompHeadTraits
+            finalComp={finalComp}
+            championsMap={championsMap}
+            traitsMap={traitsMap}
+            itemsMap={itemsMap}
+          />
         </div>
-        <h1 className="uppercase text-lime-500">{parse(title)}</h1>
-        <div className="uppercase text-xs leading-4 font-bold">
-          Phong Cách: {style}
+
+        <div className="border-2 border-green-900 rounded-4xl w-full min-h-30">
+          <AdBanner adSlot="5199365442" />
         </div>
-        <CompHeadTraits
-          finalComp={finalComp}
-          championsMap={championsMap}
-          traitsMap={traitsMap}
-          itemsMap={itemsMap}
-        />
       </div>
       <div className="flex flex-col gap-4 justify-center items-center font-semibold sm:w-1/2">
         <div className="flex flex-col gap-2 sm:gap-4 justify-center items-center sm:mt-6">
@@ -160,7 +167,7 @@ export default function CompHead({
             ))}
           </div>
         </div>
-        <div className="p-7 border-2 border-green-900 rounded-[40px] w-full relative mt-8 text-justify">
+        <div className="p-7 border-2 border-green-900 rounded-4xl w-full relative mt-8 text-justify">
           <span className="absolute px-4 bg-green-500 -top-4 left-2/4 -translate-x-1/2 rounded-full text-black">
             Mẹo
           </span>

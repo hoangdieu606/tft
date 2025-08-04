@@ -12,6 +12,7 @@ interface AnomaliedProps {
   championsMap: Record<string, Champion>;
   championsIdMap: Record<string, Champion>;
   traitsMap: Record<string, Trait>;
+  style?: string;
 }
 
 export default function Anomalied({
@@ -22,6 +23,7 @@ export default function Anomalied({
   championsMap,
   championsIdMap,
   traitsMap,
+  style,
 }: AnomaliedProps) {
   if (!championsIdMap) {
     return;
@@ -36,7 +38,7 @@ export default function Anomalied({
   }
 
   return (
-    <div className="flex gap-4 p-4 border-2 border-green-900 rounded-lg justify-center items-center w-full md:w-80">
+    <div className={clsx("flex gap-4 p-4 border-2 border-green-900 rounded-lg justify-center items-center w-full md:w-80", style)}>
       <div>
         <HexagonIcons
           apiName={championsIdMap && championsIdMap[anomalied].apiName}
