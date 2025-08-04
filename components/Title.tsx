@@ -8,13 +8,11 @@ interface TitleProps {
 }
 
 function highlightPatch(text: string, patch: string) {
-  // Regex: (PATCH|Patch) {patch}
   const regex = new RegExp(`(PATCH|Patch) ${patch}`);
   const match = text.match(regex);
   if (!match) return text;
   const [fullMatch] = match;
   const parts = text.split(regex);
-  // css animate: drop-shadow-[0_0_6px_rgba(34,211,238,0.7)] animate-pulse
   const before = parts[0];
   return [
     before,

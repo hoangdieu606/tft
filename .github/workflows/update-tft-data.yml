@@ -2,7 +2,7 @@ name: Update TFT Data
 
 on:
   schedule:
-    - cron: "01 0,4,8,12,16,20 * * *" # Runs at 00:01, 04:01, 08:01, 12:01, 16:01 and 20:01. UTC mỗi ngày
+    - cron: "01 0,2,4,6,8,10,12,14,16,18,20,22 * * *" # Runs at 00:01, 04:01, 08:01, 12:01, 16:01 and 20:01. UTC mỗi ngày
   workflow_dispatch:
 
 permissions:
