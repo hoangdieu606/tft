@@ -43,6 +43,9 @@ export default function CompPost({
     anomaliesOverride,
     maxCap,
   } = selectedGuide;
+  const finalFilter = finalComp.filter(
+    (obj) => championsMap[obj.apiName].hexIndex
+  );
   return (
     <div className="w-full mx-[auto] overflow-hidden relative">
       <CompHead
@@ -57,7 +60,7 @@ export default function CompPost({
       <div className="flex flex-col border-t-2 border-t-green-900 md:border-2 md:border-green-900 pt-6 pb-10 gap-4 -mt-[2px]">
         <h2 className="uppercase text-center">Đội hình hoàn thiện</h2>
         <div className="flex flex-wrap justify-center items-center gap-6">
-          {finalComp.map((obj, index) => (
+          {finalFilter.map((obj, index) => (
             <HexagonIcons
               key={index}
               apiName={obj.apiName}
@@ -113,7 +116,7 @@ export default function CompPost({
         </div>
       </div>
 
-       {/* Dị thường */}
+      {/* Dị thường */}
       {anomaliedChampions.length > 0 && powerups && championsIdMap && (
         <div className="flex flex-col border-t-2 border-t-green-900 md:border-2 md:border-green-900 pt-6 pb-10 gap-4 -mt-[2px]">
           <h2 className="uppercase text-center">THỨC TỈNH</h2>
@@ -190,8 +193,6 @@ export default function CompPost({
           </div>
         </div>
       )}
-
-     
 
       {/* 6 */}
       <div className="flex flex-col border-t-2 border-t-green-900 md:border-2 md:border-green-900 py-8 gap-8 -mt-[2px]">
