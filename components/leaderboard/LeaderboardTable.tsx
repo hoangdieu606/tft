@@ -38,7 +38,7 @@ export default function LeaderboardTable({
           `/api/leaderboard?region=${region}&tier=${tier}&page=${page}&mode=${mode}&start=${
             (page - 1) * entriesPerPage
           }&count=${entriesPerPage}`,
-          { next: { revalidate: 60 } } // Cache 60 giây
+          { next: { revalidate: 240 } } // Cache 4 phút
         );
         if (!response.ok) {
           throw new Error(

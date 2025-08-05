@@ -95,6 +95,7 @@ export default function SearchBar({ region = "vn" }: SearchBarProps) {
       setError(
         "Vui lòng nhập đúng định dạng: gameName#tagLine (ví dụ: TLN Asta1#0497)"
       );
+      setIsLoading(false)
       return;
     }
 
@@ -117,18 +118,11 @@ export default function SearchBar({ region = "vn" }: SearchBarProps) {
   return (
     <div className="flex flex-col gap-4 justify-center items-center py-4">
       <div className="flex w-full max-w-lg space-x-2 relative rounded-md bg-slate-950 text-gray-100 overflow-hidden">
-        <input
-          type="text"
-          value={input}
-          onChange={(e) => setInput(e.target.value)}
-          onKeyDown={handleKeyDown}
-          placeholder="Search Player#Tag"
-          className="grow p-2 pl-4 placeholder-gray-500 focus:outline-none ml-20 text-center"
-        />
+        
         <select
           value={selectedRegion}
           onChange={(e) => setSelectedRegion(e.target.value as Region)}
-          className="p-2 focus:outline-none absolute top-0 left-0 w-20 bg-gradient-to-r from-blue-500 to-purple-500 text-transparent bg-clip-text font-black cursor-pointer"
+          className="p-2 focus:outline-none w-18 bg-gradient-to-r from-blue-500 to-purple-500 text-transparent bg-clip-text font-black cursor-pointer"
         >
           {regions.map((region) => (
             <option
@@ -140,9 +134,17 @@ export default function SearchBar({ region = "vn" }: SearchBarProps) {
             </option>
           ))}
         </select>
+        <input
+          type="text"
+          value={input}
+          onChange={(e) => setInput(e.target.value)}
+          onKeyDown={handleKeyDown}
+          placeholder="Search Player#Tag"
+          className="grow p-2 placeholder-gray-500 focus:outline-none text-center"
+        />
         <button
           onClick={handleSearch}
-          className="absolute top-0 right-0 px-4 py-2 bg-gradient-to-r from-[#657FFF] to-[#906EFF] transition-colors"
+          className=" px-4 py-2 bg-gradient-to-r from-[#657FFF] to-[#906EFF] transition-colors"
           disabled={isLoading} // Vô hiệu hóa button khi loading
         >
           {isLoading ? "Đang tải..." : "Search"}

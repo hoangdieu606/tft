@@ -242,7 +242,7 @@ export async function getTFTLeaderboard(
 
         const activeGame = await getTFTActiveGame(region, player.puuid);
         const live = activeGame !== null;
-        const iconUrl = `https://ddragon.leagueoflegends.com/cdn/15.14.1/img/profileicon/${profileIconId}.png`;
+        const iconUrl = `https://ddragon.leagueoflegends.com/cdn/15.15.1/img/profileicon/${profileIconId}.png`;
 
         return {
           ...player,

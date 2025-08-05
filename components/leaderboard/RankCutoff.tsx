@@ -86,7 +86,7 @@ export default function RankCutoff({ region }: RankCutoffProps) {
         </div>
       )}
       {(grandmasterCutoff === null || challengerCutoff === null) && (
-        <p className="text-red-500">Không thể lấy dữ liệu điểm chuẩn</p>
+        <p className="text-green-500">x</p>
       )}
     </div>
   );
