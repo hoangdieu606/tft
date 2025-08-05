@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Nunito_Sans, Nunito } from "next/font/google";
-import Nav from "@/components/Nav";
+import NavDynamic from "@/components/NavDynamic";
 import "./globals.css";
 import { ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
@@ -36,7 +36,7 @@ export default function RootLayout({
       className={`${nunitoSans.variable} ${nunito.variable} antialiased`}
     >
       <body className="flex flex-col justify-between text-base max-w-screen-lg m-auto min-h-screen">
-        <Nav />
+         <NavDynamic />
         <main className="mt-15 p-2 md:p-4 lg:px-0 grow">{children}</main>
         <footer className="mt-5 p-4 text-sm text-gray-400 text-justify shrink-0">
           <p>
