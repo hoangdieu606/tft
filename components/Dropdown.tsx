@@ -1,3 +1,5 @@
+"use client";
+
 import Link from "next/link";
 import { Menu, MenuButton, MenuItems, MenuItem } from "@headlessui/react";
 import clsx from "clsx";

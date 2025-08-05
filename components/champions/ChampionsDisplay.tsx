@@ -1,13 +1,14 @@
+// ChampionsDisplay.tsx
+
 "use client";
 
-import { useSearchParams } from "next/navigation";
-import PageMenu from "@/components/PageMenu";
+import { useState, useMemo } from "react";
+import PageMenuV2 from "@/components/PageMenuV2";
 import ChampionList from "./ChampionList";
 import { Champion, Trait } from "@/lib/types";
 import {
   dataMapping,
   DataMappingKeys,
-  DataMappingValue,
   DataPageKeys
 } from "@/lib/dataFilter";
 
@@ -28,24 +29,26 @@ export default function ChampionsDisplay({
   currentSet = 15,
   revivalSet = 13
 }: ChampionsDisplayProps) {
-  const searchParams = useSearchParams();
-  const filterType = searchParams.get("type") ?? "Show All";
+  // 1. Quản lý trạng thái bộ lọc tại client
+  const [filterType, setFilterType] = useState("Show All");
 
-  const typeFilter: DataMappingValue | string =
-    filterType in dataMapping
-      ? dataMapping[filterType as DataMappingKeys]
-      : filterType;
-
-  const filteredChampions =
-    filterType === "Show All"
-      ? champions
-      : champions.filter((c) => c.cost === typeFilter);
+  // 2. Lọc danh sách tướng bằng useMemo để tối ưu hiệu năng
+  const filteredChampions = useMemo(() => {
+    if (filterType === "Show All") {
+      return champions;
+    }
+    // Lấy giá trị số từ dataMapping
+    const costFilter = dataMapping[filterType as DataMappingKeys];
+    return champions.filter((c) => c.cost === costFilter);
+  }, [champions, filterType]);
 
   return (
     <>
-      <PageMenu 
-        page={page} 
-        filterType={filterType} 
+      {/* 3. Truyền filterType và hàm onFilterChange xuống PageMenu */}
+      <PageMenuV2
+        page={page}
+        filterType={filterType}
+        onFilterChange={setFilterType}
         setNumber={setNumber}
         currentSet={currentSet}
         revivalSet={revivalSet}

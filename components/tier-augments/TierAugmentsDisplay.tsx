@@ -1,14 +1,14 @@
+// TierAugmentsDisplay.tsx
+
 "use client";
 
-import { useSearchParams } from "next/navigation";
-import PageMenu from "@/components/PageMenu";
+import { useState, useMemo } from "react";
+import PageMenu2 from "../PageMenuV2";
 import {
   dataMapping,
   DataMappingKeys,
-  DataMappingValue,
   DataPageKeys,
 } from "@/lib/dataFilter";
-
 import { Augment, TierAugmentsGroup } from "@/lib/types";
 import TierAugmentsSection from "./TierAugmentsSection";
 
@@ -19,6 +19,7 @@ interface TierAugmentsDisplayProps {
   currentSet?: number;
   revivalSet?: number;
 }
+
 export default function TierAugmentsDisplay({
   augments,
   page,
@@ -26,40 +27,44 @@ export default function TierAugmentsDisplay({
   currentSet = 15,
   revivalSet = 13,
 }: TierAugmentsDisplayProps) {
-  const searchParams = useSearchParams();
-  const filterType = searchParams.get("type") ?? "Show All";
+  // 1. Quản lý trạng thái bộ lọc tại client
+  const [filterType, setFilterType] = useState("Show All");
 
-  const typeFilter: DataMappingValue | string =
-    filterType in dataMapping
-      ? dataMapping[filterType as DataMappingKeys]
-      : filterType;
+  // 2. Lọc danh sách nâng cấp bằng useMemo
+  const filteredAugments = useMemo(() => {
+    if (filterType === "Show All") {
+      return augments;
+    }
+    const tierFilter = dataMapping[filterType as DataMappingKeys];
+    return augments.filter((augment) => augment.tier === tierFilter);
+  }, [augments, filterType]);
 
-  const filteredGuides =
-    filterType === "Show All"
-      ? augments
-      : augments.filter((augment) => augment.tier === typeFilter);
-
-  const tierGroups = filteredGuides.reduce(
-    (acc: TierAugmentsGroup, augment: Augment) => {
-      if (augment.tier2) {
-        acc[augment.tier2 as keyof TierAugmentsGroup].push(augment);
-      }
-      return acc;
-    },
-    { S: [], A: [], B: [], C: [] }
-  );
+  // 3. Nhóm các nâng cấp đã lọc theo tier bằng useMemo
+  const tierGroups = useMemo(() => {
+    return filteredAugments.reduce(
+      (acc: TierAugmentsGroup, augment: Augment) => {
+        if (augment.tier2) {
+          acc[augment.tier2 as keyof TierAugmentsGroup].push(augment);
+        }
+        return acc;
+      },
+      { S: [], A: [], B: [], C: [] }
+    );
+  }, [filteredAugments]);
 
   return (
     <>
-      <PageMenu
+      {/* 4. Truyền filterType và hàm onFilterChange xuống PageMenu */}
+      <PageMenu2
         page={page}
         filterType={filterType}
+        onFilterChange={setFilterType}
         setNumber={setNumber}
         currentSet={currentSet}
         revivalSet={revivalSet}
       />
       <div
-        className="tier-comp-container flex flex-col gap-5"
+        className="tier-comp-container mt-5 flex flex-col gap-5"
         role="navigation"
       >
         {(["S", "A", "B", "C"] as const).map(

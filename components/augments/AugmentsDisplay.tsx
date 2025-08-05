@@ -1,13 +1,14 @@
+// AugmentsDisplay.tsx
+
 "use client";
 
-import { useSearchParams } from "next/navigation";
-import PageMenu from "@/components/PageMenu";
+import { useState, useMemo } from "react";
+import PageMenu2 from "../PageMenuV2";
 import AugsList from "@/components/augments/AugsList";
 import { Augment } from "@/lib/types";
 import {
   dataMapping,
   DataMappingKeys,
-  DataMappingValue,
   DataPageKeys,
 } from "@/lib/dataFilter";
 
@@ -26,24 +27,25 @@ export default function AugmentsDisplay({
   currentSet = 15,
   revivalSet = 13,
 }: AugmentsDisplayProps) {
-  const searchParams = useSearchParams();
-  const filterType = searchParams.get("type") ?? "Show All";
+  // 1. Quản lý trạng thái bộ lọc tại client
+  const [filterType, setFilterType] = useState("Show All");
 
-  const typeFilter: DataMappingValue | string =
-    filterType in dataMapping
-      ? dataMapping[filterType as DataMappingKeys]
-      : filterType;
-
-  const filteredAugments =
-    filterType === "Show All"
-      ? augments
-      : augments.filter((augment) => augment.tier === typeFilter);
+  // 2. Lọc danh sách nâng cấp bằng useMemo
+  const filteredAugments = useMemo(() => {
+    if (filterType === "Show All") {
+      return augments;
+    }
+    const tierFilter = dataMapping[filterType as DataMappingKeys];
+    return augments.filter((augment) => augment.tier === tierFilter);
+  }, [augments, filterType]);
 
   return (
     <>
-      <PageMenu 
-        page={page} 
-        filterType={filterType} 
+      {/* 3. Truyền filterType và hàm onFilterChange xuống PageMenu */}
+      <PageMenu2
+        page={page}
+        filterType={filterType}
+        onFilterChange={setFilterType}
         setNumber={setNumber}
         currentSet={currentSet}
         revivalSet={revivalSet}

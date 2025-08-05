@@ -1,13 +1,14 @@
+// TraitsDisplay.tsx
+
 "use client";
 
-import { useSearchParams } from "next/navigation";
-import PageMenu from "@/components/PageMenu";
+import { useState, useMemo } from "react";
+import PageMenu2 from "../PageMenuV2";
 import TraitList from "./TraitList";
 import { Champion, Trait } from "@/lib/types";
 import {
   dataMapping,
   DataMappingKeys,
-  DataMappingValue,
   DataPageKeys,
 } from "@/lib/dataFilter";
 
@@ -30,25 +31,25 @@ export default function TraitsDisplay({
   currentSet = 15,
   revivalSet = 13,
 }: TraitsDisplayProps) {
-  const searchParams = useSearchParams();
-  const filterType = searchParams.get("type") ?? "Show All";
+  // 1. Quản lý trạng thái bộ lọc tại client
+  const [filterType, setFilterType] = useState("Show All");
 
-  // Logic lọc tộc/hệ
-  const typeFilter: DataMappingValue | string =
-    filterType in dataMapping
-      ? dataMapping[filterType as DataMappingKeys]
-      : filterType;
-
-  const filteredTraits =
-    filterType === "Show All"
-      ? traits
-      : traits.filter((trait) => trait.type === typeFilter);
+  // 2. Lọc danh sách tộc/hệ bằng useMemo
+  const filteredTraits = useMemo(() => {
+    if (filterType === "Show All") {
+      return traits;
+    }
+    const typeFilter = dataMapping[filterType as DataMappingKeys];
+    return traits.filter((trait) => trait.type === typeFilter);
+  }, [traits, filterType]);
 
   return (
     <>
-      <PageMenu 
-        page={page} 
-        filterType={filterType} 
+      {/* 3. Truyền filterType và hàm onFilterChange xuống PageMenu */}
+      <PageMenu2
+        page={page}
+        filterType={filterType}
+        onFilterChange={setFilterType}
         setNumber={setNumber}
         currentSet={currentSet}
         revivalSet={revivalSet}

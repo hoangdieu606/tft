@@ -5,7 +5,6 @@ import { metadata } from "../layout";
 import { getMetadataContent } from "@/lib/metadataContent";
 import { DataPageKeys } from "@/lib/dataFilter";
 import AugmentsDisplay from "@/components/augments/AugmentsDisplay";
-import { Suspense } from "react";
 
 export async function generateMetadata(): Promise<Metadata> {
   const data = await DataFetcher("augments");
@@ -42,21 +41,19 @@ export default async function AugsPage() {
     typeof mainData.set === "number"
       ? mainData.set
       : parseFloat(mainData.set as string) || 15;
-  
+
   const revivalSet = mainData.revivalSet || 13;
-  
+
   return (
     <>
       <Title page="augments" set={set} patch={mainData.version} />
-      <Suspense fallback={<div>Đang tải dữ liệu...</div>}>
-        <AugmentsDisplay 
-          augments={augments} 
-          page="augments" 
-          setNumber={set}
-          currentSet={set}
-          revivalSet={revivalSet}
-        />
-      </Suspense>
+      <AugmentsDisplay
+        augments={augments}
+        page="augments"
+        setNumber={set}
+        currentSet={set}
+        revivalSet={revivalSet}
+      />
     </>
   );
 }

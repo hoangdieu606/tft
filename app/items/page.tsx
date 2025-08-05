@@ -5,7 +5,6 @@ import { metadata } from "../layout";
 import { getMetadataContent } from "@/lib/metadataContent";
 import { DataPageKeys } from "@/lib/dataFilter";
 import ItemsDisplay from "@/components/items/ItemsDisplay";
-import { Suspense } from "react";
 
 export async function generateMetadata(): Promise<Metadata> {
   const data = await DataFetcher("items");
@@ -44,15 +43,13 @@ export default async function ItemsPage() {
   return (
     <>
       <Title page="items" set={setNumber} patch={mainData.version} />
-      <Suspense fallback={<div>Đang tải dữ liệu...</div>}>
-        <ItemsDisplay
-          items={items}
-          page="items"
-          setNumber={setNumber}
-          currentSet={setNumber}
-          revivalSet={revivalSet}
-        />
-      </Suspense>
+      <ItemsDisplay
+        items={items}
+        page="items"
+        setNumber={setNumber}
+        currentSet={setNumber}
+        revivalSet={revivalSet}
+      />
     </>
   );
 }

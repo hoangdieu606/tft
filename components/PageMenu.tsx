@@ -63,23 +63,40 @@ export default function PageMenu({
       href: pageSet,
     },
     {
-      text: `Set ${currentSet - 1}`,
-      href: pageFinnally,
-    },
-    {
       text: `Set ${revivalSet}`,
       href: pageRevival,
     },
   ];
 
-  if (page === "tierlist-augments" || page === "tierlist-items") {
+  if (
+    page === "tierlist" ||
+    page === "tierlist-augments" ||
+    page === "tierlist-items"
+  ) {
+    setOptions = [
+      {
+        text: `Set ${currentSet}`,
+        href: pageSet,
+      },
+      {
+        text: `Set ${currentSet - 1}`,
+        href: pageFinnally,
+      },
+      {
+        text: `Set ${revivalSet}`,
+        href: pageRevival,
+      },
+    ];
+  }
+
+  /*  if (page === "tierlist-augments" || page === "tierlist-items") {
     setOptions = [
       {
         text: `Set ${currentSet}`,
         href: pageSet,
       },
     ];
-  }
+  } */
 
   return (
     <div className="grid grid-cols-3 gap-4">

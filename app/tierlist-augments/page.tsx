@@ -6,7 +6,6 @@ import type { Metadata } from "next";
 import { metadata } from "../layout";
 import { getMetadataContent } from "@/lib/metadataContent";
 import { DataPageKeys } from "@/lib/dataFilter";
-import { Suspense } from "react";
 
 export async function generateMetadata(): Promise<Metadata> {
   const data = await DataFetcher("augments");
@@ -44,15 +43,13 @@ export default async function TierAugments() {
   return (
     <>
       <Title page="tierlist-augments" set={setNumber} patch={patch} />
-      <Suspense fallback={<div>Đang tải dữ liệu...</div>}>
-        <TierAugmentsDisplay
-          augments={augments}
-          page="tierlist-augments"
-          setNumber={setNumber}
-          currentSet={setNumber}
-          revivalSet={revivalSet}
-        />
-      </Suspense>
+      <TierAugmentsDisplay
+        augments={augments}
+        page="tierlist-augments"
+        setNumber={setNumber}
+        currentSet={setNumber}
+        revivalSet={revivalSet}
+      />
     </>
   );
 }

@@ -5,7 +5,6 @@ import { metadata } from "../layout";
 import { getMetadataContent } from "@/lib/metadataContent";
 import { DataPageKeys } from "@/lib/dataFilter";
 import TraitsDisplay from "@/components/traits/TraitsDisplay";
-import { Suspense } from "react";
 import keyBy from "lodash/keyBy";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -53,17 +52,15 @@ export default async function TraitsRevivalPage() {
   return (
     <>
       <Title page="traits" set={setNumber} patch={mainData.version} />
-      <Suspense fallback={<div>Đang tải dữ liệu...</div>}>
-        <TraitsDisplay
-          traits={traits}
-          championsMap={championsMap}
-          traitsMap={traitsMap}
-          page="traits-revival"
-          setNumber={setNumber}
-          currentSet={currentSet}
-          revivalSet={setNumber}
-        />
-      </Suspense>
+      <TraitsDisplay
+        traits={traits}
+        championsMap={championsMap}
+        traitsMap={traitsMap}
+        page="traits-revival"
+        setNumber={setNumber}
+        currentSet={currentSet}
+        revivalSet={setNumber}
+      />
     </>
   );
 }

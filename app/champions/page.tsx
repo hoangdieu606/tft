@@ -5,7 +5,6 @@ import { metadata } from "../layout";
 import { getMetadataContent } from "@/lib/metadataContent";
 import { DataPageKeys } from "@/lib/dataFilter";
 import ChampionsDisplay from "@/components/champions/ChampionsDisplay";
-import { Suspense } from "react";
 import keyBy from "lodash/keyBy";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -53,8 +52,7 @@ export default async function ChampionsPage() {
   return (
     <>
       <Title page="champions" set={setNumber} patch={dataChampions.version} />
-      <Suspense fallback={<div>Đang tải dữ liệu...</div>}>
-        <ChampionsDisplay
+      <ChampionsDisplay
           page="champions"
           champions={champions}
           traitsMap={traitsMap}
@@ -62,7 +60,6 @@ export default async function ChampionsPage() {
           currentSet={setNumber}
           revivalSet={revivalSet}
         />
-      </Suspense>
     </>
   );
 }

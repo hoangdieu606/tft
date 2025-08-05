@@ -2,14 +2,13 @@
 
 "use client";
 
-import { useSearchParams } from "next/navigation";
-import PageMenu from "@/components/PageMenu";
+import { useState, useMemo } from "react";
+import PageMenu2 from "../PageMenuV2";
 import ItemsList from "@/components/items/ItemsList";
 import { Item } from "@/lib/types";
 import {
   dataMapping,
   DataMappingKeys,
-  DataMappingValue,
   DataPageKeys,
 } from "@/lib/dataFilter";
 import keyBy from "lodash/keyBy";
@@ -22,37 +21,39 @@ interface ItemsDisplayProps {
   revivalSet?: number;
 }
 
-export default function ItemsDisplay({ 
-  items, 
-  page, 
-  setNumber, 
-  currentSet = 15, 
-  revivalSet = 13 
+export default function ItemsDisplay({
+  items,
+  page,
+  setNumber,
+  currentSet = 15,
+  revivalSet = 13
 }: ItemsDisplayProps) {
-  const searchParams = useSearchParams();
-  const filterType = searchParams.get("type") ?? "Show All";
+  // 1. Quản lý trạng thái bộ lọc tại client
+  const [filterType, setFilterType] = useState("Show All");
 
-  const typeFilter: DataMappingValue | string =
-    filterType in dataMapping
-      ? dataMapping[filterType as DataMappingKeys]
-      : filterType;
+  // Memoize itemsMap để tránh tính toán lại không cần thiết
+  const itemsMap = useMemo(() => keyBy(items, "apiName"), [items]);
 
-  const filteredItems =
-    filterType === "Show All"
-      ? items
-      : items.filter((item) => item.type === typeFilter);
-  const itemsMap = keyBy(items, "apiName");
+  // 2. Lọc danh sách trang bị bằng useMemo
+  const filteredItems = useMemo(() => {
+    if (filterType === "Show All") {
+      return items;
+    }
+    const typeFilter = dataMapping[filterType as DataMappingKeys];
+    return items.filter((item) => item.type === typeFilter);
+  }, [items, filterType]);
 
   return (
     <>
-      <PageMenu 
-        page={page} 
-        filterType={filterType} 
+      {/* 3. Truyền filterType và hàm onFilterChange xuống PageMenu */}
+      <PageMenu2
+        page={page}
+        filterType={filterType}
+        onFilterChange={setFilterType}
         setNumber={setNumber}
         currentSet={currentSet}
         revivalSet={revivalSet}
       />
-      {/* Truyền cả danh sách đã lọc và danh sách đầy đủ */}
       <ItemsList items={filteredItems} itemsMap={itemsMap} />
     </>
   );

@@ -31,7 +31,7 @@ export default function ChessBoard({
             className={clsx(
               "flex justify-center items-center transform mb-2 md:mb-4 w-[12vmin] aspect-square",
               staggerClass,
-              !comp && "bg-[#2a2a2a] [clip-path:polygon(50%_0%,_95%_25%,_95%_75%,_50%_100%,_5%_75%,_5%_25%)]"
+              !comp && "bg-slate-800 [clip-path:polygon(50%_0%,_95%_25%,_95%_75%,_50%_100%,_5%_75%,_5%_25%)]"
             )}
           >
             {comp && (

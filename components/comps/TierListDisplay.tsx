@@ -1,16 +1,12 @@
+// app/tierlist/TierListDisplay.tsx
+
 "use client";
 
-import PageMenu from "@/components/PageMenu";
-import TierSection from "./TierSection";
-import {
-  dataMapping,
-  DataMappingKeys,
-  DataMappingValue,
-  DataPageKeys,
-} from "@/lib/dataFilter";
-
-import { useSearchParams } from "next/navigation";
+import { useState, useMemo } from "react";
+import PageMenu2 from "../PageMenuV2";
+import TierSection from "@/components/comps/TierSection"; // Giữ nguyên
 import { Guide, Champion, Augment, Item, TierGroup } from "@/lib/types";
+import { DataPageKeys } from "@/lib/dataFilter";
 
 interface TierListDisplayProps {
   guides: Guide[];
@@ -19,9 +15,10 @@ interface TierListDisplayProps {
   augmentsMap: Record<string, Augment>;
   page: DataPageKeys;
   setNumber: number;
-  currentSet?: number;
-  revivalSet?: number;
+  currentSet: number;
+  revivalSet: number;
 }
+
 export default function TierListDisplay({
   guides,
   championsMap,
@@ -29,40 +26,42 @@ export default function TierListDisplay({
   itemsMap,
   page,
   setNumber,
-  currentSet = 15,
-  revivalSet = 13
+  currentSet,
+  revivalSet,
 }: TierListDisplayProps) {
-  const searchParams = useSearchParams();
-  const filterType = searchParams.get("type") ?? "Show All";
+  // Sử dụng useState để quản lý trạng thái bộ lọc ngay tại client
+  const [filterType, setFilterType] = useState("Show All");
 
-  const typeFilter: DataMappingValue | string =
-    filterType in dataMapping
-      ? dataMapping[filterType as DataMappingKeys]
-      : filterType;
+  // Sử dụng useMemo để tối ưu, chỉ lọc lại khi 'guides' hoặc 'filterType' thay đổi
+  const filteredGuides = useMemo(() => {
+    if (filterType === "Show All") {
+      return guides;
+    }
+    return guides.filter((guide) => guide.style === filterType);
+  }, [guides, filterType]);
 
-  const filteredGuides =
-    filterType === "Show All"
-      ? guides
-      : guides.filter((guide) => guide.style === typeFilter);
-
-  const tierGroups = filteredGuides.reduce(
-    (acc: TierGroup, guide: Guide) => {
-      acc[guide.tier].push(guide);
-      return acc;
-    },
-    { S: [], A: [], B: [], C: [], X: [] }
-  );
+  // Nhóm các guides đã lọc theo tier
+  const tierGroups = useMemo(() => {
+    return filteredGuides.reduce(
+      (acc: TierGroup, guide: Guide) => {
+        acc[guide.tier].push(guide);
+        return acc;
+      },
+      { S: [], A: [], B: [], C: [], X: [] }
+    );
+  }, [filteredGuides]);
 
   return (
     <>
-      <PageMenu 
-        page={page} 
-        filterType={filterType} 
+      <PageMenu2
+        page={page}
+        filterType={filterType}
+        onFilterChange={setFilterType} // Truyền hàm cập nhật state xuống PageMenu
         setNumber={setNumber}
         currentSet={currentSet}
         revivalSet={revivalSet}
       />
-      <div className="flex flex-col gap-5" role="navigation">
+      <div className="mt-5 flex flex-col gap-5" role="navigation">
         {(["S", "A", "B", "C", "X"] as const).map(
           (tier) =>
             tierGroups[tier].length > 0 && (

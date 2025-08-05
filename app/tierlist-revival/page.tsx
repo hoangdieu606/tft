@@ -10,7 +10,6 @@ import {
 import keyBy from "lodash/keyBy";
 import TierListDisplay from "@/components/comps/TierListDisplay";
 import Title from "@/components/Title";
-import { Suspense } from "react";
 import type { Metadata } from "next";
 import { metadata } from "../layout";
 import { getMetadataContent } from "@/lib/metadataContent";
@@ -72,24 +71,22 @@ export default async function TierListRevivalPage() {
   const augmentsMap = keyBy(augments, "apiName");
 
   const setNumber = dataChampions.set || 13;
-  const currentSet = dataChampions.currentSet;
+  const currentSet = dataChampions.currentSet || 15;
   const patch = dataChampions.version;
 
   return (
     <>
       <Title page="tierlist" set={setNumber} patch={patch} />
-      <Suspense fallback={<div>Đang tải dữ liệu...</div>}>
-        <TierListDisplay
-          guides={guides}
-          championsMap={championsMap}
-          itemsMap={itemsMap}
-          augmentsMap={augmentsMap}
-          page="tierlist-revival"
-          setNumber={setNumber}
-          currentSet={currentSet}
-          revivalSet={setNumber}
-        />
-      </Suspense>
+      <TierListDisplay
+        guides={guides}
+        championsMap={championsMap}
+        itemsMap={itemsMap}
+        augmentsMap={augmentsMap}
+        page="tierlist-revival"
+        setNumber={setNumber}
+        currentSet={currentSet}
+        revivalSet={setNumber}
+      />
     </>
   );
 }

@@ -63,7 +63,7 @@ const Submenu = ({ setNumber }: { setNumber: number }) => {
         id="submenu"
         onClick={handleSubmenuClick}
       >
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 p-4">
+        <div className="grid grid-cols-2 md:grid-cols-3 gap-4 py-2 px-3">
           {submenuLinks.map((group) => (
             <div key={group.group} className="space-y-2">
               {group.items.map((item, index) => (

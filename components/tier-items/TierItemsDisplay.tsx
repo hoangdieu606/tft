@@ -1,14 +1,9 @@
+// TierItemsDisplay.tsx
 "use client";
 
-import { useSearchParams } from "next/navigation";
-import PageMenu from "@/components/PageMenu";
-import {
-  dataMapping,
-  DataMappingKeys,
-  DataMappingValue,
-  DataPageKeys,
-} from "@/lib/dataFilter";
-
+import { useState, useMemo } from "react";
+import PageMenu2 from "../PageMenuV2";
+import { dataMapping, DataMappingKeys, DataPageKeys } from "@/lib/dataFilter";
 import { Item, TierItemsGroup } from "@/lib/types";
 import TierItemsSection from "./TierItemsSection";
 
@@ -20,6 +15,7 @@ interface TierItemsDisplayProps {
   currentSet?: number;
   revivalSet?: number;
 }
+
 export default function TierItemsDisplay({
   items,
   itemsMap,
@@ -28,42 +24,47 @@ export default function TierItemsDisplay({
   currentSet = 15,
   revivalSet = 13,
 }: TierItemsDisplayProps) {
-  const searchParams = useSearchParams();
-  const filterType = searchParams.get("type") ?? "Show All";
+  // 1. Quản lý trạng thái bộ lọc tại client
+  const [filterType, setFilterType] = useState("Show All");
 
-  const typeFilter: DataMappingValue | string =
-    filterType in dataMapping
-      ? dataMapping[filterType as DataMappingKeys]
-      : filterType;
+  // 2. Lọc danh sách trang bị bằng useMemo
+  const filteredItems = useMemo(() => {
+    if (filterType === "Show All") {
+      return items;
+    }
+    const typeFilter = dataMapping[filterType as DataMappingKeys];
+    return items.filter((item) => item.type === typeFilter);
+  }, [items, filterType]);
 
-  const filteredGuides =
-    filterType === "Show All"
-      ? items
-      : items.filter((item) => item.type === typeFilter);
-
-  const tierGroups = filteredGuides.reduce(
-    (acc: TierItemsGroup, item: Item) => {
-      if (item.tier) {
-        acc[item.tier as keyof TierItemsGroup].push(item);
-      } else {
-        acc.X.push(item);
-      }
-      return acc;
-    },
-    { S: [], A: [], B: [], C: [], X: [] }
-  );
+  // 3. Nhóm các trang bị đã lọc theo tier bằng useMemo
+  const tierGroups = useMemo(() => {
+    return filteredItems.reduce(
+      (acc: TierItemsGroup, item: Item) => {
+        if (item.tier) {
+          acc[item.tier as keyof TierItemsGroup].push(item);
+        } else {
+          // Xử lý các trang bị không có tier (ví dụ: trang bị thành phần)
+          acc.X.push(item);
+        }
+        return acc;
+      },
+      { S: [], A: [], B: [], C: [], X: [] }
+    );
+  }, [filteredItems]);
 
   return (
     <>
-      <PageMenu
+      {/* 4. Truyền filterType và hàm onFilterChange xuống PageMenu */}
+      <PageMenu2
         page={page}
         filterType={filterType}
+        onFilterChange={setFilterType}
         setNumber={setNumber}
         currentSet={currentSet}
         revivalSet={revivalSet}
       />
       <div
-        className="tier-comp-container flex flex-col gap-5"
+        className="tier-comp-container mt-5 flex flex-col gap-5"
         role="navigation"
       >
         {(["S", "A", "B", "C", "X"] as const).map(

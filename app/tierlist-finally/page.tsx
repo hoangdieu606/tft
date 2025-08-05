@@ -10,7 +10,6 @@ import {
 import keyBy from "lodash/keyBy";
 import TierListDisplay from "@/components/comps/TierListDisplay";
 import Title from "@/components/Title";
-import { Suspense } from "react";
 import type { Metadata } from "next";
 import { metadata } from "../layout";
 import { getMetadataContent } from "@/lib/metadataContent";
@@ -82,18 +81,16 @@ export default async function TierListPage() {
   return (
     <>
       <Title page="tierlist" set={set} patch={patch} />
-      <Suspense fallback={<div>Đang tải dữ liệu...</div>}>
-        <TierListDisplay
-          guides={guides}
-          championsMap={championsMap}
-          itemsMap={itemsMap}
-          augmentsMap={augmentsMap}
-          page="tierlist-finally"
-          setNumber={set}
-          currentSet={currentSet}
-          revivalSet={revivalSet}
-        />
-      </Suspense>
+      <TierListDisplay
+        guides={guides}
+        championsMap={championsMap}
+        itemsMap={itemsMap}
+        augmentsMap={augmentsMap}
+        page="tierlist-finally"
+        setNumber={set}
+        currentSet={currentSet}
+        revivalSet={revivalSet}
+      />
     </>
   );
 }
