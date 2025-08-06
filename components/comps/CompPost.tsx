@@ -47,7 +47,6 @@ export default function CompPost({
   const finalFilter = finalComp.filter(
     (obj) => championsMap[obj.apiName].hexIndex
   );
-  console.log(anomaliedChampions)
   return (
     <div className="w-full mx-[auto] overflow-hidden relative">
       <CompHead
