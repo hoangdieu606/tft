@@ -197,9 +197,9 @@ export default function CompPost({
                 />
               ))}
             </div>
-            <div className="border-2 border-green-900 rounded-lg w-full min-h-40 md:w-80">
+            {/* <div className="border-2 border-green-900 rounded-lg w-full min-h-40 md:w-80">
               <AdBanner adSlot="1260120431" />
-            </div>
+            </div> */}
           </div>
         </div>
       )}

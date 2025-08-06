@@ -7,6 +7,7 @@ import "react-toastify/dist/ReactToastify.css";
 import { GoogleAnalytics } from "@next/third-parties/google";
 import Link from "next/link";
 import GoogleAdsense from "@/components/GoogleAdsense";
+import AdBanner from "@/components/AdBanner";
 
 const nunitoSans = Nunito_Sans({
   subsets: ["latin"],
@@ -36,8 +37,11 @@ export default function RootLayout({
       className={`${nunitoSans.variable} ${nunito.variable} antialiased`}
     >
       <body className="flex flex-col justify-between text-base max-w-screen-lg m-auto min-h-screen">
-         <NavDynamic />
+        <NavDynamic />
         <main className="mt-15 p-2 md:p-4 lg:px-0 grow">{children}</main>
+        <div className="mt-5">
+          <AdBanner adSlot="1260120431" />
+        </div>
         <footer className="mt-5 p-4 text-sm text-gray-400 text-justify shrink-0">
           <p>
             TFTguide không được Riot Games xác nhận và không phản ánh quan điểm
