@@ -36,12 +36,13 @@ export default function Anomalied({
       }
     });
   }
+  console.log(anomalied)
 
   return (
     <div className={clsx("flex gap-4 p-4 border-2 border-green-900 rounded-lg justify-center items-center w-full md:w-80", style)}>
       <div>
         <HexagonIcons
-          apiName={championsIdMap && championsIdMap[anomalied].apiName}
+          apiName={championsIdMap && championsIdMap[anomalied]?.apiName}
           championsMap={championsMap}
           traitsMap={traitsMap}
           items={[]}
