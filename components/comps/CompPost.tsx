@@ -135,9 +135,7 @@ export default function CompPost({
                 style={index === 0 ? "order-1" : "order-3"}
               />
             ))}
-            <div className="border-2 border-green-900 rounded-lg w-full min-h-40 md:w-80 order-2">
-              <AdBanner adSlot="2629058338" />
-            </div>
+           <AdBanner adSlot="2629058338" className="order-2" />
           </div>
         </div>
       )}

@@ -144,7 +144,7 @@ export default function SearchBar({ region = "vn" }: SearchBarProps) {
         />
         <button
           onClick={handleSearch}
-          className=" px-4 py-2 bg-gradient-to-r from-[#657FFF] to-[#906EFF] transition-colors"
+          className="w-18 p-2 bg-gradient-to-r from-blue-500 to-purple-500 transition-colors"
           disabled={isLoading} // Vô hiệu hóa button khi loading
         >
           {isLoading ? "Đang tải..." : "Search"}
