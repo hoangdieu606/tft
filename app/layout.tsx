@@ -38,9 +38,17 @@ export default function RootLayout({
     >
       <body className="flex flex-col justify-between text-base max-w-screen-lg m-auto min-h-screen">
         <NavDynamic />
-        <AdBanner adSlot="5199365442" className="mt-15 w-full" />
+        <AdBanner
+          adSlot="5199365442"
+          className="mt-15 w-full"
+          style={{ display: "inline-block", width: "728px", height: "90px" }}
+        />
         <main className="mt-5 p-2 md:p-4 lg:px-0 grow">{children}</main>
-        <AdBanner adSlot="1260120431" className="mt-5 w-full" />
+        <AdBanner
+          adSlot="1260120431"
+          className="mt-5 w-full"
+          style={{ display: "inline-block", width: "728px", height: "90px" }}
+        />
         <footer className="mt-5 p-4 text-sm text-gray-400 text-justify shrink-0">
           <p>
             TFTguide không được Riot Games xác nhận và không phản ánh quan điểm
