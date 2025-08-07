@@ -199,7 +199,3 @@ button {
   display: none;
 }
 
-/* Ads */
-ins.adsbygoogle[data-ad-status="unfilled"] {
-    display: none !important;
-}

@@ -38,9 +38,9 @@ export default function RootLayout({
     >
       <body className="flex flex-col justify-between text-base max-w-screen-lg m-auto min-h-screen">
         <NavDynamic />
-        <div className="mt-15">
+       {/*  <div className="mt-15">
           <AdBanner adSlot="5199365442" />
-        </div>
+        </div> */}
 
         <main className="mt-1 p-2 md:p-4 lg:px-0 grow">{children}</main>
         <div className="mt-5">
