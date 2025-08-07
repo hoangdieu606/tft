@@ -42,7 +42,7 @@ export default function RootLayout({
           <AdBanner adSlot="5199365442" />
         </div> */}
 
-        <main className="mt-1 p-2 md:p-4 lg:px-0 grow">{children}</main>
+        <main className="mt-15 p-2 md:p-4 lg:px-0 grow">{children}</main>
         <div className="mt-5">
           <AdBanner adSlot="1260120431" />
         </div>
