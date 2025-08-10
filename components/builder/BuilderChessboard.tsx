@@ -51,7 +51,7 @@ export default function BuilderChessboard({
   onItemRightClick,
 }: BuilderChessboardProps) {
   return (
-    <div className="flex flex-col gap-4 p-4 pb-2  border-2 border-green-900 rounded-sm lg:w-[62%]">
+    <div className="flex flex-col gap-4 p-4 pb-2 border-2 border-green-900 rounded-sm lg:w-[62%] bg-slate-950">
       <div className="flex flex-col gap-[0.5vmin] w-full mx-auto lg:px-4 transform translate-x-[1vmin] sm:translate-x-[3vmin] md:translate-x-[4vmin] lg:translate-x-0">
         {Array.from({ length: 4 }).map((_, rowIndex) => {
           const rowTranslateClass =
@@ -70,7 +70,7 @@ export default function BuilderChessboard({
                     className={clsx(
                       "flex justify-center items-center transform mb-2 md:mb-4 w-[12vmin] aspect-square",
                       !comp &&
-                        "bg-[#2a2a2a] [clip-path:polygon(50%_0%,_95%_25%,_95%_75%,_50%_100%,_5%_75%,_5%_25%)]"
+                        "bg-slate-800 [clip-path:polygon(50%_0%,_95%_25%,_95%_75%,_50%_100%,_5%_75%,_5%_25%)]"
                     )}
                   >
                     {comp && (

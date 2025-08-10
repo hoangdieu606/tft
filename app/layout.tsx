@@ -7,7 +7,8 @@ import "react-toastify/dist/ReactToastify.css";
 import { GoogleAnalytics } from "@next/third-parties/google";
 import Link from "next/link";
 import GoogleAdsense from "@/components/GoogleAdsense";
-import AdBanner from "@/components/AdBanner";
+// import AdBanner from "@/components/AdBanner";
+import AdsenseRefresher from "@/lib/AdsenseRefresher";
 
 const nunitoSans = Nunito_Sans({
   subsets: ["latin"],
@@ -38,14 +39,11 @@ export default function RootLayout({
     >
       <body className="flex flex-col justify-between text-base max-w-screen-lg m-auto min-h-screen">
         <NavDynamic />
-       {/*  <div className="mt-15">
+        {/*  <div className="mt-15">
           <AdBanner adSlot="5199365442" />
         </div> */}
 
         <main className="mt-15 p-2 md:p-4 lg:px-0 grow">{children}</main>
-        <div className="mt-5">
-          <AdBanner adSlot="1260120431" />
-        </div>
 
         <footer className="mt-5 p-4 text-sm text-gray-400 text-justify shrink-0">
           <p>
@@ -67,6 +65,7 @@ export default function RootLayout({
         <ToastContainer position="bottom-left" autoClose={2000} theme="dark" />
       </body>
       <GoogleAdsense pId={`${process.env.GOOGLE_ADS}`} />
+      <AdsenseRefresher />
       <GoogleAnalytics gaId="G-FE7ZMBTWRP" />
     </html>
   );

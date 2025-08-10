@@ -113,7 +113,7 @@ export default function CompHeadTraits({
 
   // Render kết quả
   return isBuilder ? (
-    <div className="flex min-h-14 overflow-auto p-2 gap-2 border-2 border-green-900 rounded-sm lg:flex-col lg:overflow-x-hidden lg:w-full lg:h-full">
+    <div className="flex min-h-14 overflow-auto p-2 gap-2 border-2 border-green-900 rounded-sm lg:flex-col lg:overflow-x-hidden lg:w-full lg:h-full bg-slate-950">
       {result.map((trait) => (
         <IconTooltip
           key={trait.apiName}

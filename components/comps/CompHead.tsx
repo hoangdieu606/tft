@@ -7,7 +7,7 @@ import IconTooltip from "../IconTooltip";
 import AugmentCard from "../augments/AugmentCard";
 import ItemCard from "../items/ItemCard";
 import parse from "html-react-parser";
-import AdBanner from "../AdBanner";
+// import AdBanner from "../AdBanner";
 
 interface CompHeadProps {
   guide: Guide;
@@ -107,9 +107,9 @@ export default function CompHead({
           />
         </div>
 
-        <div className="w-full min-h-30">
+        {/* <div className="w-full min-h-30">
           <AdBanner adSlot="5199365442" />
-        </div>
+        </div> */}
       </div>
       <div className="flex flex-col gap-4 justify-center items-center font-semibold sm:w-1/2">
         <div className="flex flex-col gap-2 sm:gap-4 justify-center items-center sm:mt-6">

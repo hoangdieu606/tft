@@ -43,7 +43,7 @@ export default function Dropdown({
 
           <MenuItems
             transition
-            className="absolute left-0 mt-2 w-full rounded-md bg-slate-950 border-2 border-green-900 shadow-lg ring-1 ring-black ring-opacity-5 focus:outline-none z-10 transition duration-100 ease-out data-closed:scale-95 data-closed:opacity-0"
+            className="absolute left-0 mt-2 w-full rounded-md bg-slate-950 border-2 border-green-900 shadow-lg ring-1 ring-black ring-opacity-5 focus:outline-none z-20 transition duration-100 ease-out data-closed:scale-95 data-closed:opacity-0"
           >
             {options.map((option) => (
               <MenuItem key={option.text}>

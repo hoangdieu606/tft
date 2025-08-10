@@ -61,7 +61,7 @@ interface StickerProps {
 
 const Sticker = ({ sticker }: StickerProps) => {
   const style =
-    "absolute w-[28px] h-[28px] z-40 right-[10px] -top-[2px] flex justify-center items-center";
+    "absolute w-[28px] h-[28px] z-10 right-[10px] -top-[2px] flex justify-center items-center";
   let tooltipTitle = "";
   let icon = null;
 

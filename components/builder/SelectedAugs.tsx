@@ -14,11 +14,11 @@ function SelectedAugs({ selectedAugments }: SelectedAugsProps) {
   return (
     <div
       className={clsx(
-        "w-full p-2 gap-4 border-2 border-green-900 rounded-sm",
+        "w-full p-2 gap-4 border-2 border-green-900 rounded-sm relative",
         selectedAugsLen > 0
           ? "grid grid-cols-[repeat(8,_1fr)] lg:grid-cols-[repeat(2,_1fr)] lg:h-full"
           : "hidden lg:flex",
-        selectedAugsLen === 8 && "bg-green-700"
+        selectedAugsLen === 8 && "bg-slate-950"
       )}
     >
       {selectedAugsLen > 0 ? (
@@ -53,6 +53,7 @@ function SelectedAugs({ selectedAugments }: SelectedAugsProps) {
           </p>
         </div>
       )}
+      <div className="absolute left-1/2 -translate-x-1/2 bottom-1 bg-gradient-to-r from-blue-500 to-purple-500 text-transparent bg-clip-text font-black">tftguide.org</div>
     </div>
   );
 }

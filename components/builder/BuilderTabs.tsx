@@ -22,8 +22,8 @@ export default function BuilderTabs({
           key={tab.id}
           className={`flex-1 px-4 py-2 text-sm font-semibold transition-colors md:text-base ${
             activeTab === tab.id
-              ? "bg-gray-700/80 text-blue-400"
-              : "text-gray-400 hover:bg-gray-700/50"
+              ? "bg-slate-800/80 text-green-500"
+              : "text-gray-400 hover:bg-slate-800/50"
           }`}
           onClick={() => onTabChange(tab.id)}
         >

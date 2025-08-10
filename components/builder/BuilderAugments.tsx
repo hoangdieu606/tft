@@ -55,7 +55,7 @@ export default function BuilderAugments({
           className={clsx(
             "bg-[#0b141e] rounded-4xl min-h-18 md:min-h-20 w-full p-4",
             selectedAugsLen > 0 && "grid grid-cols-[repeat(8,_1fr)]",
-            selectedAugsLen === 8 && "bg-green-700"
+            selectedAugsLen === 8 && "bg-slate-950"
           )}
         >
           {selectedAugsLen > 0 ? (

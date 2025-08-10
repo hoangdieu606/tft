@@ -531,7 +531,7 @@ export default function Builder({
           />
           <SelectedAugs selectedAugments={selectedAugments} />
         </div>
-        <div className="border-2 border-green-900 rounded-sm">
+        <div className="border-2 border-green-900 rounded-sm bg-slate-950">
           <BuilderTabs activeTab={activeTab} onTabChange={handleTabClick} />
           {activeTab === "champions" && (
             <>
