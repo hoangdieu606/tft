@@ -8,7 +8,7 @@ import HexagonIcons from "@/components/comps/HexagonIcons";
 import TeamCode from "./TeamCode";
 import Anomalied from "./Anomalied";
 import { Champion, Item, Augment, Trait, Guide } from "@/lib/types";
-// import AdBanner from "../AdBanner";
+import AdBanner from "../AdBanner";
 
 interface CompPostProps {
   selectedGuide: Guide;
@@ -122,7 +122,7 @@ export default function CompPost({
         <div className="flex flex-col border-t-2 border-t-green-900 md:border-2 md:border-green-900 pt-6 pb-10 gap-4 -mt-[2px]">
           <h2 className="uppercase text-center">THỨC TỈNH</h2>
           <div className="flex flex-wrap justify-center items-center gap-6">
-            {anomaliedChampions.map((anomolied) => (
+            {anomaliedChampions.map((anomolied, index) => (
               <Anomalied
                 key={anomolied}
                 anomalied={anomolied}
@@ -132,12 +132,12 @@ export default function CompPost({
                 powerups={powerups}
                 powerupChampions={powerupChampions}
                 anomaliesOverride={anomaliesOverride}
-                // style={index === 0 ? "order-1" : "order-3"}
+                style={index === 0 ? "order-1" : "order-3"}
               />
             ))}
-            {/* <div className="w-full min-h-40 md:w-80 order-2">
+            <div className="w-full md:w-80 order-2">
               <AdBanner adSlot="2629058338" />
-            </div> */}
+            </div>
           </div>
         </div>
       )}

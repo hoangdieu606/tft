@@ -53,7 +53,7 @@ function SelectedAugs({ selectedAugments }: SelectedAugsProps) {
           </p>
         </div>
       )}
-      <div className="absolute left-1/2 -translate-x-1/2 bottom-1 bg-gradient-to-r from-blue-500 to-purple-500 text-transparent bg-clip-text font-black">tftguide.org</div>
+      <div className="hidden md:flex absolute left-1/2 -translate-x-1/2 bottom-1 bg-gradient-to-r from-blue-500 to-purple-500 text-transparent bg-clip-text font-black">tftguide.org</div>
     </div>
   );
 }
