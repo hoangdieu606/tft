@@ -8,7 +8,7 @@ function FilterButtons({
   onFilterChange: (type: string) => void;
 }) {
   return (
-    <div className="flex gap-1 my-2">
+    <div className="flex gap-1 my-2 px-2 py-1">
       {["1 cost", "2 cost", "3 cost", "4 cost", "5 cost"].map((label) => (
         <button
           key={label}

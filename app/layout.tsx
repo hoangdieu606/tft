@@ -5,9 +5,9 @@ import "./globals.css";
 import { ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import { GoogleAnalytics } from "@next/third-parties/google";
-import Link from "next/link";
 import GoogleAdsense from "@/components/GoogleAdsense";
 import AdBanner from "@/components/AdBanner";
+import Footer from "@/components/Footer";
 // import AdsenseRefresher from "@/lib/AdsenseRefresher";
 
 const nunitoSans = Nunito_Sans({
@@ -47,23 +47,7 @@ export default function RootLayout({
         <div className="mt-5">
           <AdBanner adSlot="5199365442" />
         </div>
-        <footer className="mt-5 p-4 text-sm text-gray-400 text-justify shrink-0">
-          <p>
-            TFTguide không được Riot Games xác nhận và không phản ánh quan điểm
-            hay ý kiến của Riot Games hoặc bất kỳ cá nhân/tổ chức nào tham gia
-            vào việc phát triển, sản xuất hoặc quản lý League of Legends. League
-            of Legends và Riot Games là thương hiệu hoặc nhãn hiệu đã đăng ký
-            của © Riot Games, Inc.
-          </p>
-          <Link
-            prefetch={false}
-            className="hover:underline"
-            href="/about/privacy"
-            title="Chính sách bảo mật"
-          >
-            Privacy Policy
-          </Link>
-        </footer>
+        <Footer />
         <ToastContainer position="bottom-left" autoClose={2000} theme="dark" />
       </body>
       <GoogleAdsense pId={`${process.env.GOOGLE_ADS}`} />

@@ -108,7 +108,7 @@ function HexagonIcons({
       )}
 
       {itemLength > 0 && (
-        <div className="absolute -bottom-2 left-2/4 -translate-x-1/2 flex z-10 w-full h-[30%] justify-center select-none">
+        <div className="absolute -bottom-2 left-2/4 -translate-x-1/2 flex z-10 w-full h-[30%] justify-center text-center select-none">
           {items.map((item, index) => {
             const itemData = itemsMap[item];
             if (!itemData) {
