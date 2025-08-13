@@ -3,9 +3,11 @@ import HexagonIcons from "./HexagonIcons";
 import clsx from "clsx";
 import PowerCard from "./PowerCard";
 import IconTooltip from "../IconTooltip";
+import { FetchAny } from "@/lib/fetchAny";
+import { fetchServerResponse } from "next/dist/client/components/router-reducer/fetch-server-response";
 
 interface AnomaliedProps {
-  anomalied: string;
+  anomalied: any;
   powerups: any;
   powerupChampions: any;
   anomaliesOverride: Record<string, any>[];
@@ -28,20 +30,38 @@ export default function Anomalied({
   if (!championsIdMap) {
     return;
   }
+
   let anomalieChamp = powerupChampions[anomalied];
+
+  if(!anomalieChamp) {
+    const powerupChampApi:any = FetchAny("powerup-champions-api")
+    anomalieChamp = powerupChampApi[anomalied];
+  }
+
+  let anomaliedId = championsIdMap[anomalied]?.apiName;
+
+  if (!anomaliedId) {
+    anomaliedId = championsMap[anomalied.apiName]?.apiName;
+  }
+
   if (Array.isArray(anomaliesOverride)) {
     anomaliesOverride.forEach((obj) => {
-      if (obj?.champion?.apiName === championsIdMap[anomalied].apiName) {
+      if (obj?.apiName === anomaliedId) {
         anomalieChamp = obj?.powerups;
       }
     });
   }
-
+  console.log(anomalied,anomaliesOverride,anomaliedId)
   return (
-    <div className={clsx("flex gap-4 p-4 border-2 border-green-900 rounded-lg justify-center items-center w-full md:w-80", style)}>
+    <div
+      className={clsx(
+        "flex gap-4 p-4 border-2 border-green-900 rounded-lg justify-center items-center w-full md:w-80",
+        style
+      )}
+    >
       <div>
         <HexagonIcons
-          apiName={championsIdMap && championsIdMap[anomalied].apiName}
+          apiName={championsIdMap && anomaliedId}
           championsMap={championsMap}
           traitsMap={traitsMap}
           items={[]}
