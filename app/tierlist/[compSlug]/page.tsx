@@ -55,16 +55,25 @@ interface TierDetailPageProps {
 export default async function TierDetailPage({ params }: TierDetailPageProps) {
   const { compSlug } = await params;
 
-  const [guidesData, dataChampions, dataTraits, dataItems, dataAugments, powerups, powerupChampions] =
-    await Promise.all([
-      DataFetcher("guides") as Promise<GuidesDataResponse<Guide> | null>,
-      DataFetcher("champions") as Promise<GenericDataResponse<Champion> | null>,
-      DataFetcher("traits") as Promise<GenericDataResponse<Trait> | null>,
-      DataFetcher("items") as Promise<GenericDataResponse<Item> | null>,
-      DataFetcher("augments") as Promise<GenericDataResponse<Augment> | null>,
-      FetchAny("powerups"),
-      FetchAny("powerup-champions")
-    ]);
+  const [
+    guidesData,
+    dataChampions,
+    dataTraits,
+    dataItems,
+    dataAugments,
+    powerups,
+    powerupChamp,
+    powerupChampApi,
+  ] = await Promise.all([
+    DataFetcher("guides") as Promise<GuidesDataResponse<Guide> | null>,
+    DataFetcher("champions") as Promise<GenericDataResponse<Champion> | null>,
+    DataFetcher("traits") as Promise<GenericDataResponse<Trait> | null>,
+    DataFetcher("items") as Promise<GenericDataResponse<Item> | null>,
+    DataFetcher("augments") as Promise<GenericDataResponse<Augment> | null>,
+    FetchAny("powerups"),
+    FetchAny("powerup-champions"),
+    FetchAny("powerup-champions-api"),
+  ]);
 
   if (
     !guidesData ||
@@ -100,7 +109,7 @@ export default async function TierDetailPage({ params }: TierDetailPageProps) {
       setNumber={setNumber}
       currentSet={setNumber}
       powerups={powerups}
-      powerupChampions={powerupChampions}
+      powerupChampions={{ powerupChamp, powerupChampApi }}
       championsIdMap={championsIdMap}
     />
   );

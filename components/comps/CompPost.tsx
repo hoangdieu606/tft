@@ -124,7 +124,7 @@ export default function CompPost({
           <div className="flex flex-wrap justify-center items-center gap-6">
             {anomaliedChampions.map((anomolied, index) => (
               <Anomalied
-                key={anomolied}
+                key={index}
                 anomalied={anomolied}
                 championsMap={championsMap}
                 championsIdMap={championsIdMap}

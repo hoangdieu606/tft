@@ -3,8 +3,6 @@ import HexagonIcons from "./HexagonIcons";
 import clsx from "clsx";
 import PowerCard from "./PowerCard";
 import IconTooltip from "../IconTooltip";
-import { FetchAny } from "@/lib/fetchAny";
-import { fetchServerResponse } from "next/dist/client/components/router-reducer/fetch-server-response";
 
 interface AnomaliedProps {
   anomalied: any;
@@ -31,19 +29,23 @@ export default function Anomalied({
     return;
   }
 
-  let anomalieChamp = powerupChampions[anomalied];
+  // anomalied là id hoặc object có key apiName
+  let anomalieChamp = powerupChampions.powerupChamp[anomalied];
 
-  if(!anomalieChamp) {
-    const powerupChampApi:any = FetchAny("powerup-champions-api")
-    anomalieChamp = powerupChampApi[anomalied];
+  // Nếu anomalied không phải id
+  if (!anomalieChamp) {
+    anomalieChamp = powerupChampions.powerupChampApi[anomalied.apiName];
   }
 
+  // anomalied là id hoặc object có key {apiName:string}
   let anomaliedId = championsIdMap[anomalied]?.apiName;
 
+  // Nếu anomalied không phải id
   if (!anomaliedId) {
     anomaliedId = championsMap[anomalied.apiName]?.apiName;
   }
 
+  // Nếu có anomaliesOverride riêng
   if (Array.isArray(anomaliesOverride)) {
     anomaliesOverride.forEach((obj) => {
       if (obj?.apiName === anomaliedId) {
@@ -51,7 +53,7 @@ export default function Anomalied({
       }
     });
   }
-  console.log(anomalied,anomaliesOverride,anomaliedId)
+
   return (
     <div
       className={clsx(
