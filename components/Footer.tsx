@@ -5,7 +5,7 @@ export default function Footer() {
   return (
     <footer className="mt-5 p-4 text-sm text-gray-400 text-justify shrink-0 flex flex-col gap-3">
       <p>
-        TFTguide.org was created under Riot Games "Legal Jibber Jabber" policy
+        TFTguide.org was created under Riot Games &quot;Legal Jibber Jabber&quot; policy
         using assets owned by Riot Games. Riot Games does not endorse or sponsor
         this project.
       </p>

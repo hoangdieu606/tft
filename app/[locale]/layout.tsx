@@ -4,10 +4,11 @@ import NavDynamic from "@/components/NavDynamic";
 import "./globals.css";
 import { ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
-// import { GoogleAnalytics } from "@next/third-parties/google";
-// import GoogleAdsense from "@/components/GoogleAdsense";
+import { GoogleAnalytics } from "@next/third-parties/google";
+import GoogleAdsense from "@/components/GoogleAdsense";
 import AdBanner from "@/components/AdBanner";
 import Footer from "@/components/Footer";
+import {setRequestLocale} from 'next-intl/server';
 // import AdsenseRefresher from "@/lib/AdsenseRefresher";
 
 import { NextIntlClientProvider, hasLocale } from "next-intl";
@@ -46,6 +47,9 @@ export default async function RootLayout({
   if (!hasLocale(routing.locales, locale)) {
     notFound();
   }
+  // Enable static rendering
+  setRequestLocale(locale);
+  
   return (
     <html
       lang={locale}
@@ -70,9 +74,9 @@ export default async function RootLayout({
           />
         </NextIntlClientProvider>
       </body>
-      {/* <GoogleAdsense pId={`${process.env.GOOGLE_ADS}`} /> */}
+      <GoogleAdsense pId={`${process.env.GOOGLE_ADS}`} />
       {/* <AdsenseRefresher /> */}
-      {/* <GoogleAnalytics gaId="G-FE7ZMBTWRP" /> */}
+      <GoogleAnalytics gaId="G-FE7ZMBTWRP" />
     </html>
   );
 }

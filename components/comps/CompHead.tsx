@@ -34,7 +34,7 @@ export default function CompHead({
     mainItem,
     mainAugment,
     tier,
-    title,
+    metaTitle,
     style,
     augments,
     augmentTypes,
@@ -64,7 +64,7 @@ export default function CompHead({
             <div className="flex justify-center items-center w-[150px] h-[150px] [clip-path:polygon(25%_5%,75%_5%,100%_50%,75%_95%,25%_95%,0%_50%)] bg-[var(--tier-bg)]">
               <Image
                 src={iconChamp}
-                alt={title}
+                alt={metaTitle}
                 width={150 * 0.85}
                 height={150 * 0.85}
                 className="[clip-path:polygon(25%_5%,75%_5%,100%_50%,75%_95%,25%_95%,0%_50%)]"
@@ -99,7 +99,7 @@ export default function CompHead({
               </IconTooltip>
             )}
           </div>
-          <h1 className="uppercase text-lime-500">{parse(title)}</h1>
+          <h1 className="uppercase text-lime-500">{parse(metaTitle)}</h1>
           <div className="uppercase text-xs leading-4 font-bold">
             {translate("h1")}: {style}
           </div>

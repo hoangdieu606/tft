@@ -13,18 +13,18 @@ import {
 } from "@/lib/getData";
 
 interface PageProps {
-  params: Promise<{ compSlug: string; locale: string }>;
+  params: Promise<{ slug: string; locale: string }>;
 }
 
 export async function generateMetadata({ params }: PageProps) {
-  const { compSlug, locale } = await params;
+  const { slug, locale } = await params;
   const guidesData = await getGuides(locale);
   const championsData = await getChampions(locale);
-  const guide = guidesData?.guides.find((g: any) => g.compSlug === compSlug);
+  const guide = guidesData?.guides.find((g: any) => g.slug === slug);
   const patch = championsData?.version;
 
   return {
-    title: `${guide?.title} - Patch ${patch}` || `Tier List - ${compSlug}`,
+    title: `${guide?.title} - Patch ${patch}` || `Tier List - ${slug}`,
     description: guide?.augmentsTip,
   };
 }
@@ -38,7 +38,7 @@ export async function generateStaticParams({ params }: PageProps) {
       return [];
     }
     return guidesData.guides.map((guide: any) => ({
-      compSlug: guide.compSlug,
+      slug: guide.slug,
     }));
   } catch (error) {
     console.error("Error in generateStaticParams:", error);
@@ -47,7 +47,7 @@ export async function generateStaticParams({ params }: PageProps) {
 }
 
 export default async function TierDetailPage({ params }: PageProps) {
-  const { compSlug, locale } = await params;
+  const { slug, locale } = await params;
 
   const [
     guidesData,
@@ -80,7 +80,7 @@ export default async function TierDetailPage({ params }: PageProps) {
     throw new Error("Không thể tải dữ liệu");
   }
 
-  const guide = guidesData.guides.find((g: any) => g.compSlug === compSlug);
+  const guide = guidesData.guides.find((g: any) => g.slug === slug);
   if (!guide) {
     return notFound();
   }

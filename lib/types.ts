@@ -113,6 +113,7 @@ export interface Guide {
   collectionId: string;
   collectionName: string;
   compSlug: string;
+  slug:string;
   created: string;
   difficulty: "EASY" | "MEDIUM" | "HARD";
   displayIndex: number;

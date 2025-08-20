@@ -13,18 +13,6 @@ async function getData(locale: string, fileName: string) {
   }
 }
 
-async function getDataPatch(locale: string, fileName: string) {
-  try {
-    return (await import(`@/data/${locale}/patch-notes/${fileName}.json`))
-      .default;
-  } catch (error) {
-    console.error(
-      `${error}. Không tìm thấy file ${fileName} cho locale: ${locale}`
-    );
-    notFound();
-  }
-}
-
 export async function getChampions(locale: string) {
   return getData(locale, "champions");
 }
@@ -55,7 +43,7 @@ export async function getPowerUpsChampApi(locale: string) {
   return getData(locale, "powerup-champions-api");
 }
 export async function getPatchNotes(locale: string) {
-  const data = await getDataPatch(locale, "patch-notes");
+  const data = await getData(locale, "patch-notes");
   if (!Array.isArray(data)) {
     console.error(
       `Dữ liệu patch-notes.json không đúng định dạng cho locale: ${locale}`
@@ -66,7 +54,7 @@ export async function getPatchNotes(locale: string) {
 }
 
 export async function getPatchNotesContent(locale: string, patch: string) {
-  const data = await getDataPatch(locale, patch);
+  const data = await getData(locale, patch);
   if (!data || typeof data !== "object" || !data.patchVersion) {
     console.error(
       `Dữ liệu ${patch}.json không đúng định dạng cho locale: ${locale}`

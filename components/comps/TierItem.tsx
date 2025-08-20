@@ -142,8 +142,8 @@ export default function TierItem({
     mainItem,
     mainAugment,
     tier,
-    title,
-    compSlug,
+    metaTitle,
+    slug,
     sticker,
   } = guide;
 
@@ -157,7 +157,7 @@ export default function TierItem({
   return (
     <Link
       className={`champ-cost-${costChamp} w-[90px] hover:[filter:drop-shadow(0_0_10px_var(--border-color-cost))_drop-shadow(0_0_20px_var(--border-color-cost))] visited:text-purple-600 relative`}
-      href={`/${page}/${compSlug}`}
+      href={`/${page}/${slug}`}
     >
       {tier === "X" && <TierBadge sticker={sticker} />}
       <Sticker sticker={sticker} />
@@ -165,7 +165,7 @@ export default function TierItem({
         <Hexagon
           iconSize={90}
           imageSrc={iconChamp}
-          name={title}
+          name={metaTitle}
           classNameImage="hover:scale-110"
         />
 
@@ -176,7 +176,7 @@ export default function TierItem({
         )}
       </div>
 
-      <div className="text-center text-xs mt-2.5">{parse(title)}</div>
+      <div className="text-center text-xs mt-2.5">{parse(metaTitle)}</div>
     </Link>
   );
 }
