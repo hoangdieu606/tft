@@ -8,6 +8,8 @@ interface PageProps {
   params: Promise<{ locale: string }>;
 }
 
+export const dynamic = 'force-static';
+
 // SEO meta
 export async function generateMetadata() {
   try {

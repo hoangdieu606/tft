@@ -7,6 +7,8 @@ export const metadata: Metadata = {
     "Cày thuê TFT uy tín, nhanh chóng, bảo mật tuyệt đối. Đội ngũ Thách Đấu chuyên nghiệp, cam kết leo rank Đấu Trường Chân Lý đúng tiến độ!",
 };
 
+export const dynamic = 'force-static';
+
 export default function CayThueTFTPage() {
   return (
     <main className="max-w-3xl mx-auto px-4 py-10">

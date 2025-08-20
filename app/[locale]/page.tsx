@@ -1,6 +1,8 @@
 import HomeCard from "@/components/HomeCard";
 import SearchBar from "@/components/leaderboard/SearchBar";
 import { getTranslations } from "next-intl/server";
+
+export const dynamic = 'force-static';
 export default async function Home() {
   const t = await getTranslations("HomePage");
   return (

@@ -26,7 +26,6 @@ const nunito = Nunito({
   variable: "--font-nunito",
 });
 
-export const runtime = 'edge';
 
 export const metadata: Metadata = {
   title: "Hướng dẫn DTCL | TFT Guide",

@@ -1,6 +1,8 @@
 import Image from "next/image";
 import { getTranslations } from "next-intl/server";
 
+export const dynamic = 'force-static';
+
 export default async function DonatePage() {
   const t = await getTranslations("Footer");
   return (

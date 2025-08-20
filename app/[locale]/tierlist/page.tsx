@@ -11,6 +11,9 @@ interface PageProps {
   params: Promise<{ locale: string }>;
 }
 
+export const dynamic = 'force-static';
+
+
 // Hàm generateMetadata không thay đổi
 export async function generateMetadata({ params }: PageProps) {
   const { locale } = await params;

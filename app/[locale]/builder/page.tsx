@@ -9,6 +9,7 @@ import { getChampions, getItems, getAugments, getTraits } from "@/lib/getData";
 interface PageProps {
   params: Promise<{ locale: string }>;
 }
+export const dynamic = 'force-static';
 
 export async function generateMetadata({ params }: PageProps) {
   const { locale } = await params;
