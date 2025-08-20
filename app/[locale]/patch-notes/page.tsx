@@ -3,12 +3,15 @@ import clsx from "clsx";
 import { getPatchNotes } from "@/lib/getData";
 import { getTranslations } from "next-intl/server";
 import { formatTime } from "@/lib/tools";
+import { routing } from "@/i18n/routing";
+
+export function generateStaticParams() {
+  return routing.locales.map((locale) => ({ locale }));
+}
 
 interface PageProps {
   params: Promise<{ locale: string }>;
 }
-
-export const dynamic = 'force-static';
 
 // SEO meta
 export async function generateMetadata() {

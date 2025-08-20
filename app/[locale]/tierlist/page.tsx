@@ -6,13 +6,15 @@ import MenuTier from "@/components/MenuTier";
 import TierCompNav from "@/components/comps/TierCompNav";
 import TierSection from "@/components/comps/TierSection";
 import { getTranslations } from "next-intl/server";
+import { routing } from "@/i18n/routing";
+
+export function generateStaticParams() {
+  return routing.locales.map((locale) => ({ locale }));
+}
 
 interface PageProps {
   params: Promise<{ locale: string }>;
 }
-
-export const dynamic = 'force-static';
-
 
 // Hàm generateMetadata không thay đổi
 export async function generateMetadata({ params }: PageProps) {

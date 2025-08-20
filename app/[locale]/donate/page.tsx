@@ -1,7 +1,10 @@
 import Image from "next/image";
 import { getTranslations } from "next-intl/server";
+import { routing } from "@/i18n/routing";
 
-export const dynamic = 'force-static';
+export function generateStaticParams() {
+  return routing.locales.map((locale) => ({ locale }));
+}
 
 export default async function DonatePage() {
   const t = await getTranslations("Footer");

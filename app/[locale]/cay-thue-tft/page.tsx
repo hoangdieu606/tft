@@ -1,13 +1,18 @@
 import { Metadata } from "next";
 import Image from "next/image";
 
+import { routing } from "@/i18n/routing";
+
+export function generateStaticParams() {
+  return routing.locales.map((locale) => ({ locale }));
+}
+
 export const metadata: Metadata = {
   title: "Cày thuê TFT - Dịch vụ leo rank Đấu Trường Chân Lý uy tín",
   description:
     "Cày thuê TFT uy tín, nhanh chóng, bảo mật tuyệt đối. Đội ngũ Thách Đấu chuyên nghiệp, cam kết leo rank Đấu Trường Chân Lý đúng tiến độ!",
 };
 
-export const dynamic = 'force-static';
 
 export default function CayThueTFTPage() {
   return (

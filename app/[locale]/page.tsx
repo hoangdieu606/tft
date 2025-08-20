@@ -1,8 +1,12 @@
 import HomeCard from "@/components/HomeCard";
 import SearchBar from "@/components/leaderboard/SearchBar";
 import { getTranslations } from "next-intl/server";
+import { routing } from "@/i18n/routing";
 
-export const dynamic = 'force-static';
+export function generateStaticParams() {
+  return routing.locales.map((locale) => ({ locale }));
+}
+
 export default async function Home() {
   const t = await getTranslations("HomePage");
   return (

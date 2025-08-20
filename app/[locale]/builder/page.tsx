@@ -5,11 +5,16 @@ import { getMetadataContent } from "@/lib/metadataContent";
 import { DataPageKeys } from "@/lib/dataFilter";
 import { Suspense } from "react";
 import { getChampions, getItems, getAugments, getTraits } from "@/lib/getData";
+import { routing } from "@/i18n/routing";
+
+export function generateStaticParams() {
+  return routing.locales.map((locale) => ({ locale }));
+}
 
 interface PageProps {
   params: Promise<{ locale: string }>;
 }
-export const dynamic = 'force-static';
+
 
 export async function generateMetadata({ params }: PageProps) {
   const { locale } = await params;
