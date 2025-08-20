@@ -24,7 +24,7 @@ export async function generateMetadata({ params }: PageProps) {
   const patch = championsData?.version;
 
   return {
-    title: `${guide?.title} - Patch ${patch}` || `Tier List - ${slug}`,
+    title: `${guide?.metaTitle} - Patch ${patch}` || `Tier List - ${slug}`,
     description: guide?.augmentsTip,
   };
 }
