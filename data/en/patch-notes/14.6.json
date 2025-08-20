@@ -1,0 +1,190 @@
+{
+    "patchVersion": "14.6",
+    "content": [
+      {
+        "title": "BỮA TIỆC CỦA CHIM CÁNH CỤT",
+        "descs": [
+          "Đó là kỷ niệm 6 năm của chúng tôi và chúng tôi đang ăn mừng với một vài phần quà miễn phí và sự trở lại của Pengu's Party được cập nhật. Chế độ này sẽ ra mắt lúc 5 giờ chiều Giờ Thái Bình Dương, ngày diễn ra bản vá và tiếp tục cho đến khi kết thúc Bản vá 14.7. Vì vậy, hãy lấy mũ dự tiệc hoặc thái độ tiệc tùng của bạn (không có quy định về trang phục để ăn mừng ở đây) và nhảy vào hàng đợi mới, nơi bạn có thể chơi những đặc điểm yêu thích của mình từ các bộ trước đây! Đọc về tất cả các đặc điểm trở lại tại đây."
+        ]
+      },
+      {
+        "title": "HỆ THỐNG - THỬ NGHIỆM CỦA TOCKER",
+        "descs": ["Giảm độ khó 3-1 (Vòng Zeri & Stattik Shiv)"]
+      },
+      {
+        "title": "HỆ THỐNG - HỆ THỐNG CHIẾN LỢI PHẨM",
+        "descs": [
+          "Các vòng PVE Giai đoạn 2, 3 và 4 hiện thường ổn định hơn và sẽ luôn rơi ra một số vật phẩm và một số vàng",
+          "Tổng số vật phẩm trung bình từ các vòng PVE đã tăng lên",
+          "Tổng số vàng trung bình từ các vòng PVE đã giảm",
+          "Scuttle Puddle và Crab Rave giờ cung cấp +1 thành phần"
+        ]
+      },
+      {
+        "title": "HỆ THỐNG - GẶP GỠ",
+        "descs": [
+          "Cuộc chạm trán hai sao: Giảm tỷ lệ nhìn thấy nhà vô địch hai sao ở đầu game"
+        ]
+      },
+      {
+        "title": "THAY ĐỔI LỚN - MẶT HÀNG",
+        "descs": [
+          "Giáp Tâm Linh HP: 200 ⇒ 300",
+          "Sterak's Gage % HP Shield: 60% ⇒ 50%",
+          "Thời gian của Sterak's Gage Shield: 6 ⇒ 5 giây",
+          "Trượng Hư Vô Giảm kháng phép Thời lượng: 3 ⇒ 5 giây"
+        ]
+      },
+      {
+        "title": "HỆ THỐNG - RADIANT ITEMS",
+        "descs": [
+          "Radiant Guinsoo's Cuồng đao, Guinsoo's Reckoning AS: 20% ⇒ 30%",
+          "Cuồng đao của Guinsoo rạng rỡ, tính toán của Guinsoo AP: 20 ⇒ 30",
+          "Giáp Tâm Linh Ánh Sáng, Gương Mặt Tinh Thần Hơn: 400 ⇒ 600",
+          "Giáp Tâm Linh Ánh Sáng, Vẻ mặt tinh thần hơn Độ bền: 15% ⇒ 18%",
+          "Radiant Sterak's Gage, Sterak's Megashield Shield Thời gian: 8 ⇒ 6 giây",
+          "Tinh tế của Tiền đạo rạng rỡ, Chainstriker AS: 40% ⇒ 35%",
+          "Tinh tế của Striker rạng rỡ, Cơ hội chí mạng Chainstriker: 40% ⇒ 35%",
+          "Flair của Radiant Striker, Amp sát thương Chainstriker mỗi cộng dồn: 10% ⇒ 8%",
+          "Trượng Hư Vô Ánh Sáng, Icathia's Revenge Mana: 15 ⇒ 30",
+          "Trượng Hư Vô Ánh Sáng, Icathia's Revenge AS: 30% ⇒ 60%",
+          "Trượng Hư Vô Ánh Sáng, Icathia's Revenge AP: 50 ⇒ 60"
+        ]
+      },
+      {
+        "title": "HỆ THỐNG - HIỆN VẬT",
+        "descs": [
+          "Đao Chớp AS mỗi ngăn xếp: 8% ⇒ 7%",
+          "Đào Điện Statikk AS: 30% ⇒ 40%",
+          "Đào Điện Statikk AP: 30 ⇒ 40",
+          "Dao Điện Statikk Sát thương cơ bản: 30 ⇒ 40",
+          "Bất Khuất Armor & MR: 20 ⇒ 25",
+          "Rìu Đại Mãng Xà AS: 15% ⇒ 20%",
+          "Rìu Đại Mãng Xà AD: 15% ⇒ 20%"
+        ]
+      },
+      {
+        "title": "HỆ THỐNG - ĐẶC ĐIỂM",
+        "descs": [
+          "Cơ Điện Mana Regen: 5/7/11 ⇒ 4/6/10",
+          "Công Nghệ Cao HP Mỗi vật phẩm: 50/150/240 ⇒ 50/160/300",
+          "Công Nghệ Cao AS Per Item: 2/5/11% ⇒ 2/6/13%",
+          "Kim Ngưu Amp sát thương cơ bản: 12/24/26% ⇒ 12/24/25%",
+          "Kim Ngưu 6 mảnh Cơ hội rơi ra thành phần: 7% ⇒ 6%",
+          "Băng Đảng HP: 100/400/500 ⇒ 100/450/550"
+        ]
+      },
+      {
+        "title": "HỆ THỐNG - NHÀ VÔ ĐỊCH 1 CHI PHÍ",
+        "descs": ["Khả năng Kog'Maw Khả năng AD%: 50/50/60/75% ⇒ 40/40/60/80%"]
+      },
+      {
+        "title": "HỆ THỐNG - NHÀ VÔ ĐỊCH 2 CHI PHÍ",
+        "descs": [
+          "Hồi máu cơ bản của Darius%: 5% >> 6%",
+          "Darius Kingpin hồi máu cho mỗi mục tiêu trúng cơ sở: 50 ⇒ 70",
+          "Giảm sát thương Spin của Darius Kingpin: 10% ⇒ 5%",
+          "Khả năng Hồi máu của Ekko: 280/340/425 ⇒ 300/375/475",
+          "Tăng cường năng lượng Jhin: 4/74 ⇒ 14/64",
+          "Sát thương kỹ năng LeBlanc: 70/105/160 ⇒ 75/115/170",
+          "Hồi máu cơ bản Rhaast: 150/175/200 ⇒ 220/250/300",
+          "Vayne AS: 0.7 ⇒ 0.75"
+        ]
+      },
+      {
+        "title": "HỆ THỐNG - NHÀ VÔ ĐỊCH 3 CHI PHÍ",
+        "descs": [
+          "Năng lực Gragas: 20/80 ⇒ 20/70",
+          "Senna Passive Cleave AD%: 40% ⇒ 45%",
+          "Varus Mana: 15/75 ⇒ 20/70"
+        ]
+      },
+      {
+        "title": "HỆ THỐNG - NHÀ VÔ ĐỊCH 4 CHI PHÍ",
+        "descs": [
+          "Kỹ năng Cho'Gath Tăng HP Bắt đầu: 22/22/66% ⇒ 25/25/55%",
+          "Tăng cường Mana của Miss Fortune: 50/150 ⇒ 40/135"
+        ]
+      },
+      {
+        "title": "HỆ THỐNG - NHÀ VÔ ĐỊCH 5 CHI PHÍ",
+        "descs": ["Garen Mana buff: 30/100 ⇒ 20/80"]
+      },
+      {
+        "title": "HỆ THỐNG - TĂNG CƯỜNG",
+        "descs": [
+          "Động Lực Cuối Cùng Base XP Given: 70 ⇒ 30",
+          "Chỉ Một Con Đường Vàng Mỗi Giai đoạn: 3 ⇒ 2",
+          "Đa Nhân Cách (Rhaast Champion Augment) Năng Lượng Tối Đa: 70 ⇒ 60",
+          "Đa Nhân Cách (Rhaast Champion Augment) Khả năng tăng cường sức mạnh%: 330/330/335% ⇒ 340/340/350%",
+          "Ban Lãnh Đạo (Thần Pháp) Tăng khởi điểm: 60% ⇒ 50%",
+          "Hồi Máu Vượt Trội Sát Thương Thêm: 130% ⇒ 110%",
+          "Tốc Độ Chết Người (Liên Kích) Starting Stacks: 2 ⇒ 1"
+        ]
+      },
+      {
+        "title": "NHỮNG THAY ĐỔI NHỎ - TƯỚNG",
+        "descs": [
+          "Khả năng Hồi máu 3 sao của Illaoi: 500 ⇒ 600",
+          "Tỷ lệ giáp kỹ năng 3 sao của Skarner: 385% ⇒ 425%",
+          "[Sửa lỗi] Đã sửa lỗi Ziggs với phần thưởng trùm Trùm Giả Lập sẽ không gây sát thương cho kẻ địch nếu chúng là mục tiêu cuối cùng của kẻ thù còn sống"
+        ]
+      },
+      {
+        "title": "HỒI SINH: REMIX RUMBLE - ĐẶC ĐIỂM",
+        "descs": [
+          "AD được trao quyền cho Big Shot: 35/70/150% ⇒ 40/80/160%",
+          "Chỉ số K / DA (7): 26% ⇒ 23%",
+          "Chỉ số Punk (6): 450 Máu, 45 AD và AP ⇒ 420 Máu, 42 AP và AD",
+          "Sát thương thực (6) sát thương thực cộng thêm: 50% ⇒ 55%"
+        ]
+      },
+      {
+        "title": "HỒI SINH: REMIX RUMBLE - NHÀ VÔ ĐỊCH",
+        "descs": [
+          "Sát thương kỹ năng Nami: 300/450/720 ⇒ 350/520/830",
+          "Khả năng Hồi máu của Olaf: 20/25/30 ⇒ 20/25/35",
+          "Sát thương kỹ năng Bard: 200/300/450 ⇒ 230/345/540",
+          "Hồi máu kỹ năng Bard: 120/150/180 ⇒ 140/175/250",
+          "Khả năng Hồi máu ba sao của Gragas: 800 ⇒ 920",
+          "Sát thương kỹ năng ba sao Gragas: 600 ⇒ 720",
+          "Amumu Base Armor và MR: 55 ⇒ 50",
+          "Khả năng Amumu sát thương SMP: 80/120/190 ⇒ 65/95/150",
+          "Khả năng Qiyana AD%: 470/470/1000% ⇒ 520/520/1000%",
+          "Son Mana buff: 0/160 ⇒ 0/140"
+        ]
+      },
+      {
+        "title": "HỒI SINH: REMIX RUMBLE - TĂNG CƯỜNG",
+        "descs": [
+          "Máu Blinged Out: 80 ⇒ 70",
+          "Tốc độ đánh: 8% ⇒ 7%",
+          "Hiệu quả của Rave Festival Disco Ball: 55% ⇒ 65%",
+          "Gửi vào số liệu thống kê Pit tăng: 4 ⇒ 3"
+        ]
+      },
+      {
+        "title": "SỬA LỖI",
+        "descs": [
+          "Boss Hòa Bình: Sửa lỗi Ziggs với phần thưởng trùm Trùm Giả Lập sẽ không gây sát thương cho kẻ địch nếu chúng là mục tiêu cuối cùng của kẻ thù còn sống.",
+          "Dao Điện Statikk không còn gây sát thương vô hạn khi đối đầu với quân đội tăng cường trong Double Up.",
+          "Chú giải công cụ của Vương Miện Thần Pháp đã được sửa lại để nói rằng nó cấp một Giáp Tâm Linh thay vì Redemption.",
+          "Phần thưởng của Exalted Adventure thay thế chính xác Anima Visage đã bị loại bỏ bằng Bất Khuất.",
+          "Phần thưởng Gift Armory của Double Up là một vật phẩm đã hoàn thành ngẫu nhiên không còn có thể không đưa ra một vật phẩm.",
+          "Renekton ba sao giờ nhận chính xác 10000 máu tối đa khi sử dụng, không phải 30000.",
+          "Tất cả trên tàu: Tàu Boom Boom Boom của Siêu Thú hiện hoạt động trên bảng của đối tác của bạn khi gia cố trong Double Up.",
+          "Dòng Tiền Mờ Ám không còn thất bại trên Zac và các đơn vị với Áo Choàng Mờ Ám.",
+          "Đạo cụ Mã Hóa giờ cập nhật chính xác ngay lập tức khi bắt đầu mỗi giai đoạn.",
+          "Tome of Traits không còn ngăn cản Thông Thoáng hoạt động.",
+          "Mod Đặc điểm của Garen không còn có thể áp dụng để huấn luyện hình nộm bằng Ấn Băng Đảng.",
+          "Đã sửa lỗi có thể nhận được 2 quả cầu lăng trụ với Định Hướng Kim Cương.",
+          "Remix Rumble: (4) và (6) 8-Bit giờ đây cấp lượng AD chính xác cho mỗi điểm cao.",
+          "Remix Rumble: Heartsteel rút tiền được cấp +2g cho Găng tay của Kẻ trộm Cổ vật giờ sẽ cấp +1g cho Đe Cổ vật.",
+          "Remix Rumble: Trình theo dõi trực quan của Heartsteel giờ hiển thị chính xác khi ngồi trên băng ghế dự bị đầy đủ.",
+          "Remix Rumble: Đã sửa lỗi với Biểu tượng."
+        ]
+      }
+    ],
+    "registeredAt": 1749539401000,
+    "season": "set14"
+  }

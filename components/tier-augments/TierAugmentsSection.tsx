@@ -16,7 +16,7 @@ export default function TierAugmentsSection({
   return (
     <div
       id={`tier-${tier}`}
-      className={`tier-${tier} flex flex-col gap-2.5 mt-10`}
+      className={`tier-${tier} flex flex-col gap-2.5 mt-5`}
     >
       <div className="flex flex-col items-center gap-3 lg:flex-row">
         <div className="w-full h-14 flex relative bg-[image:var(--tier-image)] lg:w-[130px] lg:h-[130px]">

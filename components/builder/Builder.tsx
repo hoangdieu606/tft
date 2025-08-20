@@ -24,6 +24,7 @@ import Image from "next/image";
 import findIndex from "lodash/findIndex";
 import SelectedAugs from "./SelectedAugs";
 import BuilderTabs from "./BuilderTabs";
+import BuilderGuide from "./BuilderGuide";
 import {
   copyToClipboard,
   teamCode,
@@ -127,7 +128,7 @@ export default function Builder({
     stars?: number;
   } | null>(null);
   const [activeItem, setActiveItem] = useState<string | null>(null);
-  const [filterCost, setFilterCost] = useState("1 cost");
+  const [filterCost, setFilterCost] = useState("1 🪙");
   const [filterTypeItem, setFilterTypeItem] = useState("craftables");
   const [filterTierAugment, setFilterTierAugment] = useState("silver");
 
@@ -509,13 +510,7 @@ export default function Builder({
               isBuilder={true}
             />
           ) : (
-            <div className="text-xs flex flex-col min-h-14 p-2 border-2 border-green-900 rounded-sm justify-center lg:gap-4 min-w-[182px]">
-              <h1>Tool xây dựng đội hình DTCL siêu tốc</h1>
-              <p>
-                Dễ dàng kéo thả unit, item, augment và Copy TeamCode dán vào
-                game.
-              </p>
-            </div>
+            <BuilderGuide />
           )}
           <BuilderChessboard
             finalComps={finalComps}

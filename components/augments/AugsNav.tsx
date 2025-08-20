@@ -1,0 +1,38 @@
+"use client";
+
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { useTranslations } from "next-intl";
+
+const TYPES = ["silver", "gold", "prism"];
+
+export default function AugsNav() {
+  const pathname = usePathname();
+  const t = useTranslations("augments");
+
+  return (
+    <nav className="p-1 flex gap-1 bg-slate-950 rounded-2xl">
+      {TYPES.map((x) => {
+        const href = `/augments/${x}`;
+        const active = pathname?.includes(`/augments/${x}`);
+
+        const label = t?.(`type.${x}`) ?? `Tier ${x}`;
+
+        return (
+          <Link
+            key={x}
+            href={href}
+            className={[
+              "px-3 py-2 md:px-4 md:py-2 rounded-2xl text-sm font-semibold shadow-sm whitespace-nowrap",
+              active
+                ? "text-white bg-slate-700"
+                : "text-gray-300 hover:bg-slate-700",
+            ].join(" ")}
+          >
+            {label}
+          </Link>
+        );
+      })}
+    </nav>
+  );
+}

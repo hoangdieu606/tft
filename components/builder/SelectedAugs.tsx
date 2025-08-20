@@ -4,6 +4,7 @@ import clsx from "clsx";
 import Image from "next/image";
 import IconTooltip from "../IconTooltip";
 import AugmentCard from "../augments/AugmentCard";
+import { useTranslations } from "next-intl";
 
 interface SelectedAugsProps {
   selectedAugments: Augment[];
@@ -11,6 +12,7 @@ interface SelectedAugsProps {
 
 function SelectedAugs({ selectedAugments }: SelectedAugsProps) {
   const selectedAugsLen = selectedAugments.length;
+  const t = useTranslations("builder.guide");
   return (
     <div
       className={clsx(
@@ -36,24 +38,17 @@ function SelectedAugs({ selectedAugments }: SelectedAugsProps) {
         ))
       ) : (
         <div className="text-xs flex flex-col gap-4 justify-center max-w-[182px]">
-          <h2>Hướng dẫn các tính năng chính</h2>
-          <p>1. Kéo thả hoặc click để đặt tướng hoặc item lên bàn cờ.</p>
-          <p>
-            2. Kéo thả ra ngoài bàn cờ, click right hoặc nhấn giữ để xoá tướng
-            khỏi bàn cờ.
-          </p>
-          <p>3. Kéo thả để hoán đổi tướng, trang bị cho nhau.</p>
-          <p>
-            4. Click Clear để xoá bàn cờ, Copy Link hoặc Copy Team Code để dán
-            vào game.
-          </p>
-          <p>
-            5. Click vào các Tab Champions, Items, Augments để chọn tướng, trang
-            bị hoặc lõi nâng cấp.
-          </p>
+          <h2>{t("p1")}</h2>
+          <p>{t("p2")}</p>
+          <p>{t("p3")}</p>
+          <p>{t("p4")}</p>
+          <p>{t("p5")}</p>
+          <p>{t("p6")}</p>
         </div>
       )}
-      <div className="hidden md:flex absolute left-1/2 -translate-x-1/2 bottom-1 bg-gradient-to-r from-blue-500 to-purple-500 text-transparent bg-clip-text font-black">tftguide.org</div>
+      <div className="hidden md:flex absolute left-1/2 -translate-x-1/2 bottom-1 bg-gradient-to-r from-blue-500 to-purple-500 text-transparent bg-clip-text font-black">
+        tftguide.org
+      </div>
     </div>
   );
 }

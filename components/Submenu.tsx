@@ -3,35 +3,35 @@
 import { useState } from "react";
 import { Bars3Icon } from "@heroicons/react/24/solid";
 import { NavLink } from "./NavLink";
+import { useTranslations } from "next-intl";
 
-const Submenu = ({ setNumber }: { setNumber: number }) => {
+const Submenu = () => {
+  const t = useTranslations("Nav.subMenu");
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const submenuLinks = [
     {
       group: "Tierlist",
       items: [
-        { href: "/tierlist", text: "Tierlist" },
-        { href: "/tierlist-augments", text: "Tierlist Augments" },
-        { href: "/tierlist-items", text: "Tierlist Items" },
+        { href: "/tierlist", text: t("tierComp") },
+        { href: "/tierlist-augments/silver", text: t("tierAugments") },
+        { href: "/tierlist-items/craftables", text: t("tierItems") },
       ],
     },
     {
       group: "Champions",
       items: [
-        { href: "/champions", text: `SET ${setNumber}` },
-        { href: "/champions", text: "Tướng" },
-        { href: "/traits", text: "Tộc hệ" },
-        { href: "/items", text: "Trang bị" },
-        { href: "/augments", text: "Lõi" },
+        { href: "/champions/cost/1", text: t("champions") },
+        { href: "/traits/origin", text: t("traits") },
+        { href: "/items/craftables", text: t("items") },
+        { href: "/augments/silver", text: t("augments") },
       ],
     },
     {
       group: "Khác",
       items: [
-        { href: "/leaderboard", text: "Leaderboards Beta" },
-        { href: "/patch-notes", text: "Bản cập nhật mới nhất" },
-        // { href: "/cay-thue-tft", text: "Cày thuê TFT uy tín" },
-
+        { href: "/builder", icon: "wrench", text: t("builder") },
+        { href: "/leaderboard", text: t("leaderboard") },
+        { href: "/patch-notes", text: t("patchNotes") },
       ],
     },
   ];

@@ -5,6 +5,8 @@ import AugmentCard from "../augments/AugmentCard";
 import Image from "next/image";
 import FilterAugmentButtons from "./FilterAugmentButtons";
 import AugmentList from "./AugmentList";
+import { useTranslations } from "next-intl";
+
 
 interface BuilderAugmentsProps {
   selectedAugments: Augment[];
@@ -24,13 +26,14 @@ export default function BuilderAugments({
   onActionButton,
 }: BuilderAugmentsProps) {
   const selectedAugsLen = selectedAugments.length;
+  const t = useTranslations("builder.augments");
 
   return (
     <div className="fixed inset-0 top-12 max-w-5xl m-auto z-30 p-2 md:p-4 bg-gray-800">
       <div className="flex flex-col gap-4">
         <div className="flex justify-between">
           <h3 className="text-lg font-bold">
-            <span className="mr-1">Select Augments</span>
+            <span className="mr-1">{t("SelectAugments")}</span>
             <span className="text-green-600">{selectedAugsLen}</span>
             <span className={clsx(selectedAugsLen === 8 && "text-green-600")}>
               -8

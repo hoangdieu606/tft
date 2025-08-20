@@ -1,4 +1,5 @@
 type Tab = "champions" | "items" | "augments";
+import { useTranslations } from "next-intl";
 
 interface BuilderTabsProps {
   activeTab: Tab;
@@ -6,15 +7,16 @@ interface BuilderTabsProps {
 }
 
 const tabs: { id: Tab; label: string }[] = [
-  { id: "champions", label: "Champions" },
-  { id: "items", label: "Items" },
-  { id: "augments", label: "Augments" },
+  { id: "champions", label: "champions" },
+  { id: "items", label: "items" },
+  { id: "augments", label: "augments" },
 ];
 
 export default function BuilderTabs({
   activeTab,
   onTabChange,
 }: BuilderTabsProps) {
+  const t = useTranslations("builder.tabs");
   return (
     <div className="flex w-full border-b border-gray-700">
       {tabs.map((tab) => (
@@ -27,7 +29,7 @@ export default function BuilderTabs({
           }`}
           onClick={() => onTabChange(tab.id)}
         >
-          {tab.label}
+          {t(tab.label)}
         </button>
       ))}
     </div>

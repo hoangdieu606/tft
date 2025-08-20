@@ -9,6 +9,8 @@ import TeamCode from "./TeamCode";
 import Anomalied from "./Anomalied";
 import { Champion, Item, Augment, Trait, Guide } from "@/lib/types";
 import AdBanner from "../AdBanner";
+import { getTranslations } from "next-intl/server";
+
 
 interface CompPostProps {
   selectedGuide: Guide;
@@ -22,7 +24,7 @@ interface CompPostProps {
   powerupChampions?: any;
   championsIdMap?: Record<string, Champion>;
 }
-export default function CompPost({
+export default async function CompPost({
   selectedGuide,
   championsMap,
   traitsMap,
@@ -47,6 +49,10 @@ export default function CompPost({
   const finalFilter = finalComp.filter(
     (obj) => championsMap[obj.apiName].hexIndex
   );
+
+  const t = await getTranslations("tierlist.metaTitle");
+
+
   return (
     <div className="w-full mx-[auto] overflow-hidden relative">
       <CompHead
@@ -57,9 +63,10 @@ export default function CompPost({
         augmentsMap={augmentsMap}
         setNumber={setNumber}
         currentSet={currentSet}
+        translate = {t}
       />
       <div className="flex flex-col border-t-2 border-t-green-900 md:border-2 md:border-green-900 pt-6 pb-10 gap-4 -mt-[2px]">
-        <h2 className="uppercase text-center">Đội hình hoàn thiện</h2>
+        <h2 className="uppercase text-center">{t("h5")}</h2>
         <div className="flex flex-wrap justify-center items-center gap-6">
           {finalFilter.map((obj, index) => (
             <HexagonIcons
@@ -78,7 +85,7 @@ export default function CompPost({
       </div>
       {/* 2 */}
       <div className="flex flex-col border-t-2 border-t-green-900 md:border-2 md:border-green-900 pt-6 pb-10 gap-4 -mt-[2px]">
-        <h2 className="uppercase text-center">Đội hình đầu trận</h2>
+        <h2 className="uppercase text-center">{t("h6")}</h2>
         <div className="flex flex-wrap justify-center items-center gap-4">
           {earlyComp.map((obj, index) => (
             <HexagonIcons
@@ -96,7 +103,7 @@ export default function CompPost({
       </div>
       {/* 3 */}
       <div className="flex flex-col border-t-2 border-t-green-900 md:border-2 md:border-green-900 py-6 gap-8 -mt-[2px]">
-        <h2 className="uppercase text-center">Ưu tiên trang bị</h2>
+        <h2 className="uppercase text-center">{t("h7")}</h2>
         <div className="flex flex-wrap justify-center items-center gap-4">
           {carousel.map((obj, index) => (
             <IconTooltip
@@ -120,7 +127,7 @@ export default function CompPost({
       {/* Dị thường */}
       {anomaliedChampions.length > 0 && powerups && championsIdMap && (
         <div className="flex flex-col border-t-2 border-t-green-900 md:border-2 md:border-green-900 pt-6 pb-10 gap-4 -mt-[2px]">
-          <h2 className="uppercase text-center">THỨC TỈNH</h2>
+          <h2 className="uppercase text-center">{t("h8")}</h2>
           <div className="flex flex-wrap justify-center items-center gap-6">
             {anomaliedChampions.map((anomolied, index) => (
               <Anomalied
@@ -144,7 +151,7 @@ export default function CompPost({
       {/* 4 */}
       {altBuilds?.length > 0 && (
         <div className="flex flex-col border-t-2 border-t-green-900 md:border-2 md:border-green-900 pt-6 pb-10 gap-4 -mt-[2px]">
-          <h2 className="uppercase text-center">Tạo tác nếu có</h2>
+          <h2 className="uppercase text-center">{t("h9")}</h2>
           <div className="flex flex-wrap justify-center items-center gap-4">
             {altBuilds.map((obj, index) => (
               <HexagonIcons
@@ -163,7 +170,7 @@ export default function CompPost({
       )}
       {/* Đặt component HexagonIcons vào Chess Board ở đây*/}
       <div className="flex flex-col border-t-2 border-t-green-900 md:border-2 md:border-green-900 pb-8 gap-8 pt-6 md:pt-8 -mt-[2px] relative">
-        <h2 className="uppercase text-center">Ví dụ về xếp đội hình</h2>
+        <h2 className="uppercase text-center">{t("h10")}</h2>
         <TeamCode
           finalComp={finalComp}
           championsMap={championsMap}
@@ -206,7 +213,7 @@ export default function CompPost({
 
       {/* 6 */}
       <div className="flex flex-col border-t-2 border-t-green-900 md:border-2 md:border-green-900 py-8 gap-8 -mt-[2px]">
-        <h2 className="uppercase text-center">Tips các giai đoạn</h2>
+        <h2 className="uppercase text-center">{t("h11")}</h2>
         <div className="flex flex-col md:flex-row md:px-8 gap-4">
           {tips.map((obj, index) => (
             <div

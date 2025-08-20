@@ -1,0 +1,198 @@
+{
+  "HomePage": {
+    "title": "Teamfight Tactics - TFT Guide",
+    "description": "A collection of team compositions built by world champions like Dishoap, Title, and more, along with many tips to help you achieve a high rank in Teamfight Tactics.",
+    "card1": {
+      "title": "Comps Tier List",
+      "description": "The strongest meta compositions built by world champions."
+    },
+    "card2": {
+      "title": "Champions, Traits, Augments, and Items",
+      "description": "View details on champions, traits, augments, and items in the latest TFT patch."
+    },
+    "card3": {
+      "title": "And much more...",
+      "description": "Many more exciting features are coming soon."
+    }
+  },
+  "Footer": {
+    "donate": "If you find this website helpful and a cup of coffee won't make you any poorer, please consider making a donation to help maintain and grow the site. Thank you for supporting tftguide.org!"
+  },
+  "Nav": {
+    "set": "Set {set}",
+    "tierlist": "Tier List",
+    "language": "English",
+    "subMenu": {
+      "tierComp": "# Comps",
+      "tierItems": "# Items",
+      "tierAugments": "# Augments",
+      "champions": "Champions",
+      "traits": "Traits",
+      "items": "Items",
+      "augments": "Augments",
+      "builder": "Builder",
+      "leaderboard": "Leaderboard",
+      "patchNotes": "Patch Notes"
+    }
+  },
+  "common": {
+    "loading": "Loading...",
+    "error": "An error occurred"
+  },
+  "champions": {
+    "title": "{type}-Cost Champions in TFT Set {set} - {patch}",
+    "description": "List of {type}-Cost Champions in Teamfight Tactics Set {set} - Patch {patch} with detailed stats, abilities, and the latest traits!.",
+    "type": {
+      "1": "1 🪙",
+      "2": "2 🪙",
+      "3": "3 🪙",
+      "4": "4 🪙",
+      "5": "5 🪙",
+      "other": "Other"
+    }
+  },
+  "items": {
+    "title": "{type} Items in TFT Set {set} - {patch}",
+    "description": "List of {type} items in Teamfight Tactics ranked S-tier by world champions. Continuously updated with the latest Meta!",
+    "type": {
+      "craftables": "Craftable",
+      "radiants": "Radiant",
+      "ornns": "Ornn",
+      "emblems": "Emblems",
+      "other": "Other"
+    }
+  },
+  "traits": {
+    "title": "{type} in TFT Set {set} - {patch}",
+    "description": "Discover {type} in TFT Set {set} - Patch {patch} with detailed effects and the strongest team combinations. Continuously updated with the latest Meta!",
+    "type": {
+      "origin": "Origin",
+      "class": "Class"
+    }
+  },
+  "augments": {
+    "title": "{type} Augments in TFT Set {set} - {patch}",
+    "description": "List of {type} augments in TFT ranked S-tier by world champions. Updated with the current Meta!",
+    "type": {
+      "silver": "Silver",
+      "gold": "Gold",
+      "prism": "Prismatic"
+    }
+  },
+  "tierlist": {
+    "title": "TOP {type} Comps in TFT Set {set} - {patch}",
+    "description": "TOP strongest {type} S-tier comps in TFT, carefully selected by 2-time world champion Dishsoap and Challenger coach Frodan.",
+    "type": {
+      "all": "All",
+      "1-Cost-Reroll": "1🪙",
+      "2-Cost-Reroll": "2🪙",
+      "3-Cost-Reroll": "3🪙",
+      "4-Cost-Fast-8": "Fast 8",
+      "Fast-9": "Fast 9",
+      "Lose-Streak": "Lose Streak"
+    },
+    "rising": "Rising",
+    "falling": "Falling",
+    "metaTitle": {
+      "h1": "Playstyle",
+      "h2": "Best Augments",
+      "h3": "Augment Priority",
+      "h4": "Tips",
+      "h5": "Final Team",
+      "h6": "Early Game",
+      "h7": "Item Priority",
+      "h8": "POWERUP",
+      "h9": "Artifact Priority",
+      "h10": "Example Positioning",
+      "h11": "Stage-by-Stage Tips"
+    }
+  },
+  "tierlist-augments": {
+    "title": "TOP {type} Augments in TFT Set {set} - {patch}",
+    "description": "TOP strongest {type} Augments in TFT, ranked S-tier by world champions: Dishsoap, Frodan, and many other TOP Challenger players.",
+    "type": {
+      "silver": "Silver",
+      "gold": "Gold",
+      "prism": "Prismatic"
+    }
+  },
+  "tierlist-items": {
+    "title": "TOP {type} Items in TFT Set {set} - {patch}",
+    "description": "TOP strongest {type} Items in TFT, ranked S-tier by world champions: Dishsoap (2-time) and Frodan, along with many other TOP Challenger players.",
+    "type": {
+      "craftables": "Craftable",
+      "radiants": "Radiant",
+      "ornns": "Ornn",
+      "emblems": "Emblems",
+      "other": "Other"
+    }
+  },
+  "builder": {
+    "title": "Team Builder - Build Your TFT Comp for Set {set} - {patch}",
+    "description": "Build your TFT team easily: drag and drop units, choose augments, items. Super-fast TFT Team Builder for Set {set} - Patch {patch}, share your comp with a quick Team Code copy.",
+    "guide": {
+      "p1": "Main Features Guide",
+      "p2": "1. Drag and drop or click to place champions or items on the board.",
+      "p3": "2. Drag off the board, right-click, or long-press to remove a champion.",
+      "p4": "3. Drag and drop to swap champions or items.",
+      "p5": "4. Click Clear to clear the board, Copy Link or Copy Team Code to paste into the game.",
+      "p6": "5. Click the Champions, Items, or Augments tabs to select units, items, or augments."
+    },
+    "tabs": {
+      "champions": "Champions",
+      "items": "Items",
+      "augments": "Augments"
+    },
+    "items": {
+      "title": "Items",
+      "craftables": "Craftable",
+      "radiants": "Radiant",
+      "ornns": "Ornn Artifacts",
+      "emblems": "Emblems",
+      "other": "Other"
+    },
+    "augments": {
+      "title": "Augments",
+      "silver": "Silver",
+      "gold": "Gold",
+      "prism": "Prismatic",
+      "SelectAugments": "Selected Augments"
+    }
+  },
+  "patchNotes": {
+    "title": "List of TFT patch updates across all sets",
+    "description": "The latest TFT patches from each set.",
+    "set": "Set",
+    "newPatch": "Latest Patch",
+    "updateDate": "Update date",
+    "patchVersion": {
+      "title": "TFT Patch {patch} Update",
+      "titleLatest": "Latest TFT Patch {patch} Update",
+      "description": "The latest Teamfight Tactics update.",
+      "back": "← Back to patch list"
+    }
+  },
+  "leaderboard": {
+    "title": "Top Challenger Leaderboard",
+    "ranked": "Ranked",
+    "doubleUp": "Double Up",
+    "challenger": "Challenger",
+    "grandmaster": "Grandmaster",
+    "master": "Master"
+  },
+  "MenuSet": {
+    "champions": "Champions",
+    "traits": "Traits",
+    "items": "Items",
+    "augments": "Augments"
+  },
+  "MenuTierList": {
+    "tierlist": "# Comps",
+    "tierlist-items": "# Items",
+    "tierlist-augments": "# Augments"
+  },
+  "LocaleSwitcher": {
+    "label": "Change language",
+    "locale": "{locale, select, vi {Tiếng Việt} en {English} other {Unknown}}"
+  }
+}

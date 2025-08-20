@@ -127,3 +127,18 @@ export const decodeBuilderData = (
     return emptyState;
   }
 };
+
+// format Time theo locale vn, en, ja, kr
+export function formatTime(timestamp?: number, locale: string = "en") {
+  if (!timestamp) return "";
+  const date = new Date(timestamp);
+
+  return new Intl.DateTimeFormat(locale, {
+    year: "numeric",
+    month: "short",
+    day: "numeric",
+    hour: "2-digit",
+    minute: "2-digit",
+    hour12: false,
+  }).format(date);
+}

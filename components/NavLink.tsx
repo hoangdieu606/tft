@@ -38,7 +38,7 @@ export const NavLink = ({
 }: NavLinkProps) => {
   const [active, setActive] = useState(false)
   const pathname = usePathname();
-  const isActive = pathname === href;
+  const isActive = pathname.slice(3) === href || pathname.slice(3)+"/" === href;
   const Icon = icon ? iconMap[icon as keyof typeof iconMap] : null;
   return (
     <Link

@@ -1,4 +1,6 @@
 import clsx from "clsx";
+import { useTranslations } from "next-intl";
+
 
 function FilterItemButtons({
   filter,
@@ -7,8 +9,10 @@ function FilterItemButtons({
   filter: string;
   onFilterChange: (type: string) => void;
 }) {
+  const t = useTranslations("builder.items");
+  // const t = await getTranslations("builder.items");
   return (
-    <div className="flex gap-1 my-2">
+    <div className="flex gap-1 px-2 my-2">
       {["craftables", "radiants", "ornns", "emblems", "other"].map((label) => (
         <button
           key={label}
@@ -18,7 +22,7 @@ function FilterItemButtons({
             filter === label && "bg-green-600 text-white shadow"
           )}
         >
-          {label}
+          {t(label)}
         </button>
       ))}
     </div>

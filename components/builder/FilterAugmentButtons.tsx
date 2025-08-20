@@ -1,4 +1,5 @@
 import clsx from "clsx";
+import { useTranslations } from "next-intl";
 
 function FilterAugmentButtons({
   filter,
@@ -7,6 +8,7 @@ function FilterAugmentButtons({
   filter: string;
   onFilterChange: (type: string) => void;
 }) {
+  const t = useTranslations("builder.augments");
   return (
     <div className="flex gap-1">
       {["silver", "gold", "prism"].map((label) => (
@@ -18,7 +20,7 @@ function FilterAugmentButtons({
             filter === label && "bg-green-600 text-white shadow"
           )}
         >
-          {label}
+          {t(label)}
         </button>
       ))}
     </div>

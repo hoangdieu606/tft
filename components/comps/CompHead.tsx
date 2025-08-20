@@ -17,6 +17,7 @@ interface CompHeadProps {
   augmentsMap: Record<string, Augment>;
   setNumber: number;
   currentSet: number;
+  translate: any;
 }
 export default function CompHead({
   guide,
@@ -26,6 +27,7 @@ export default function CompHead({
   augmentsMap,
   setNumber,
   currentSet,
+  translate,
 }: CompHeadProps) {
   const {
     mainChampion,
@@ -45,6 +47,8 @@ export default function CompHead({
   const nameItem = itemsMap[mainItem?.apiName]?.name;
   const iconAugment = augmentsMap[mainAugment?.apiName]?.icon;
   const nameAugment = augmentsMap[mainAugment?.apiName]?.name;
+
+  console.log(translate("h1"));
 
   return (
     <div
@@ -97,7 +101,7 @@ export default function CompHead({
           </div>
           <h1 className="uppercase text-lime-500">{parse(title)}</h1>
           <div className="uppercase text-xs leading-4 font-bold">
-            Phong Cách: {style}
+            {translate("h1")}: {style}
           </div>
           <CompHeadTraits
             finalComp={finalComp}
@@ -113,7 +117,7 @@ export default function CompHead({
       </div>
       <div className="flex flex-col gap-4 justify-center items-center font-semibold sm:w-1/2">
         <div className="flex flex-col gap-2 sm:gap-4 justify-center items-center sm:mt-6">
-          <h2 className="uppercase text-center">Những Lõi Mạnh</h2>
+          <h2 className="uppercase text-center">{translate("h2")}</h2>
           <div className="flex flex-wrap justify-center gap-3 sm:gap-5 sm:mt-2 w-[300px]">
             {augments.map(({ apiName }) => (
               <IconTooltip
@@ -131,7 +135,7 @@ export default function CompHead({
           </div>
         </div>
         <div className="flex flex-col gap-4">
-          <h2 className="uppercase text-center">Ưu tiên lõi</h2>
+          <h2 className="uppercase text-center">{translate("h3")}</h2>
           <div className="flex gap-2">
             {augmentTypes.map((value, index) => (
               <div
@@ -169,7 +173,7 @@ export default function CompHead({
         </div>
         <div className="p-7 border-2 border-green-900 rounded-4xl w-full relative mt-8 text-justify">
           <span className="absolute px-4 bg-green-500 -top-4 left-2/4 -translate-x-1/2 rounded-full text-black">
-            Mẹo
+            {translate("h4")}
           </span>
           <p>{parse(augmentsTip)}</p>
         </div>

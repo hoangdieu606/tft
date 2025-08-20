@@ -2,7 +2,7 @@ name: Update TFT Data
 
 on:
   schedule:
-    - cron: "01 0,2,4,6,8,10,12,14,16,18,20,22 * * *" # Runs at 00:01, 04:01, 08:01, 12:01, 16:01 and 20:01. UTC mỗi ngày
+    - cron: "01 0,2,4,6,8,10,12,14,16,18,20,22 * * *" # Chạy vào phút 01 mỗi 2 giờ.
   workflow_dispatch:
 
 permissions:
@@ -12,110 +12,86 @@ jobs:
   update-data:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v3
+      - uses: actions/checkout@v4
         with:
           fetch-depth: 0
 
       - name: Fetch Data from Worker
         run: |
-          mkdir -p public/data/auto public/data/patch-notes
+          # Tạo các thư mục mới
+          mkdir -p data/vi data/en
 
-          # Lấy danh sách key từ TFT_DATA
-          echo "Fetching list of keys from TFT_DATA..."
-          TFT_DATA_FILES=$(curl -X GET "https://patch-notes.hoquocdieu.workers.dev/list?namespace=TFT_DATA" | jq -r '.[]')
+          # Lấy danh sách key từ DATA_VI (dữ liệu tiếng Việt)
+          echo "Fetching list of keys from DATA_VI..."
+          DATA_VI_FILES=$(curl -s -X GET "https://patch-notes.hoquocdieu.workers.dev/list?namespace=DATA_VI" | jq -r '.[]')
 
-          # Tải từng file từ TFT_DATA
-          for filename in $TFT_DATA_FILES; do
-            echo "Attempting to download $filename from TFT_DATA..."
-            curl -X GET "https://patch-notes.hoquocdieu.workers.dev/file?namespace=TFT_DATA&file=$filename" -o "public/data/auto/$filename" || echo "File $filename not found in TFT_DATA, skipping..."
+          # Tải từng file từ DATA_VI
+          for filename in $DATA_VI_FILES; do
+            echo "Attempting to download $filename from DATA_VI..."
+            curl -s -X GET "https://patch-notes.hoquocdieu.workers.dev/file?namespace=DATA_VI&file=$filename" -o "data/vi/$filename" || echo "File $filename not found in DATA_VI, skipping..."
           done
 
-          # Lấy danh sách key từ PATCH_NOTES
-          echo "Fetching list of keys from PATCH_NOTES..."
-          PATCH_NOTES_FILES=$(curl -X GET "https://patch-notes.hoquocdieu.workers.dev/list?namespace=PATCH_NOTES" | jq -r '.[]')
+          # Lấy danh sách key từ DATA_EN (dữ liệu tiếng Anh)
+          echo "Fetching list of keys from DATA_EN..."
+          DATA_EN_FILES=$(curl -s -X GET "https://patch-notes.hoquocdieu.workers.dev/list?namespace=DATA_EN" | jq -r '.[]')
 
-          # Tải từng file từ PATCH_NOTES
-          for filename in $PATCH_NOTES_FILES; do
-            echo "Attempting to download $filename from PATCH_NOTES..."
-            curl -X GET "https://patch-notes.hoquocdieu.workers.dev/file?namespace=PATCH_NOTES&file=$filename" -o "public/data/patch-notes/$filename" || echo "File $filename not found in PATCH_NOTES, skipping..."
+          # Tải từng file từ DATA_EN
+          for filename in $DATA_EN_FILES; do
+            echo "Attempting to download $filename from DATA_EN..."
+            curl -s -X GET "https://patch-notes.hoquocdieu.workers.dev/file?namespace=DATA_EN&file=$filename" -o "data/en/$filename" || echo "File $filename not found in DATA_EN, skipping..."
           done
 
       - name: Validate JSON Files
         run: |
-          # Validate file trong public/data/auto
-          for file in public/data/auto/*.json; do
-            if [ -f "$file" ]; then
-              if [ ! -s "$file" ]; then
-                echo "File $file is empty, removing..."
-                rm "$file"
-                continue
+          # Hàm để kiểm tra file JSON
+          validate_json() {
+            local dir=$1
+            echo "Validating JSON files in $dir..."
+            for file in "$dir"/*.json; do
+              if [ -f "$file" ]; then
+                if [ ! -s "$file" ]; then
+                  echo "File $file is empty, removing..."
+                  rm "$file"
+                  continue
+                fi
+                if ! jq . "$file" > /dev/null 2>&1; then
+                  echo "Invalid JSON in $file, removing..."
+                  rm "$file"
+                  continue
+                fi
+                if jq -e '.error' "$file" > /dev/null 2>&1; then
+                  echo "File $file contains an error, removing..."
+                  rm "$file"
+                else
+                  echo "Validated $file"
+                fi
               fi
-              jq . "$file" > /dev/null || { echo "Invalid JSON in $file, removing..."; rm "$file"; continue; }
-              if jq -e '.error' "$file" > /dev/null; then
-                echo "File $file contains an error, removing..."
-                rm "$file"
-              else
-                echo "Validated $file"
-              fi
-            fi
-          done
+            done
+          }
 
-          # Validate file trong public/data/patch-notes
-          for file in public/data/patch-notes/*.json; do
-            if [ -f "$file" ]; then
-              if [ ! -s "$file" ]; then
-                echo "File $file is empty, removing..."
-                rm "$file"
-                continue
-              fi
-              jq . "$file" > /dev/null || { echo "Invalid JSON in $file, removing..."; rm "$file"; continue; }
-              if jq -e '.error' "$file" > /dev/null; then
-                echo "File $file contains an error, removing..."
-                rm "$file"
-              else
-                echo "Validated $file"
-              fi
-            fi
-          done
+          # Kiểm tra các thư mục
+          validate_json "data/vi"
+          validate_json "data/en"
 
       - name: Commit Changes
         run: |
           git config --global user.name "GitHub Action"
           git config --global user.email "action@github.com"
 
-          if [ -n "$(git status --porcelain)" ]; then
-            echo "Unstaged changes detected, stashing them..."
-            git add .
-            git stash
-          fi
+          # Pull các thay đổi mới nhất từ remote để tránh xung đột
+          git pull origin main --rebase
 
-          git pull origin main --rebase || { echo "Pull failed"; exit 1; }
+          # Thêm tất cả các thay đổi, bao gồm cả file mới, file đã sửa đổi và file đã xóa
+          git add -A data/
 
-          if git stash list | grep -q "stash"; then
-            echo "Applying stashed changes..."
-            git stash pop || { echo "Stash pop failed, resolving conflicts may be needed"; exit 1; }
-          fi
-
-          echo "Git status before staging:"
-          git status
-
-          echo "Staging all changes, including deletions..."
-          git add -A
-
-          echo "Git status after staging:"
-          git status
-
+          # Kiểm tra xem có thay đổi nào để commit không
           if git diff --staged --quiet; then
             echo "No changes to commit"
             exit 0
           fi
 
           echo "Committing changes..."
-          git commit -m "Update TFT data and patch notes on $(date +'%Y-%m-%d')"
+          git commit -m "Update TFT data and patch notes on $(date +'%Y-%m-%d %H:%M:%S UTC')"
           git push
-
-          echo "Files in public/data after commit:"
-          ls -l public/data/auto/
-          ls -l public/data/patch-notes/
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

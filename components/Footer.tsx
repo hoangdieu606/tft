@@ -5,27 +5,24 @@ export default function Footer() {
   return (
     <footer className="mt-5 p-4 text-sm text-gray-400 text-justify shrink-0 flex flex-col gap-3">
       <p>
-        TFTguide không được Riot Games xác nhận và không phản ánh quan điểm hay
-        ý kiến của Riot Games hoặc bất kỳ cá nhân/tổ chức nào tham gia vào việc
-        phát triển, sản xuất hoặc quản lý League of Legends. League of Legends
-        và Riot Games là thương hiệu hoặc nhãn hiệu đã đăng ký của © Riot Games,
-        Inc.
+        TFTguide.org was created under Riot Games "Legal Jibber Jabber" policy
+        using assets owned by Riot Games. Riot Games does not endorse or sponsor
+        this project.
       </p>
       <div className="flex gap-4">
         <Link
           prefetch={false}
           className="hover:underline hover:text-blue-500"
           href="/about/privacy"
-          title="Chính sách bảo mật"
         >
           Privacy Policy
         </Link>
         <Link
           prefetch={false}
-          href="https://www.tiktok.com/@hocvientft"
+          href="https://www.tiktok.com/@tftguideorg"
           target="_blank"
           className="flex gap-2 hover:underline hover:text-blue-500"
-          title="Kết nối với TFTguide trên TikTok"
+          title="TFTguide on TikTok"
         >
           <span>Tiktok:</span>
           <Image

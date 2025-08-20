@@ -1,0 +1,199 @@
+{
+  "HomePage": {
+    "title": "Đấu trường chân lý - TFT Guide",
+    "description": "Nơi đây là Tổng hợp những đội hình được build bởi các nhà vô địch thế giới như Dishoap, Title,... cùng với nhiều mẹo chơi giúp bạn đạt được thứ hạng cao trong game Đấu Trường Chân Lý.",
+    "card1": {
+      "title": "TierList Đội Hình",
+      "description": "Những đội hình mạnh nhất meta được build bởi các nhà vô địch thế giới."
+    },
+    "card2": {
+      "title": "Tướng, Tộc Hệ, Nâng Cấp và Trang Bị",
+      "description": "Xem chi tiết tướng, tộc hệ, nâng cấp, trang bị trong bản TFT mới nhất."
+    },
+    "card3": {
+      "title": "Và còn nhiều thứ khác...",
+      "description": "Và còn nhiều tính năng vô cùng hấp dẫn sắp ra mắt."
+    }
+  },
+  "Footer": {
+    "donate": "Nếu thấy website để lại cho bạn thông tin hữu ích và một ly coffee mà không làm bạn nghèo đi thì hãy donate để duy trì và phát triển website. Cảm ơn bạn đã đồng hành cùng tftguide.org!"
+  },
+
+  "Nav": {
+    "set": "Mùa {set}",
+    "tierlist": "Tierlist",
+    "language": "Tiếng Việt",
+    "subMenu": {
+      "tierComp": "# Đội Hình",
+      "tierItems": "# Trang Bị",
+      "tierAugments": "# Nâng Cấp",
+      "champions": "Tướng",
+      "traits": "Đặc Điểm",
+      "items": "Trang Bị",
+      "augments": "Nâng Cấp",
+      "builder": "Xây đội",
+      "leaderboard": "Bảng Xếp Hạng",
+      "patchNotes": "Bản cập nhật"
+    }
+  },
+  "common": {
+    "loading": "Đang tải...",
+    "error": "Có lỗi xảy ra"
+  },
+  "champions": {
+    "title": "Tướng {type} Vàng trong ĐTCL Mùa {set} - {patch}",
+    "description": "Danh sách tướng {type} Vàng trong Đấu Trường Chân Lý Mùa {set} - Patch {patch} với thông tin chi tiết về chỉ số, kỹ năng, tộc hệ mới nhất!.",
+    "type": {
+      "1": "1 🪙",
+      "2": "2 🪙",
+      "3": "3 🪙",
+      "4": "4 🪙",
+      "5": "5 🪙",
+      "other": "Khác"
+    }
+  },
+  "items": {
+    "title": "Trang bị {type} trong ĐTCL Mùa {set} - {patch}",
+    "description": "Danh sách trang bị {type} trong Đấu Trường Chân Lý được xếp theo tier S bởi các nhà vô địch thế giới. Cập nhật liên tục theo Meta mới nhất!",
+    "type": {
+      "craftables": "Thường",
+      "radiants": "Ánh Sáng",
+      "ornns": "Tạo Tác",
+      "emblems": "Ấn",
+      "other": "Khác"
+    }
+  },
+  "traits": {
+    "title": "{type} ĐTCL Mùa {set} - {patch}",
+    "description": "Khám phá {type} DTCL - TFT Mùa {set} - Patch {patch} với hiệu ứng chi tiết, cách kết hợp đội hình mạnh nhất. Cập nhật liên tục theo Meta mới nhất!",
+    "type": {
+      "origin": "Tộc",
+      "class": "Hệ"
+    }
+  },
+  "augments": {
+    "title": "Nâng Cấp {type} ĐTCL Mùa {set} - {patch}",
+    "description": "Danh sách lõi {type} ĐTCL - TFT được xếp theo tier S bởi các nhà vô địch thế giới. Cập nhật mới nhất theo Meta hiện tại!",
+    "type": {
+      "silver": "Bạc",
+      "gold": "Vàng",
+      "prism": "Kim Cương"
+    }
+  },
+  "tierlist": {
+    "title": "TOP Đội Hình {type} ĐTCL Mùa {set} - {patch}",
+    "description": "TOP đội hình {type} mạnh nhất ĐTCL - TFT tier S, được tuyển chọn kỹ lưỡng bởi nhà vô địch thế giới 2 lần Dishsoap và HLV Thách Đấu Frodan.",
+    "type": {
+      "all": "",
+      "1-Cost-Reroll": "1🪙",
+      "2-Cost-Reroll": "2🪙",
+      "3-Cost-Reroll": "3🪙",
+      "4-Cost-Fast-8": "Fast 8",
+      "Fast-9": "Fast 9",
+      "Lose-Streak": "Chuỗi Thua"
+    },
+    "rising": "Lên Hạng",
+    "falling": "Xuống Hạng",
+    "metaTitle": {
+      "h1": "Phong Cách",
+      "h2": "Những Lõi Mạnh",
+      "h3": "Ưu tiên lõi",
+      "h4": "Mẹo",
+      "h5": "Đội hình hoàn thiện",
+      "h6": "Đội hình đầu trận",
+      "h7": "Ưu tiên trang bị",
+      "h8": "THỨC TỈNH",
+      "h9": "Tạo tác nếu có",
+      "h10": "Ví dụ về xếp đội hình",
+      "h11": "Tips các giai đoạn"
+    }
+  },
+  "tierlist-augments": {
+    "title": "TOP Nâng Cấp {type} ĐTCL Mùa {set} - {patch}",
+    "description": "TOP Nâng Cấp {type} mạnh nhất TFT, được xếp theo tier S bởi nhà vô địch thế giới: Dishsoap, Frodan và nhiều TOP Thách Đấu TFT khác.",
+    "type": {
+      "silver": "Bạc",
+      "gold": "Vàng",
+      "prism": "Kim Cương"
+    }
+  },
+  "tierlist-items": {
+    "title": "TOP Trang Bị {type} ĐTCL Mùa {set} - {patch}",
+    "description": "TOP Trang Bị {type} mạnh nhất TFT, được xếp theo tier S bởi nhà vô địch thế giới: Dishsoap(2 lần) và Frodan cùng nhiều TOP Thách Đấu khác.",
+    "type": {
+      "craftables": "Thường",
+      "radiants": "Ánh Sáng",
+      "ornns": "Tạo Tác",
+      "emblems": "Ấn",
+      "other": "Khác"
+    }
+  },
+  "builder": {
+    "title": "Team Builder - Xây dựng đội hình TFT Set {set} - {patch}",
+    "description": "Xây đội hình TFT dễ dàng: kéo thả unit, chọn augments, item. TFT Team Builder Siêu Tốc Set {set} - Patch {patch}, chia sẻ đội hình copy Team Code nhanh.",
+    "guide": {
+      "p1": "Hướng dẫn các tính năng chính",
+      "p2": "1. Kéo thả hoặc click để đặt tướng hoặc item lên bàn cờ.",
+      "p3": "2. Kéo thả ra ngoài bàn cờ, click right hoặc nhấn giữ để xoá tướng khỏi bàn cờ.",
+      "p4": "3. Kéo thả để hoán đổi tướng, trang bị cho nhau.",
+      "p5": "4. Click Clear để xoá bàn cờ, Copy Link hoặc Copy Team Code để dán vào game.",
+      "p6": "5. Click vào các Tab Champions, Items, Augments để chọn tướng, trang bị hoặc lõi nâng cấp."
+    },
+    "tabs": {
+      "champions": "Tướng",
+      "items": "Trang Bị",
+      "augments": "Nâng Cấp"
+    },
+    "items": {
+      "title": "Trang Bị",
+      "craftables": "Thường",
+      "radiants": "Ánh Sáng",
+      "ornns": "Tạo Tác",
+      "emblems": "Ấn",
+      "other": "Khác"
+    },
+    "augments": {
+      "title": "Nâng Cấp",
+      "silver": "Bạc",
+      "gold": "Vàng",
+      "prism": "Kim Cương",
+      "SelectAugments": "Nâng Cấp Đã Chọn"
+    }
+  },
+  "patchNotes": {
+    "title": "Danh sách các bản cập nhật DTCL các mùa",
+    "description": "Các bản cập nhật TFT mới nhất qua từng mùa.",
+    "set":"Mùa",
+    "newPatch": "Patch mới nhất",
+    "updateDate": "Ngày cập nhật",
+    "patchVersion": {
+      "title": "Bản cập nhật TFT Patch {patch}",
+      "titleLatest": "Bản cập nhật TFT mới nhất Patch {patch}",
+      "description":"Cập nhật Đấu Trường Chân Lý mới nhất.",
+      "back": "← Quay lại danh sách bản cập nhật"
+    }
+  },
+  "leaderboard": {
+    "title": "Bảng Xếp Hạng Top Thách Đấu",
+    "ranked": "Xếp Hạng",
+    "doubleUp": "Cặp Đôi",
+    "challenger": "Thách Đấu",
+    "grandmaster": "Đại Cao Thủ",
+    "master": "Cao Thủ"
+  },
+  "MenuSet": {
+    "champions": "Tướng",
+    "traits": "Đặc Điểm",
+    "items": "Trang Bị",
+    "augments": "Nâng Cấp"
+  },
+  "MenuTierList": {
+    "tierlist": "# Đội Hình",
+    "tierlist-items": "# Trang Bị",
+    "tierlist-augments": "# Nâng Cấp"
+  },
+  "LocaleSwitcher": {
+    "label": "Change language",
+    "locale": "{locale, select, vi {Tiếng Việt} en {English} other {Unknown}}"
+  }
+}
