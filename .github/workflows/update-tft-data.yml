@@ -78,6 +78,13 @@ jobs:
           git config --global user.name "GitHub Action"
           git config --global user.email "action@github.com"
 
+          # Nếu có thay đổi chưa staged → stash lại
+          if [ -n "$(git status --porcelain)" ]; then
+            echo "Unstaged changes detected, stashing them..."
+            git add data/
+            git stash
+          fi
+
           # Pull các thay đổi mới nhất từ remote để tránh xung đột
           git pull origin main --rebase
 
