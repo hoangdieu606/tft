@@ -81,15 +81,20 @@ jobs:
           # Nếu có thay đổi chưa staged → stash lại
           if [ -n "$(git status --porcelain)" ]; then
             echo "Unstaged changes detected, stashing them..."
-            git add data/
+            git add .
             git stash
           fi
 
           # Pull các thay đổi mới nhất từ remote để tránh xung đột
-          git pull origin main --rebase
+          git pull origin main --rebase || { echo "Pull failed"; exit 1; }
+
+          if git stash list | grep -q "stash"; then
+            echo "Applying stashed changes..."
+            git stash pop || { echo "Stash pop failed, resolving conflicts may be needed"; exit 1; }
+          fi
 
           # Thêm tất cả các thay đổi, bao gồm cả file mới, file đã sửa đổi và file đã xóa
-          git add -A data/
+          git add -A 
 
           # Kiểm tra xem có thay đổi nào để commit không
           if git diff --staged --quiet; then
@@ -100,5 +105,9 @@ jobs:
           echo "Committing changes..."
           git commit -m "Update TFT data and patch notes on $(date +'%Y-%m-%d %H:%M:%S UTC')"
           git push
+
+          echo "Files in /data after commit:"
+            ls -l data/vi/
+            ls -l data/en/
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
