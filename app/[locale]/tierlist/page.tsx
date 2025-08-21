@@ -6,11 +6,8 @@ import MenuTier from "@/components/MenuTier";
 import TierCompNav from "@/components/comps/TierCompNav";
 import TierSection from "@/components/comps/TierSection";
 import { getTranslations } from "next-intl/server";
-import { routing } from "@/i18n/routing";
 
-export function generateStaticParams() {
-  return routing.locales.map((locale) => ({ locale }));
-}
+export const dynamicParams = false;
 
 interface PageProps {
   params: Promise<{ locale: string }>;

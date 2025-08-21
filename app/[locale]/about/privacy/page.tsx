@@ -1,3 +1,5 @@
+export const dynamicParams = false;
+
 function AboutPrivacyPage() {
   return (
     <div className="min-h-screen py-12 px-4 sm:px-6 lg:px-8 text-base text-gray-300 leading-relaxed">

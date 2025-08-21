@@ -2,6 +2,8 @@ import HomeCard from "@/components/HomeCard";
 import SearchBar from "@/components/leaderboard/SearchBar";
 import { getTranslations } from "next-intl/server";
 
+export const dynamicParams = false;
+
 interface PageProps {
   params: Promise<{ locale: string }>;
 }
