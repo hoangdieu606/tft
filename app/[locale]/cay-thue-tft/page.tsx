@@ -1,6 +1,7 @@
 import { Metadata } from "next";
 import Image from "next/image";
 
+export const dynamicParams = false;
 export function generateStaticParams() {
   return [{}]; 
 }

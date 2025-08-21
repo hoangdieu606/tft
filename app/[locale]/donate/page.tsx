@@ -5,6 +5,7 @@ interface PageProps {
   params: Promise<{ locale: string }>;
 }
 
+export const dynamicParams = false;
 export function generateStaticParams() {
   return [{}]; 
 }

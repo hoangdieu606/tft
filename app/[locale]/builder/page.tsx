@@ -6,7 +6,7 @@ import { DataPageKeys } from "@/lib/dataFilter";
 import { Suspense } from "react";
 import { getChampions, getItems, getAugments, getTraits } from "@/lib/getData";
 
-
+export const dynamicParams = false;
 export function generateStaticParams() {
   return [{}]; 
 }

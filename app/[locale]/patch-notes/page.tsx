@@ -4,6 +4,7 @@ import { getPatchNotes } from "@/lib/getData";
 import { getTranslations } from "next-intl/server";
 import { formatTime } from "@/lib/tools";
 
+export const dynamicParams = false;
 export function generateStaticParams() {
   return [{}]; 
 }
