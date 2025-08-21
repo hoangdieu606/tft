@@ -1,14 +1,14 @@
 import HomeCard from "@/components/HomeCard";
 import SearchBar from "@/components/leaderboard/SearchBar";
 import { getTranslations } from "next-intl/server";
-import { routing } from "@/i18n/routing";
 
-export function generateStaticParams() {
-  return routing.locales.map((locale) => ({ locale }));
+interface PageProps {
+  params: Promise<{ locale: string }>;
 }
 
-export default async function Home() {
-  const t = await getTranslations("HomePage");
+export default async function Home({ params }: PageProps) {
+  const { locale } = await params;
+  const t = await getTranslations({ locale, namespace: "HomePage" });
   return (
     <>
       <h1 className="font-black text-xl mb-2">{t("title")}</h1>

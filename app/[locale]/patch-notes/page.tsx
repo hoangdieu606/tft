@@ -3,20 +3,17 @@ import clsx from "clsx";
 import { getPatchNotes } from "@/lib/getData";
 import { getTranslations } from "next-intl/server";
 import { formatTime } from "@/lib/tools";
-import { routing } from "@/i18n/routing";
 
-export function generateStaticParams() {
-  return routing.locales.map((locale) => ({ locale }));
-}
 
 interface PageProps {
   params: Promise<{ locale: string }>;
 }
 
 // SEO meta
-export async function generateMetadata() {
+export async function generateMetadata({ params }: PageProps) {
+  const { locale } = await params;
   try {
-    const t = await getTranslations("patchNotes");
+    const t = await getTranslations({locale, namespace: "patchNotes"});
     return {
       title: t("title"),
       description: t("description"),
@@ -54,7 +51,7 @@ export default async function PatchNotesPage({ params }: PageProps) {
   const patchNotes = await getPatchNotes(locale);
   const grouped = groupBySeason(patchNotes);
   const seasonOrder = Object.keys(grouped).sort((a, b) => b.localeCompare(a));
-  const t = await getTranslations("patchNotes");
+  const t = await getTranslations({locale, namespace: "patchNotes"});
 
   return (
     <div className="max-w-2xl mx-auto p-4">

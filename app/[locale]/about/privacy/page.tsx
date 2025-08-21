@@ -1,9 +1,3 @@
-import { routing } from "@/i18n/routing";
-
-export function generateStaticParams() {
-  return routing.locales.map((locale) => ({ locale }));
-}
-
 function AboutPrivacyPage() {
   return (
     <div className="min-h-screen py-12 px-4 sm:px-6 lg:px-8 text-base text-gray-300 leading-relaxed">

@@ -1,13 +1,13 @@
 import Image from "next/image";
 import { getTranslations } from "next-intl/server";
-import { routing } from "@/i18n/routing";
 
-export function generateStaticParams() {
-  return routing.locales.map((locale) => ({ locale }));
+interface PageProps {
+  params: Promise<{ locale: string }>;
 }
 
-export default async function DonatePage() {
-  const t = await getTranslations("Footer");
+export default async function DonatePage({ params }: PageProps) {
+  const { locale } = await params;
+  const t = await getTranslations({ locale, namespace: "Footer" });
   return (
     <div className="flex flex-col gap-10">
       <p>{t("donate")}</p>

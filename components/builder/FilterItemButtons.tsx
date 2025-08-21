@@ -10,7 +10,6 @@ function FilterItemButtons({
   onFilterChange: (type: string) => void;
 }) {
   const t = useTranslations("builder.items");
-  // const t = await getTranslations("builder.items");
   return (
     <div className="flex gap-1 px-2 my-2">
       {["craftables", "radiants", "ornns", "emblems", "other"].map((label) => (

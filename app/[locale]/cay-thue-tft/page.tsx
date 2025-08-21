@@ -1,12 +1,6 @@
 import { Metadata } from "next";
 import Image from "next/image";
 
-import { routing } from "@/i18n/routing";
-
-export function generateStaticParams() {
-  return routing.locales.map((locale) => ({ locale }));
-}
-
 export const metadata: Metadata = {
   title: "Cày thuê TFT - Dịch vụ leo rank Đấu Trường Chân Lý uy tín",
   description:
