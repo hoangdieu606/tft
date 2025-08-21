@@ -11,6 +11,7 @@ import { FinalComp, Champion, Carousel, Augment } from "@/lib/types";
 import { useRouter } from "next/navigation";
 import { copyToClipboard, teamCode } from "@/lib/tools";
 import Link from "next/link";
+import { useLocale } from "next-intl";
 
 interface CompHeadCoppyProps {
   finalComp: FinalComp[];
@@ -30,6 +31,7 @@ export default function CompHeadCoppy({
   currentSet,
 }: CompHeadCoppyProps) {
   const router = useRouter();
+  const locale = useLocale()
 
   // handleCopyTeamCode
   const handleCopyTeamCode = () => {
@@ -59,11 +61,11 @@ export default function CompHeadCoppy({
 
     // Điều hướng đến trang builder hoặc builder-revival
     if (setNumber === currentSet) {
-      router.push("/builder");
+      router.push(`/${locale}/builder`);
     } else if (setNumber + 1 === currentSet) {
-      router.push("/builder-finally");
+      router.push(`/${locale}/builder-finally`);
     } else {
-      router.push("/builder-revival");
+      router.push(`/${locale}/builder-revival`);
     }
   };
 
@@ -119,10 +121,10 @@ export default function CompHeadCoppy({
       <Link
         href={
           setNumber === currentSet
-            ? "/tierlist/style/all"
+            ? `/${locale}/tierlist/style/all`
             : setNumber + 1 === currentSet
-            ? "/tierlist-finally"
-            : "/tierlist-revival"
+            ? `/${locale}/tierlist-finally`
+            : `/${locale}/tierlist-revival`
         }
         className="bg-green-500 w-full px-4 py-[2px] rounded-full hover:bg-green-700 data-focus:bg-green-700 cursor-pointer"
       >

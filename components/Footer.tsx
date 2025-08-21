@@ -1,7 +1,9 @@
 import Link from "next/link";
 import Image from "next/image";
+import { getLocale } from "next-intl/server";
 
-export default function Footer() {
+export default async function Footer() {
+  const locale = await getLocale()
   return (
     <footer className="mt-5 p-4 text-sm text-gray-400 text-justify shrink-0 flex flex-col gap-3">
       <p>
@@ -13,7 +15,7 @@ export default function Footer() {
         <Link
           prefetch={false}
           className="hover:underline hover:text-blue-500"
-          href="/about/privacy"
+          href={`/${locale}/about/privacy`}
         >
           Privacy Policy
         </Link>
@@ -36,7 +38,7 @@ export default function Footer() {
         <Link
           prefetch={false}
           className="hover:underline hover:text-blue-500"
-          href="/donate"
+          href={`/${locale}/donate`}
           title="Donate"
         >
           Donate

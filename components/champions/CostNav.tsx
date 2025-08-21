@@ -3,18 +3,20 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useTranslations } from "next-intl";
+import { useLocale } from "next-intl";
 
 const COSTS = ["1", "2", "3", "4", "5", "other"];
 
 export default function CostNav() {
   const pathname = usePathname();
   const t = useTranslations("champions");
+  const locale = useLocale()
 
   return (
     <nav className="p-1 flex gap-1 bg-slate-950 rounded-2xl">
       {COSTS.map((c) => {
-        const href = `/champions/cost/${c}`;
-        const active = pathname?.includes(`/champions/cost/${c}`);
+        const href = `/${locale}/champions/cost/${c}`;
+        const active = pathname?.includes(`/${locale}/champions/cost/${c}`);
 
         const label =
           c === "other"

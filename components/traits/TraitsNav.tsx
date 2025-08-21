@@ -3,18 +3,20 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useTranslations } from "next-intl";
+import { useLocale } from "next-intl";
 
 const TYPES = ["origin", "class"];
 
 export default function TraitsNav() {
   const pathname = usePathname();
   const t = useTranslations("traits");
+  const locale = useLocale()
 
   return (
     <nav className="p-1 flex gap-1 bg-slate-950 rounded-2xl">
       {TYPES.map((x) => {
-        const href = `/traits/${x}`;
-        const active = pathname?.includes(`/traits/${x}`);
+        const href = `/${locale}/traits/${x}`;
+        const active = pathname?.includes(`/${locale}/traits/${x}`);
 
         const label = t?.(`type.${x}`) ?? `Type ${x}`;
 

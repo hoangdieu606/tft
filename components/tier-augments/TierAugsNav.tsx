@@ -3,18 +3,20 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useTranslations } from "next-intl";
+import { useLocale } from "next-intl";
 
 const TYPES = ["silver", "gold", "prism"];
 
 export default function TierAugsNav() {
   const pathname = usePathname();
   const t = useTranslations("tierlist-augments");
+  const locale = useLocale()
 
   return (
     <nav className="p-1 flex gap-1 bg-slate-950 rounded-2xl">
       {TYPES.map((x) => {
-        const href = `/tierlist-augments/${x}`;
-        const active = pathname?.includes(`/tierlist-augments/${x}`);
+        const href = `/${locale}/tierlist-augments/${x}`;
+        const active = pathname?.includes(`/${locale}/tierlist-augments/${x}`);
 
         const label = t?.(`type.${x}`) ?? `Tier ${x}`;
 

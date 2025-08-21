@@ -10,6 +10,7 @@ import {
 } from "@heroicons/react/24/outline";
 import Tooltip from "@mui/material/Tooltip";
 import parse from "html-react-parser";
+import { getLocale } from "next-intl/server";
 
 interface TierItemProps {
   guide: Guide;
@@ -130,7 +131,7 @@ const SubItem = ({ iconSrc, name, isItem = false }: SubItemProps) => {
   );
 };
 
-export default function TierItem({
+export default async function TierItem({
   guide,
   championsMap,
   itemsMap,
@@ -154,10 +155,12 @@ export default function TierItem({
   const iconAugment = augmentsMap[mainAugment?.apiName]?.icon;
   const nameAugment = augmentsMap[mainAugment?.apiName]?.name;
 
+  const locale = await getLocale()
+
   return (
     <Link
       className={`champ-cost-${costChamp} w-[90px] hover:[filter:drop-shadow(0_0_10px_var(--border-color-cost))_drop-shadow(0_0_20px_var(--border-color-cost))] visited:text-purple-600 relative`}
-      href={`/${page}/${slug}`}
+      href={`/${locale}/${page}/${slug}`}
     >
       {tier === "X" && <TierBadge sticker={sticker} />}
       <Sticker sticker={sticker} />

@@ -5,33 +5,33 @@ import { Bars3Icon } from "@heroicons/react/24/solid";
 import { NavLink } from "./NavLink";
 import { useTranslations } from "next-intl";
 
-const Submenu = () => {
+const Submenu = ({locale}:any) => {
   const t = useTranslations("Nav.subMenu");
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const submenuLinks = [
     {
       group: "Tierlist",
       items: [
-        { href: "/tierlist/style/all", text: t("tierComp") },
-        { href: "/tierlist-augments/silver", text: t("tierAugments") },
-        { href: "/tierlist-items/craftables", text: t("tierItems") },
+        { href: `/${locale}/tierlist/style/all`, text: t("tierComp") },
+        { href: `/${locale}/tierlist-augments/silver`, text: t("tierAugments") },
+        { href: `/${locale}/tierlist-items/craftables`, text: t("tierItems") },
       ],
     },
     {
       group: "Champions",
       items: [
-        { href: "/champions/cost/1", text: t("champions") },
-        { href: "/traits/origin", text: t("traits") },
-        { href: "/items/craftables", text: t("items") },
-        { href: "/augments/silver", text: t("augments") },
+        { href: `/${locale}/champions/cost/1`, text: t("champions") },
+        { href: `/${locale}/traits/origin`, text: t("traits") },
+        { href: `/${locale}/items/craftables`, text: t("items") },
+        { href: `/${locale}/augments/silver`, text: t("augments") },
       ],
     },
     {
       group: "Khác",
       items: [
-        { href: "/builder", icon: "wrench", text: t("builder") },
-        { href: "/leaderboard", text: t("leaderboard") },
-        { href: "/patch-notes", text: t("patchNotes") },
+        { href: `/${locale}/builder`, icon: "wrench", text: t("builder") },
+        { href: `/${locale}/leaderboard`, text: t("leaderboard") },
+        { href: `/${locale}/patch-notes`, text: t("patchNotes") },
       ],
     },
   ];
