@@ -19,7 +19,7 @@ export default async function Home({ params }: PageProps) {
       </div>
       <div className="flex md:gap-8 gap-4 overflow-x-auto">
         <HomeCard
-          href="/tierlist"
+          href="/tierlist/style/all"
           image="/assets/images/hinh-nen-yone.jpg"
           alt="hình nền hinh-nen-yone"
           title={t("card1.title")}

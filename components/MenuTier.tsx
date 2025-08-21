@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import { useTranslations } from "next-intl";
 
 const MENU: Record<string, string> = {
-  tierlist: "/tierlist",
+  tierlist: "/tierlist/style/all",
   "tierlist-items": "/tierlist-items/craftables",
   "tierlist-augments": "/tierlist-augments/silver",
 };

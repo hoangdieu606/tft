@@ -6,15 +6,11 @@ import { DataPageKeys } from "@/lib/dataFilter";
 import { Suspense } from "react";
 import { getChampions, getItems, getAugments, getTraits } from "@/lib/getData";
 
-export const dynamicParams = false;
-export function generateStaticParams() {
-  return [{}]; 
-}
+export const runtime = "edge";
 
 interface PageProps {
   params: Promise<{ locale: string }>;
 }
-
 
 export async function generateMetadata({ params }: PageProps) {
   const { locale } = await params;

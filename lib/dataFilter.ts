@@ -6,7 +6,7 @@ const dataLinks = [
 ];
 
 const guideLinks = [
-  { text: "Tierlist", href: "/tierlist" },
+  { text: "Tierlist", href: "/tierlist/style/all" },
   { text: "Nâng Cấp", href: "/tierlist-augments" },
   { text: "Trang Bị", href: "/tierlist-items" },
 ];

@@ -1,7 +1,7 @@
 import { Metadata } from "next";
 import Image from "next/image";
 
-export const dynamic = 'force-static';
+ export const runtime = 'edge';
 
 export const metadata: Metadata = {
   title: "Cày thuê TFT - Dịch vụ leo rank Đấu Trường Chân Lý uy tín",

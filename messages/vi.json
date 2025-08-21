@@ -84,7 +84,7 @@
     "title": "TOP Đội Hình {type} ĐTCL Mùa {set} - {patch}",
     "description": "TOP đội hình {type} mạnh nhất ĐTCL - TFT tier S, được tuyển chọn kỹ lưỡng bởi nhà vô địch thế giới 2 lần Dishsoap và HLV Thách Đấu Frodan.",
     "type": {
-      "all": "",
+      "all": "All",
       "1-Cost-Reroll": "1🪙",
       "2-Cost-Reroll": "2🪙",
       "3-Cost-Reroll": "3🪙",

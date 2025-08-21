@@ -8,7 +8,7 @@ import LocaleSwitcher from "./Menu/LocaleSwitcher";
 const navLinks = [
   { href: "/", icon: "home", text: "Home" },
   { href: "/champions/cost/1", icon: "book", text: "SET", hideOnMobile: true },
-  { href: "/tierlist", icon: "fire", text: "TierList" },
+  { href: "/tierlist/style/all", icon: "fire", text: "TierList" },
 ];
 
 export default async function NavDynamic() {

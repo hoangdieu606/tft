@@ -1,4 +1,3 @@
-// app/tierlist/page.tsx
 import keyBy from "lodash/keyBy";
 import Title from "@/components/Title";
 import { getChampions, getItems, getAugments, getGuides } from "@/lib/getData";
@@ -8,6 +7,7 @@ import TierSection from "@/components/comps/TierSection";
 import { getTranslations } from "next-intl/server";
 
 const ALLOWED = [
+  "all",
   "1-Cost-Reroll",
   "2-Cost-Reroll",
   "3-Cost-Reroll",
@@ -16,7 +16,7 @@ const ALLOWED = [
   "Lose-Streak",
 ] as const;
 
-export const dynamicParams = false; 
+export const dynamicParams = false;
 
 interface PageProps {
   params: Promise<{ locale: string; style: string }>;
@@ -69,7 +69,10 @@ export default async function TierListPage({ params }: PageProps) {
 
   //   Lọc theo type
   const guides = (guidesData.guides || []).filter((x: any) => {
-    return x.style.replaceAll(" ","-") === style;
+    if ((style === "all")) {
+      return x;
+    }
+    return x.style.replaceAll(" ", "-") === style;
   });
 
   const championsMap = keyBy(dataChampions.data, "apiName");

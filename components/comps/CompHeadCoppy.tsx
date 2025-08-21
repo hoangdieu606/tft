@@ -119,7 +119,7 @@ export default function CompHeadCoppy({
       <Link
         href={
           setNumber === currentSet
-            ? "/tierlist"
+            ? "/tierlist/style/all"
             : setNumber + 1 === currentSet
             ? "/tierlist-finally"
             : "/tierlist-revival"

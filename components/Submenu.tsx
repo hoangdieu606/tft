@@ -12,7 +12,7 @@ const Submenu = () => {
     {
       group: "Tierlist",
       items: [
-        { href: "/tierlist", text: t("tierComp") },
+        { href: "/tierlist/style/all", text: t("tierComp") },
         { href: "/tierlist-augments/silver", text: t("tierAugments") },
         { href: "/tierlist-items/craftables", text: t("tierItems") },
       ],
