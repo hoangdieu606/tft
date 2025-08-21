@@ -5,10 +5,7 @@ interface PageProps {
   params: Promise<{ locale: string }>;
 }
 
-export const dynamicParams = false;
-export function generateStaticParams() {
-  return [{}]; 
-}
+export const dynamic = 'force-static';
 
 export default async function DonatePage({ params }: PageProps) {
   const { locale } = await params;
