@@ -7,7 +7,9 @@ import TierCompNav from "@/components/comps/TierCompNav";
 import TierSection from "@/components/comps/TierSection";
 import { getTranslations } from "next-intl/server";
 
-export const dynamicParams = false;
+export function generateStaticParams() {
+  return [{}]; 
+}
 
 interface PageProps {
   params: Promise<{ locale: string }>;

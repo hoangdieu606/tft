@@ -1,4 +1,6 @@
-export const dynamicParams = false;
+export function generateStaticParams() {
+  return [{}]; 
+}
 
 function AboutPrivacyPage() {
   return (

@@ -1,10 +1,12 @@
 import Image from "next/image";
 import { getTranslations } from "next-intl/server";
 
-export const dynamicParams = false;
-
 interface PageProps {
   params: Promise<{ locale: string }>;
+}
+
+export function generateStaticParams() {
+  return [{}]; 
 }
 
 export default async function DonatePage({ params }: PageProps) {

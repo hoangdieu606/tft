@@ -1,7 +1,9 @@
 import { Metadata } from "next";
 import Image from "next/image";
 
-export const dynamicParams = false;
+export function generateStaticParams() {
+  return [{}]; 
+}
 
 export const metadata: Metadata = {
   title: "Cày thuê TFT - Dịch vụ leo rank Đấu Trường Chân Lý uy tín",
