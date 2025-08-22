@@ -143,6 +143,7 @@ export default async function TierItem({
     mainItem,
     mainAugment,
     tier,
+    title,
     metaTitle,
     slug,
     sticker,
@@ -155,7 +156,8 @@ export default async function TierItem({
   const iconAugment = augmentsMap[mainAugment?.apiName]?.icon;
   const nameAugment = augmentsMap[mainAugment?.apiName]?.name;
 
-  const locale = await getLocale()
+  const locale = await getLocale();
+  const newTitle = locale === "en" ? metaTitle : title;
 
   return (
     <Link
@@ -179,7 +181,7 @@ export default async function TierItem({
         )}
       </div>
 
-      <div className="text-center text-xs mt-2.5">{parse(metaTitle)}</div>
+      <div className="text-center text-xs mt-2.5">{parse(newTitle)}</div>
     </Link>
   );
 }
