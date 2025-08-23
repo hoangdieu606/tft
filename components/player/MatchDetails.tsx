@@ -9,6 +9,7 @@ import {
   ChevronDoubleUpIcon,
 } from "@heroicons/react/20/solid";
 import Link from "next/link";
+import { useLocale } from "next-intl";
 
 interface MatchDetailsProps {
   match: any;
@@ -31,6 +32,7 @@ export default function MatchDetails({
   region,
 }: MatchDetailsProps) {
   const [isOpen, setIsOpen] = useState(false);
+  const locale = useLocale();
 
   // Sắp xếp participants theo placement
   const sortedParticipants = [...match.info.participants].sort(
@@ -109,7 +111,7 @@ export default function MatchDetails({
                     </div>
                   </div>
                   <Link
-                    href={`/matches/${region}/${puuid}`}
+                    href={`/${locale}/matches/${region}/${puuid}`}
                     className={clsx(
                       "w-30 truncate text-sm hover:text-lime-500 hover:underline",
                       playerInfo.puuid === puuid &&

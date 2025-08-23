@@ -2,6 +2,7 @@
 
 import { useRouter, useSearchParams } from "next/navigation";
 import { useCallback } from "react";
+import { useLocale } from "next-intl";
 
 interface MatchHistoryTabsProps {
   region: string;
@@ -12,12 +13,13 @@ export default function MatchHistoryTabs({ region, puuid }: MatchHistoryTabsProp
   const router = useRouter();
   const searchParams = useSearchParams();
   const activeTab = searchParams.get("tab") || "all";
+  const locale = useLocale()
 
   const handleTabChange = useCallback(
     (tab: string) => {
       const newParams = new URLSearchParams(searchParams);
       newParams.set("tab", tab);
-      router.push(`/matches/${region}/${puuid}?${newParams.toString()}`);
+      router.push(`/${locale}/matches/${region}/${puuid}?${newParams.toString()}`);
     },
     [router, searchParams, region, puuid]
   );

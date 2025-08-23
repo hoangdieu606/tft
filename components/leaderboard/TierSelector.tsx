@@ -2,6 +2,7 @@
 
 import { useRouter, useSearchParams } from "next/navigation";
 import { useCallback } from "react";
+import { useLocale } from "next-intl";
 
 interface Tier {
   id: string;
@@ -16,13 +17,14 @@ interface TierSelectorProps {
 export default function TierSelector({ activeTier, tiers }: TierSelectorProps) {
   const router = useRouter();
   const searchParams = useSearchParams();
+  const locale = useLocale();
 
   const handleTierChange = useCallback(
     (tierId: string) => {
       const params = new URLSearchParams(searchParams);
       params.set("tier", tierId);
       params.set("page", "1"); // Reset về trang 1 khi thay đổi tier
-      router.push(`/leaderboard?${params.toString()}`);
+      router.push(`/${locale}/leaderboard?${params.toString()}`);
     },
     [router, searchParams]
   );

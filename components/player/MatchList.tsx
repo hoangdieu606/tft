@@ -167,7 +167,7 @@ export default function MatchList({
                             <div className="flex flex-col md:flex-row gap-1 items-center">
                               <div className="w-11 h-11 relative">
                                 <Image
-                                  src={`https://ddragon.leagueoflegends.com/cdn/15.14.1/img/profileicon/${profileIconId}.png`}
+                                  src={`https://ddragon.leagueoflegends.com/cdn/15.15.1/img/profileicon/${profileIconId}.png`}
                                   alt="profileIconId"
                                   width={100}
                                   height={100}

@@ -4,6 +4,7 @@
 
 import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
+import { useLocale } from "next-intl";
 
 type Region =
   | "vn"
@@ -57,6 +58,7 @@ export default function SearchBar({ region = "vn" }: SearchBarProps) {
   const [error, setError] = useState<string | null>(null);
   const [isLoading, setIsLoading] = useState(false); // Thêm trạng thái loading
   const router = useRouter();
+  const locale = useLocale();
 
   // Đồng bộ selectedRegion với prop region khi region thay đổi
   useEffect(() => {
@@ -95,18 +97,18 @@ export default function SearchBar({ region = "vn" }: SearchBarProps) {
       setError(
         "Vui lòng nhập đúng định dạng: gameName#tagLine (ví dụ: TLN Asta1#0497)"
       );
-      setIsLoading(false)
+      setIsLoading(false);
       return;
     }
 
     try {
       const puuid = await fetchPuuid(gameName, tagLine, selectedRegion);
-      router.push(`/matches/${selectedRegion}/${puuid}`);
+      router.push(`/${locale}/matches/${selectedRegion}/${puuid}`);
     } catch (err: unknown) {
       const message =
         err instanceof Error ? err.message : "Không tìm thấy người chơi";
       setError(message);
-    } 
+    }
   };
 
   const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
@@ -118,7 +120,6 @@ export default function SearchBar({ region = "vn" }: SearchBarProps) {
   return (
     <div className="flex flex-col gap-4 justify-center items-center py-4">
       <div className="flex w-full max-w-lg space-x-2 relative rounded-md bg-slate-950 text-gray-100 overflow-hidden">
-        
         <select
           value={selectedRegion}
           onChange={(e) => setSelectedRegion(e.target.value as Region)}

@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
+import { useLocale } from "next-intl";
 
 type Region =
   | "vn"
@@ -30,6 +31,7 @@ export default function RegionSelector({
   regions,
 }: RegionSelectorProps) {
   const searchParams = useSearchParams();
+  const locale = useLocale()
 
   // Hàm tạo URL mới dựa trên region được chọn
   const createRegionUrl = (regionId: Region) => {
@@ -47,7 +49,7 @@ export default function RegionSelector({
       newParams.set("mode", currentMode);
     }
 
-    return `/leaderboard?${newParams.toString()}`;
+    return `/${locale}/leaderboard?${newParams.toString()}`;
   };
 
   return (
