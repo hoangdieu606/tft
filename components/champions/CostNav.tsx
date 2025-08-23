@@ -13,7 +13,7 @@ export default function CostNav() {
   const locale = useLocale()
 
   return (
-    <nav className="p-1 flex gap-1 bg-slate-950 rounded-2xl">
+    <nav className="p-1 flex gap-1 bg-slate-950 rounded-2xl overflow-x-auto">
       {COSTS.map((c) => {
         const href = `/${locale}/champions/cost/${c}`;
         const active = pathname?.includes(`/${locale}/champions/cost/${c}`);

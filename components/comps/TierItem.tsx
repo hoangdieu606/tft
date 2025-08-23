@@ -157,7 +157,7 @@ export default async function TierItem({
   const nameAugment = augmentsMap[mainAugment?.apiName]?.name;
 
   const locale = await getLocale();
-  const newTitle = locale === "en" ? metaTitle : title;
+  const titleLocale = locale === "en" ? metaTitle : title;
 
   return (
     <Link
@@ -170,7 +170,7 @@ export default async function TierItem({
         <Hexagon
           iconSize={90}
           imageSrc={iconChamp}
-          name={metaTitle}
+          name={titleLocale}
           classNameImage="hover:scale-110"
         />
 
@@ -181,7 +181,7 @@ export default async function TierItem({
         )}
       </div>
 
-      <div className="text-center text-xs mt-2.5">{parse(newTitle)}</div>
+      <div className="text-center text-xs mt-2.5">{parse(titleLocale)}</div>
     </Link>
   );
 }

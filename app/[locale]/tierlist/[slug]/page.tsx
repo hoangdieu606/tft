@@ -22,9 +22,10 @@ export async function generateMetadata({ params }: PageProps) {
   const championsData = await getChampions(locale);
   const guide = guidesData?.guides.find((g: any) => g.slug === slug);
   const patch = championsData?.version;
+  const titleLocale = locale === "en" ? guide.metaTitle : guide.title;
 
   return {
-    title: `${guide?.metaTitle} - Patch ${patch}` || `Tier List - ${slug}`,
+    title: `${titleLocale} - Patch ${patch}` || `Tier List - ${slug}`,
     description: guide?.augmentsTip,
   };
 }

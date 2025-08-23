@@ -8,6 +8,7 @@ import AugmentCard from "../augments/AugmentCard";
 import ItemCard from "../items/ItemCard";
 import parse from "html-react-parser";
 import AdBanner from "../AdBanner";
+import { getLocale } from "next-intl/server";
 
 interface CompHeadProps {
   guide: Guide;
@@ -19,7 +20,7 @@ interface CompHeadProps {
   currentSet: number;
   translate: any;
 }
-export default function CompHead({
+export default async function CompHead({
   guide,
   championsMap,
   traitsMap,
@@ -34,6 +35,7 @@ export default function CompHead({
     mainItem,
     mainAugment,
     tier,
+    title,
     metaTitle,
     style,
     augments,
@@ -48,7 +50,8 @@ export default function CompHead({
   const iconAugment = augmentsMap[mainAugment?.apiName]?.icon;
   const nameAugment = augmentsMap[mainAugment?.apiName]?.name;
 
-  console.log(translate("h1"));
+  const locale = await getLocale();
+  const titleLocale = locale === "en" ? metaTitle : title;
 
   return (
     <div
@@ -64,7 +67,7 @@ export default function CompHead({
             <div className="flex justify-center items-center w-[150px] h-[150px] [clip-path:polygon(25%_5%,75%_5%,100%_50%,75%_95%,25%_95%,0%_50%)] bg-[var(--tier-bg)]">
               <Image
                 src={iconChamp}
-                alt={metaTitle}
+                alt={titleLocale}
                 width={150 * 0.85}
                 height={150 * 0.85}
                 className="[clip-path:polygon(25%_5%,75%_5%,100%_50%,75%_95%,25%_95%,0%_50%)]"
@@ -99,7 +102,7 @@ export default function CompHead({
               </IconTooltip>
             )}
           </div>
-          <h1 className="uppercase text-lime-500">{parse(metaTitle)}</h1>
+          <h1 className="uppercase text-lime-500">{parse(titleLocale)}</h1>
           <div className="uppercase text-xs leading-4 font-bold">
             {translate("h1")}: {style}
           </div>

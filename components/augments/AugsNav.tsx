@@ -13,7 +13,7 @@ export default function AugsNav() {
   const locale = useLocale()
 
   return (
-    <nav className="p-1 flex gap-1 bg-slate-950 rounded-2xl">
+    <nav className="p-1 flex gap-1 bg-slate-950 rounded-2xl overflow-x-auto">
       {TYPES.map((x) => {
         const href = `/${locale}/augments/${x}`;
         const active = pathname?.includes(`/${locale}/augments/${x}`);

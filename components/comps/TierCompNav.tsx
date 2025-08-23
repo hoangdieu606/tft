@@ -21,7 +21,7 @@ export default function TierCompNav() {
   const locale = useLocale()
 
   return (
-    <nav className="p-1 flex flex-wrap gap-1 bg-slate-950 rounded-2xl">
+    <nav className="p-1 flex gap-1 bg-slate-950 rounded-2xl overflow-x-auto">
       {TYPES.map((x) => {
         const href = `/${locale}/tierlist/style/${x}`;
         const active = pathname?.includes(`/${locale}/tierlist/style/${x}`);
@@ -33,7 +33,7 @@ export default function TierCompNav() {
             key={x}
             href={href}
             className={[
-              "px-[10px] py-2 md:px-4 md:py-2 rounded-2xl text-xs md:text-sm font-semibold shadow-sm whitespace-nowrap",
+              "px-3 py-2 md:px-4 md:py-2 rounded-2xl text-xs md:text-sm font-semibold shadow-sm whitespace-nowrap",
               active
                 ? "text-white bg-slate-700"
                 : "text-gray-300 hover:bg-slate-700",
