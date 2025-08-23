@@ -1,7 +1,6 @@
 import clsx from "clsx";
 import Link from "next/link";
 import Hexagon from "@/components/comps/Hexagon";
-import { DataPageKeys } from "@/lib/dataFilter";
 import { Guide, Champion, Item, Augment } from "@/lib/types";
 import {
   ArrowUpCircleIcon,
@@ -17,7 +16,7 @@ interface TierItemProps {
   championsMap: Record<string, Champion>;
   itemsMap: Record<string, Item>;
   augmentsMap: Record<string, Augment>;
-  page: DataPageKeys;
+  page: string;
 }
 
 // Sub-components

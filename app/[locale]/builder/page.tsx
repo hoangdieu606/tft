@@ -1,10 +1,9 @@
 import keyBy from "lodash/keyBy";
 import Builder from "@/components/builder/Builder";
 import { metadata } from "../layout";
-import { getMetadataContent } from "@/lib/metadataContent";
-import { DataPageKeys } from "@/lib/dataFilter";
 import { Suspense } from "react";
 import { getChampions, getItems, getAugments, getTraits } from "@/lib/getData";
+import { getTranslations } from "next-intl/server";
 
 export const runtime = "edge";
 
@@ -15,6 +14,7 @@ interface PageProps {
 export async function generateMetadata({ params }: PageProps) {
   const { locale } = await params;
   const data = await getChampions(locale);
+  const t = await getTranslations({ locale, namespace: "builder" });
 
   if (!data || !("set" in data) || !("version" in data)) {
     return metadata;
@@ -22,15 +22,10 @@ export async function generateMetadata({ params }: PageProps) {
 
   const set = data.set;
   const patch = data.version;
-  const { title, desc } = getMetadataContent(
-    "builder" as DataPageKeys,
-    set,
-    patch
-  );
 
   return {
-    title,
-    description: desc,
+    title: t("title", { set, patch: `Patch ${patch}` }),
+    description: t("description", { set, patch }),
   };
 }
 

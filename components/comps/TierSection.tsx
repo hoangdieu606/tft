@@ -1,7 +1,6 @@
 import clsx from "clsx";
 import Image from "next/image";
 import TierItem from "@/components/comps/TierItem";
-import { DataPageKeys } from "@/lib/dataFilter";
 import { Champion, Item, Augment, Guide } from "@/lib/types";
 
 // Component cho mỗi tier
@@ -11,7 +10,7 @@ interface TierSectionProps {
   championsMap: Record<string, Champion>;
   itemsMap: Record<string, Item>;
   augmentsMap: Record<string, Augment>;
-  page: DataPageKeys;
+  page: string;
 }
 export default function TierSection({
   tier,
