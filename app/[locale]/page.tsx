@@ -19,7 +19,7 @@ export default async function Home({ params }: PageProps) {
       </div>
       <div className="flex md:gap-8 gap-4 overflow-x-auto">
         <HomeCard
-          href="/tierlist/style/all"
+          href={`/${locale}/tierlist/style/all`}
           image="/assets/images/hinh-nen-yone.jpg"
           alt="hình nền hinh-nen-yone"
           title={t("card1.title")}
@@ -28,7 +28,7 @@ export default async function Home({ params }: PageProps) {
           priority={true}
         />
         <HomeCard
-          href="/champions/cost/1"
+          href={`/${locale}/champions/cost/1`}
           image="/assets/images/hinh-nen-janna.jpg"
           alt="hình nền hinh-nen-janna"
           title={t("card2.title")}
