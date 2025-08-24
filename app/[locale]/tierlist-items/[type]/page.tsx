@@ -60,7 +60,7 @@ export default async function TierItems({ params }: PageProps) {
     return x.type === type;
   });
 
-  const itemsMap = keyBy(items, "apiName");
+  const itemsMap = keyBy(dataItems.data, "apiName");
 
   const setNumber = dataItems.set || 15;
   const patch = dataItems.version;
