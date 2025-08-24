@@ -16,9 +16,9 @@ const TYPES = [
 ];
 
 export default function TierCompNav() {
-  const pathname = usePathname().replaceAll("%20"," ");
+  const pathname = usePathname().replaceAll("%20", " ");
   const t = useTranslations("tierlist");
-  const locale = useLocale()
+  const locale = useLocale();
 
   return (
     <nav className="p-1 flex gap-1 bg-slate-950 rounded-2xl overflow-x-auto">
@@ -26,7 +26,7 @@ export default function TierCompNav() {
         const href = `/${locale}/tierlist/style/${x}`;
         const active = pathname?.includes(`/${locale}/tierlist/style/${x}`);
 
-        const label = t?.(`type.${x}`) ?? `Type ${x}`;
+        const label = x === "all" ? "All" : t?.(`type.${x}`);
 
         return (
           <Link

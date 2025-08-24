@@ -83,7 +83,7 @@
     "title": "TOP {type} Comps in TFT Set {set} - {patch}",
     "description": "TOP strongest {type} S-tier comps in TFT, carefully selected by 2-time world champion Dishsoap and Challenger coach Frodan.",
     "type": {
-      "all": "All",
+      "all": "",
       "1-Cost-Reroll": "1🪙",
       "2-Cost-Reroll": "2🪙",
       "3-Cost-Reroll": "3🪙",
