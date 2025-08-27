@@ -1,9 +1,7 @@
 "use client";
 
-import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { Link, usePathname } from "@/i18n/navigation";
 import { useTranslations } from "next-intl";
-import { useLocale } from "next-intl";
 
 const MENU: Record<string, string> = {
   champions: "/champions/cost/1",
@@ -15,7 +13,6 @@ const MENU: Record<string, string> = {
 export default function MenuSet() {
   const pathname = usePathname();
   const t = useTranslations("MenuSet");
-  const locale = useLocale()
 
   return (
     <nav className="bg-slate-950 rounded-lg p-1 flex gap-1">
@@ -24,7 +21,7 @@ export default function MenuSet() {
         return (
           <Link
             key={type}
-            href={`/${locale}${href}`}
+            href={href}
             prefetch
             className={[
               "px-3 py-2 md:px-4 md:py-2 rounded-md text-sm font-semibold shadow-sm transition-colors whitespace-nowrap",

@@ -1,5 +1,5 @@
 import { notFound } from "next/navigation";
-import Link from "next/link";
+import { Link } from "@/i18n/navigation";
 import { getPatchNotes, getPatchNotesContent } from "@/lib/getData";
 import { getTranslations } from "next-intl/server";
 import { formatTime } from "@/lib/tools";

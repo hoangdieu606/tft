@@ -1,10 +1,9 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
+import { Link } from "@/i18n/navigation";
 import { Player } from "@/lib/leaderboard";
 import clsx from "clsx";
-import { useLocale } from "next-intl";
 
 interface PlayerRowProps {
   player: Player;
@@ -13,7 +12,6 @@ interface PlayerRowProps {
 export default function PlayerRow({ player }: PlayerRowProps) {
   const tier = player.tier;
   const rank = player.rank;
-  const locale = useLocale();
 
   return (
     <tr className="border-b border-gray-800">
@@ -27,7 +25,7 @@ export default function PlayerRow({ player }: PlayerRowProps) {
           className="rounded-full shadow-md"
         />
         <Link
-          href={`/${locale}/matches/${player.region}/${player.puuid}`}
+          href={`/matches/${player.region}/${player.puuid}`}
           className={clsx(
             "px-1 text-xs md:text-base text-gray-100 hover:text-purple-600 hover:underline truncate",
             rank === 1 &&

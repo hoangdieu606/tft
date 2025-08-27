@@ -13,9 +13,9 @@ export default async function NavDynamic() {
   const setNumber = dataTraits.set || 15;
 
   const navLinks = [
-  { href: `/${locale}/`, icon: "home", text: "Home" },
-  { href: `/${locale}/champions/cost/1`, icon: "book", text: "SET", hideOnMobile: true },
-  { href: `/${locale}/tierlist/style/all`, icon: "fire", text: "TierList" },
+  { href: "/", icon: "home", text: "Home" },
+  { href: "/champions/cost/1", icon: "book", text: "SET", hideOnMobile: true },
+  { href: "/tierlist/style/all", icon: "fire", text: "TierList" },
 ];
 
   return (
@@ -33,7 +33,7 @@ export default async function NavDynamic() {
             />
           ))}
         <LocaleSwitcher />
-        <Submenu locale={locale} />
+        <Submenu />
       </div>
     </nav>
   );

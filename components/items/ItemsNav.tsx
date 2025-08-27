@@ -1,22 +1,19 @@
 "use client";
 
-import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { Link, usePathname } from "@/i18n/navigation";
 import { useTranslations } from "next-intl";
-import { useLocale } from "next-intl";
 
 const TYPES = ["craftables", "radiants", "ornns", "emblems", "other"];
 
 export default function ItemsNav() {
   const pathname = usePathname();
   const t = useTranslations("items");
-  const locale = useLocale()
 
   return (
     <nav className="p-1 flex gap-1 bg-slate-950 rounded-2xl overflow-x-auto">
       {TYPES.map((x) => {
-        const href = `/${locale}/items/${x}`;
-        const active = pathname?.includes(`/${locale}/items/${x}`);
+        const href = `/items/${x}`;
+        const active = pathname?.includes(`/items/${x}`);
 
         const label =
           x === "other"

@@ -5,36 +5,38 @@ import { Bars3Icon } from "@heroicons/react/24/solid";
 import { NavLink } from "./NavLink";
 import { useTranslations } from "next-intl";
 
-const Submenu = ({locale}:any) => {
+const submenuLinks = [
+  {
+    group: "Tierlist",
+    items: [
+      { href: "/tierlist/style/all", text: "tierComp" },
+      { href: "/tierlist-augments/silver", text: "tierAugments" },
+      { href: "/tierlist-items/craftables", text: "tierItems" },
+    ],
+  },
+  {
+    group: "Champions",
+    items: [
+      { href: "/champions/cost/1", text: "champions" },
+      { href: "/traits/origin", text: "traits" },
+      { href: "/items/craftables", text: "items" },
+      { href: "/augments/silver", text: "augments" },
+    ],
+  },
+  {
+    group: "Khác",
+    items: [
+      { href: "/builder", icon: "wrench", text: "builder" },
+      { href: "/leaderboard", text: "leaderboard" },
+      { href: "/patch-notes", text: "patchNotes" },
+    ],
+  },
+];
+
+const Submenu = () => {
   const t = useTranslations("Nav.subMenu");
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const submenuLinks = [
-    {
-      group: "Tierlist",
-      items: [
-        { href: `/${locale}/tierlist/style/all`, text: t("tierComp") },
-        { href: `/${locale}/tierlist-augments/silver`, text: t("tierAugments") },
-        { href: `/${locale}/tierlist-items/craftables`, text: t("tierItems") },
-      ],
-    },
-    {
-      group: "Champions",
-      items: [
-        { href: `/${locale}/champions/cost/1`, text: t("champions") },
-        { href: `/${locale}/traits/origin`, text: t("traits") },
-        { href: `/${locale}/items/craftables`, text: t("items") },
-        { href: `/${locale}/augments/silver`, text: t("augments") },
-      ],
-    },
-    {
-      group: "Khác",
-      items: [
-        { href: `/${locale}/builder`, icon: "wrench", text: t("builder") },
-        { href: `/${locale}/leaderboard`, text: t("leaderboard") },
-        { href: `/${locale}/patch-notes`, text: t("patchNotes") },
-      ],
-    },
-  ];
+
   const toggleMenu = () => {
     setIsMenuOpen(!isMenuOpen);
   };
@@ -67,7 +69,7 @@ const Submenu = ({locale}:any) => {
           {submenuLinks.map((group) => (
             <div key={group.group} className="space-y-2">
               {group.items.map((item, index) => (
-                <NavLink key={index} href={item.href} text={item.text} />
+                <NavLink key={index} href={item.href} text={t(item.text)} />
               ))}
             </div>
           ))}

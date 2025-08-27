@@ -1,9 +1,7 @@
 "use client";
 
-import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { Link, usePathname } from "@/i18n/navigation";
 import { useTranslations } from "next-intl";
-import { useLocale } from "next-intl";
 
 const TYPES = [
   "all",
@@ -18,13 +16,12 @@ const TYPES = [
 export default function TierCompNav() {
   const pathname = usePathname().replaceAll("%20", " ");
   const t = useTranslations("tierlist");
-  const locale = useLocale();
 
   return (
     <nav className="p-1 flex gap-1 bg-slate-950 rounded-2xl overflow-x-auto">
       {TYPES.map((x) => {
-        const href = `/${locale}/tierlist/style/${x}`;
-        const active = pathname?.includes(`/${locale}/tierlist/style/${x}`);
+        const href = `/tierlist/style/${x}`;
+        const active = pathname?.includes(`/tierlist/style/${x}`);
 
         const label = x === "all" ? "All" : t?.(`type.${x}`);
 

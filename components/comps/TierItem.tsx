@@ -1,5 +1,5 @@
 import clsx from "clsx";
-import Link from "next/link";
+import { Link } from "@/i18n/navigation";
 import Hexagon from "@/components/comps/Hexagon";
 import { Guide, Champion, Item, Augment } from "@/lib/types";
 import {
@@ -161,7 +161,7 @@ export default async function TierItem({
   return (
     <Link
       className={`champ-cost-${costChamp} w-[90px] hover:[filter:drop-shadow(0_0_10px_var(--border-color-cost))_drop-shadow(0_0_20px_var(--border-color-cost))] visited:text-purple-600 relative`}
-      href={`/${locale}/${page}/${slug}`}
+      href={`/${page}/${slug}`}
     >
       {tier === "X" && <TierBadge sticker={sticker} />}
       <Sticker sticker={sticker} />

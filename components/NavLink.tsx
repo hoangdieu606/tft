@@ -1,8 +1,8 @@
 "use client";
 
-import Link from "next/link";
-import { usePathname } from "next/navigation";
-import { useState } from 'react'
+// Link, redirect, usePathname, useRouter, getPathname from "@/i18n/navigation"
+import { Link, usePathname } from "@/i18n/navigation";
+import { useState } from "react";
 import {
   HomeIcon,
   BookOpenIcon,
@@ -14,8 +14,8 @@ import clsx from "clsx";
 interface NavLinkProps {
   href: string;
   text: string;
-  icon?: string; // Chuỗi định danh icon
-  iconSize?: string; // Class Tailwind cho kích thước icon
+  icon?: string; 
+  iconSize?: string;
   className?: string;
   onClick?: () => void;
   setNumber?: number;
@@ -36,9 +36,10 @@ export const NavLink = ({
   className = "",
   onClick,
 }: NavLinkProps) => {
-  const [active, setActive] = useState(false)
+  const [active, setActive] = useState(false);
   const pathname = usePathname();
-  const isActive = pathname.slice(3) === href || pathname.slice(3)+"/" === href;
+  const isActive =
+    pathname.slice(3) === href || pathname.slice(3) + "/" === href;
   const Icon = icon ? iconMap[icon as keyof typeof iconMap] : null;
   return (
     <Link

@@ -1,21 +1,19 @@
-import Link from "next/link";
+import { Link } from "@/i18n/navigation";
 import Image from "next/image";
-import { getLocale } from "next-intl/server";
 
 export default async function Footer() {
-  const locale = await getLocale()
   return (
     <footer className="mt-5 p-4 text-sm text-gray-400 text-justify shrink-0 flex flex-col gap-3">
       <p>
-        TFTguide.org was created under Riot Games &quot;Legal Jibber Jabber&quot; policy
-        using assets owned by Riot Games. Riot Games does not endorse or sponsor
-        this project.
+        TFTguide.org was created under Riot Games &quot;Legal Jibber
+        Jabber&quot; policy using assets owned by Riot Games. Riot Games does
+        not endorse or sponsor this project.
       </p>
       <div className="flex gap-4">
         <Link
           prefetch={false}
           className="hover:underline hover:text-blue-500"
-          href={`/${locale}/about/privacy`}
+          href="/about/privacy"
         >
           Privacy Policy
         </Link>
@@ -38,7 +36,7 @@ export default async function Footer() {
         <Link
           prefetch={false}
           className="hover:underline hover:text-blue-500"
-          href={`/${locale}/donate`}
+          href="/donate"
           title="Donate"
         >
           Donate

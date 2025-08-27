@@ -1,22 +1,19 @@
 "use client";
 
-import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { Link, usePathname } from "@/i18n/navigation";
 import { useTranslations } from "next-intl";
-import { useLocale } from "next-intl";
 
 const COSTS = ["1", "2", "3", "4", "5", "other"];
 
 export default function CostNav() {
   const pathname = usePathname();
   const t = useTranslations("champions");
-  const locale = useLocale()
 
   return (
     <nav className="p-1 flex gap-1 bg-slate-950 rounded-2xl overflow-x-auto">
       {COSTS.map((c) => {
-        const href = `/${locale}/champions/cost/${c}`;
-        const active = pathname?.includes(`/${locale}/champions/cost/${c}`);
+        const href = `/champions/cost/${c}`;
+        const active = pathname?.includes(`/champions/cost/${c}`);
 
         const label =
           c === "other"

@@ -1,4 +1,4 @@
-import { redirect } from "next/navigation";
+import { redirect } from "@/i18n/navigation";
 import LeaderboardTable from "@/components/leaderboard/LeaderboardTable";
 import RegionSelector from "@/components/leaderboard/RegionSelector";
 import SearchBar from "@/components/leaderboard/SearchBar";
@@ -37,6 +37,7 @@ interface LeaderboardPageProps {
     page?: string;
     tier?: string;
     mode?: string;
+    locale: string;
   }>;
 }
 
@@ -72,18 +73,25 @@ export default async function LeaderboardPage({
   const activeTier = (params.tier || "challenger").toLowerCase();
   const activeMode = (params.mode || "RANKED_TFT").toUpperCase();
   const page = parseInt(params.page || "1", 10);
+  const locale = params.locale;
 
   if (!regions.some((r) => r.id === activeRegion)) {
-    redirect("/leaderboard?region=vn&tier=challenger");
+    redirect({ href: "/leaderboard?region=vn&tier=challenger", locale });
   }
 
   // Kiểm tra tier hợp lệ
   if (!tiers.some((t) => t.id.toLowerCase() === activeTier)) {
-    redirect(`/leaderboard?region=${activeRegion}&tier=challenger`);
+    redirect({
+      href: `/leaderboard?region=${activeRegion}&tier=challenger`,
+      locale,
+    });
   }
 
   if (isNaN(page) || page < 1) {
-    redirect(`/leaderboard?region=${activeRegion}&tier=${activeTier}&page=1`);
+    redirect({
+      href: `/leaderboard?region=${activeRegion}&tier=${activeTier}&page=1`,
+      locale,
+    });
   }
 
   return (
