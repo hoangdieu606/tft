@@ -1,10 +1,8 @@
 // components/SearchBar.tsx
-// Client Component
 "use client";
 
 import { useState, useEffect } from "react";
 import { useRouter } from "@/i18n/navigation";
-import { useLocale } from "next-intl";
 
 type Region =
   | "vn"
@@ -58,7 +56,6 @@ export default function SearchBar({ region = "vn" }: SearchBarProps) {
   const [error, setError] = useState<string | null>(null);
   const [isLoading, setIsLoading] = useState(false); // Thêm trạng thái loading
   const router = useRouter();
-  const locale = useLocale();
 
   // Đồng bộ selectedRegion với prop region khi region thay đổi
   useEffect(() => {
@@ -103,7 +100,7 @@ export default function SearchBar({ region = "vn" }: SearchBarProps) {
 
     try {
       const puuid = await fetchPuuid(gameName, tagLine, selectedRegion);
-      router.push(`/${locale}/matches/${selectedRegion}/${puuid}`);
+      router.push(`/matches/${selectedRegion}/${puuid}`);
     } catch (err: unknown) {
       const message =
         err instanceof Error ? err.message : "Không tìm thấy người chơi";
