@@ -14,7 +14,7 @@ import clsx from "clsx";
 interface NavLinkProps {
   href: string;
   text: string;
-  icon?: string; 
+  icon?: string;
   iconSize?: string;
   className?: string;
   onClick?: () => void;
@@ -28,6 +28,11 @@ const iconMap = {
   wrench: WrenchScrewdriverIcon,
 };
 
+const getPrefix = (href: string) => {
+  const segments = href.split("/").filter(Boolean);
+  return `/${segments[0]}${segments.length === 1 ? "" : "/"}`;
+};
+
 export const NavLink = ({
   href,
   text,
@@ -38,9 +43,12 @@ export const NavLink = ({
 }: NavLinkProps) => {
   const [active, setActive] = useState(false);
   const pathname = usePathname();
+  const prefix = getPrefix(href);
+  // Active nếu pathname bắt đầu bằng prefix
   const isActive =
-    pathname.slice(3) === href || pathname.slice(3) + "/" === href;
+    href === "/" ? pathname === "/" : pathname.startsWith(prefix);
   const Icon = icon ? iconMap[icon as keyof typeof iconMap] : null;
+
   return (
     <Link
       href={href}

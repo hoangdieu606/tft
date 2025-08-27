@@ -61,7 +61,7 @@ export default function Anomalied({
         style
       )}
     >
-      <div>
+      <div className="py-4">
         <HexagonIcons
           apiName={championsIdMap && anomaliedId}
           championsMap={championsMap}
@@ -72,8 +72,8 @@ export default function Anomalied({
       </div>
       <div className="flex flex-col grow">
         {anomalieChamp.map((id: any, index: any) => (
-          <div key={index} className="flex flex-col gap-2 p-3 text-sm">
-            <span
+          <div key={index} className="flex flex-col gap-2 py-3 text-sm">
+            <h3
               className={clsx(
                 "flex justify-center bg-slate-800 py-2 px-2 rounded-lg",
                 index === 0 &&
@@ -91,7 +91,7 @@ export default function Anomalied({
               >
                 {powerups[id].name}
               </IconTooltip>
-            </span>
+            </h3>
           </div>
         ))}
       </div>

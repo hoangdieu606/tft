@@ -13,11 +13,19 @@ export default function MenuTier() {
   const pathname = usePathname();
   const t = useTranslations("MenuTierList");
 
+  // Hàm lấy prefix của href (lên đến segment thứ hai)
+  const getPrefix = (href: string) => {
+    const segments = href.split("/").filter(Boolean);
+    return `/${segments[0]}/`;
+  };
+
   return (
     <nav className="bg-slate-950 rounded-lg p-1 flex gap-1">
       {Object.entries(MENU).map(([type, href]) => {
-        const pathnameSplit = pathname.split("/");
-        const active = pathnameSplit[2] === type;
+        // Lấy prefix của href (ví dụ: /tierlist/style/, /tierlist-items/, ...)
+        const prefix = getPrefix(href);
+        // Active nếu pathname bắt đầu bằng prefix
+        const active = pathname.startsWith(prefix);
 
         return (
           <Link
