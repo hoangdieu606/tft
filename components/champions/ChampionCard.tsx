@@ -31,8 +31,8 @@ export function ChampionCard({
   if (!name) {
     return "champion undefined";
   }
-  const mana = `${stats.initialMana} / ${stats.mana}`;
-  const champTraits = traits.map((name) => traitsMap[name]);
+  const mana = stats ? `${stats.initialMana} / ${stats.mana}` : 0;
+  const champTraits = (traits || []).map((name) => traitsMap[name]);
 
   return (
     <div
@@ -85,7 +85,9 @@ export function ChampionCard({
                   {trait.name}
                 </span>
               ) : (
-                <span key={index} className="text-red-500">Trait không tồn tại</span>
+                <span key={index} className="text-red-500">
+                  Trait không tồn tại
+                </span>
               )
             )}
           </div>

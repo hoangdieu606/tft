@@ -40,10 +40,10 @@ export default function CompHeadTraits({
       // Thêm apiName vào danh sách đã xử lý
       processedApiNames.add(comp.apiName);
       // Thêm đặc điểm của tướng
-      champion.traits?.forEach((traitApi) => {
-        const trait = traitsMap[traitApi];
+      champion.traits?.forEach((traitName) => {
+        const trait = traitsMap[traitName];
         if (trait) {
-          traitCounts[trait.apiName] = (traitCounts[trait.apiName] || 0) + 1;
+          traitCounts[trait.name] = (traitCounts[trait.name] || 0) + 1;
         }
       });
     }
@@ -55,13 +55,14 @@ export default function CompHeadTraits({
       }
     });
   });
+
   // Bước 2: Ánh xạ đặc điểm sang định dạng kết quả
   const result: TraitResult[] = Object.keys(traitCounts)
-    .map((traitApiName) => {
-      const trait = traitsMap[traitApiName];
+    .map((traitName) => {
+      const trait = traitsMap[traitName];
       if (!trait) return null;
 
-      const maxTraits = traitCounts[traitApiName];
+      const maxTraits = traitCounts[traitName];
       // Tìm breakpoint cao nhất <= maxTraits
       let colorIndex = -1;
       for (let i = 0; i < (trait.breakpoints?.length || 0); i++) {
@@ -119,7 +120,7 @@ export default function CompHeadTraits({
           key={trait.apiName}
           tooltipContent={
             <TraitCard
-              trait={traitsMap[trait.apiName]}
+              trait={traitsMap[trait.name]}
               championsMap={championsMap}
             />
           }
@@ -168,7 +169,7 @@ export default function CompHeadTraits({
           key={trait.apiName}
           tooltipContent={
             <TraitCard
-              trait={traitsMap[trait.apiName]}
+              trait={traitsMap[trait.name]}
               championsMap={championsMap}
             />
           }

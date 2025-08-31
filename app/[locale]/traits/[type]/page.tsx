@@ -61,7 +61,7 @@ export default async function TraitsPage({ params }: PageProps) {
     return x.type === type;
   });
 
-  const traitsMap = keyBy(mainData.data, "apiName");
+  const traitsMap = keyBy(mainData.data, "name");
   const championsMap = keyBy(dataChampions.data, "apiName");
   const setNumber = mainData.set || 15;
 

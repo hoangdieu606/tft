@@ -90,7 +90,7 @@ export default async function TierDetailPage({ params }: PageProps) {
   const championsIdMap = keyBy(dataChampions.data, "id");
   const setNumber = dataChampions.set || 15;
 
-  const traitsMap = keyBy(dataTraits.data, "apiName");
+  const traitsMap = keyBy(dataTraits.data, "name");
   const itemsMap = keyBy(dataItems.data, "apiName");
   const augmentsMap = keyBy(dataAugments.data, "apiName");
 

@@ -59,7 +59,7 @@ export default async function BuilderPage({ params }: PageProps) {
 
   const championsMap = keyBy(champions, "apiName");
   const itemsMap = keyBy(items, "apiName");
-  const traitsMap = keyBy(traits, "apiName");
+  const traitsMap = keyBy(traits, "name");
 
   return (
     <Suspense fallback={<div>Đang tải dữ liệu...</div>}>
