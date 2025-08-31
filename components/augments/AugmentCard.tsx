@@ -15,7 +15,7 @@ export default function AugmentCard({
   augment,
   styles = augmentCardTooltipStyles,
 }: AugmentCardProps) {
-  const { icon, name, description, tier2 } = augment ?? {};
+  const { icon, name, desc, tier2 } = augment ?? {};
   if (!name || !icon) {
     return "augment undefined";
   }
@@ -35,7 +35,7 @@ export default function AugmentCard({
       </div>
       <div className="flex flex-col gap-2">
         <h3 className="text-sm">{name}</h3>
-        <div>{parse(description)}</div>
+        <div>{parse(desc)}</div>
       </div>
     </div>
   );

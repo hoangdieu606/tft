@@ -16,7 +16,7 @@ export default function ItemCard({
   itemsMap,
   styles = itemCardTooltipStyles,
 }: ItemCardProps) {
-  const { name, icon, type, description, tier, composition, stats } =
+  const { name, icon, type, desc, tier, composition, stats } =
     item ?? {};
   if (!name || !icon) {
     return "item undefined";
@@ -78,7 +78,7 @@ export default function ItemCard({
           </div>
           <StatsDisplay stats={stats} />
         </div>
-        <div>{parse(description)}</div>
+        <div>{parse(desc)}</div>
       </div>
     </div>
   );

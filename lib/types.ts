@@ -46,11 +46,9 @@ export interface Trait {
   name: string;
   id: string;
   icon: string;
-  description: string;
-  effects: Record<string, string>;
+  desc: string;
   breakpoints: number[];
   colors: number[];
-  rules: string[];
   champions: string[];
   type: string;
 }
@@ -60,25 +58,24 @@ export interface Augment {
   id: string;
   name: string;
   icon: string;
-  description: string;
-  rules: string[];
+  desc: string;
   tier: string;
   tier2: string;
+  tags:string[];
 }
 
 export interface Item {
   apiName: string;
-  name: string;
   id: string;
   icon: string;
-  description: string;
   composition: string[];
-  rules: string[];
   stats: Record<string, string | number>;
   trait: string;
   type: string;
   unique: boolean;
   tier: string;
+  name: string;
+  desc: string;
 }
 interface AltBuild {
   apiName: string;

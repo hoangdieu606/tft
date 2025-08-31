@@ -32,7 +32,7 @@ export function ChampionCard({
     return "champion undefined";
   }
   const mana = `${stats.initialMana} / ${stats.mana}`;
-  const champTraits = traits.map((apiName) => traitsMap[apiName]);
+  const champTraits = traits.map((name) => traitsMap[name]);
 
   return (
     <div

@@ -23,7 +23,7 @@ export default function TraitCard({
   traitsMap,
   styles = traitCardTooltipStyles,
 }: TraitCardProps) {
-  const { icon, name, description, effects, champions, type } = trait ?? {};
+  const { icon, name, desc, champions, type } = trait ?? {};
   if (!name) {
     return "trait undefined";
   }
@@ -90,16 +90,7 @@ export default function TraitCard({
           </div>
         </div>
         <div>
-          <p className="my-5">{parse(description)}</p>
-          <ul className="flex flex-col">
-            {Object.entries(effects).length > 0
-              ? Object.entries(effects).map(([key, value]) => (
-                  <li key={key}>
-                    {key}: {parse(value)}
-                  </li>
-                ))
-              : null}
-          </ul>
+          <p className="my-5">{parse(desc)}</p>
         </div>
       </div>
     </div>

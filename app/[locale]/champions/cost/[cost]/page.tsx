@@ -62,7 +62,7 @@ export default async function ChampionsCostPage({ params }: PageProps) {
   });
 
   const traits = dataTraits.data || [];
-  const traitsMap = keyBy(traits, "apiName");
+  const traitsMap = keyBy(traits, "name");
   const setNumber = dataChampions.set || 15;
 
   return (

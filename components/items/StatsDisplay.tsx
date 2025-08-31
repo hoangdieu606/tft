@@ -20,6 +20,7 @@ const statIcons: Record<
   da: { url: "/assets/images/DA.png", isPercent: true, label: "Dodge Chance" },
   dr: { url: "/assets/images/DR.png", isPercent: true, label: "Damage Reduction" },
   ov: { url: "/assets/images/SV.png", isPercent: true, label: "Omnivamp" },
+  manaRegen: { url: "/assets/images/ManaRegen.webp", isPercent: false, label: "Mana Regen" },
 };
 
 export default function StatsDisplay({ stats }: StatsDisplayProps) {
