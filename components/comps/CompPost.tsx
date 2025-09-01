@@ -47,7 +47,7 @@ export default async function CompPost({
     maxCap,
   } = selectedGuide;
   const finalFilter = finalComp.filter(
-    (obj) => championsMap[obj.apiName].hexIndex
+    (obj) => championsMap[obj.apiName].traits.length
   );
 
   const t = await getTranslations("tierlist.metaTitle");

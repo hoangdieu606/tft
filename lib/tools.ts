@@ -27,8 +27,11 @@ export const teamCode = (
   setNumber: number
 ) => {
   let hexIndexSring = "02";
+  const finalFilter = finalComp.filter(
+    (obj) => championsMap[obj.apiName].traits.length
+  );
  
-  finalComp.forEach((champ) => {
+  finalFilter.forEach((champ) => {
     const hexIndex = championsMap[champ.apiName]?.hexIndex;
     if (hexIndex) {
       hexIndexSring += hexIndex;
