@@ -100,7 +100,7 @@ export interface FinalComp {
 
 export interface Guide {
   altBuilds: AltBuild[];
-  anomaliedChampions: string[];
+  anomaliedChampions: Record<string, string>[];
   maxCap: AltBuild[];
   anomaliesOverride: Record<string, any>[];
   augmentTypes: string[];

@@ -7,7 +7,7 @@ interface ChessBoardProps {
   championsMap: Record<string, Champion>;
   itemsMap: Record<string, Item>;
   traitsMap: Record<string, Trait>;
-  anomaliedChampions?: string[];
+  anomaliedChampions?: Record<string, string>[];
 }
 
 export default function ChessBoard({

@@ -61,17 +61,17 @@ interface StickerProps {
 
 const Sticker = ({ sticker }: StickerProps) => {
   const style =
-    "absolute w-[28px] h-[28px] z-10 right-[10px] -top-[2px] flex justify-center items-center";
+    "absolute w-7 h-7 z-10 right-[10px] -top-[2px] flex justify-center items-center";
   let tooltipTitle = "";
   let icon = null;
 
   if (sticker === 2) {
-    tooltipTitle = "Lên hạng";
+    tooltipTitle = "Rising";
     icon = (
       <ArrowUpCircleIcon className="absolute inset-0 h-full w-full text-lime-500 fill-[#0f1510]" />
     );
   } else if (sticker === 3) {
-    tooltipTitle = "Xuống hạng";
+    tooltipTitle = "Falling";
     icon = (
       <ArrowDownCircleIcon className="absolute inset-0 h-full w-full text-red-500 fill-[#0f1510]" />
     );
@@ -93,11 +93,12 @@ const Sticker = ({ sticker }: StickerProps) => {
           sx: {
             backgroundColor: "#0f1510 !important",
             borderRadius: "4px !important",
+            border: "1px solid var(--color-slate-800)",
             color: "#fff !important",
             padding: "4px 8px !important",
             fontSize: "0.6875rem !important",
             maxWidth: "300px",
-            margin: "2px",
+            margin: "2px 2px 4px !important",
             wordWrap: "break-word",
             fontWeight: 500,
           },

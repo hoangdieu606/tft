@@ -1,15 +1,14 @@
 "use client";
-import { Menu, MenuButton, MenuItem, MenuItems } from "@headlessui/react";
 import {
-  EllipsisHorizontalIcon,
   XMarkIcon,
-  ClipboardIcon,
+  DocumentIcon,
   LinkIcon,
-  WrenchScrewdriverIcon,
-} from "@heroicons/react/16/solid";
+  WrenchIcon,
+} from "@heroicons/react/20/solid";
 import { FinalComp, Champion, Carousel, Augment } from "@/lib/types";
 import { copyToClipboard, teamCode } from "@/lib/tools";
-import { Link, useRouter } from "@/i18n/navigation";
+import { useRouter } from "@/i18n/navigation";
+import Tooltip from "@mui/material/Tooltip";
 
 interface CompHeadCoppyProps {
   finalComp: FinalComp[];
@@ -20,6 +19,56 @@ interface CompHeadCoppyProps {
   currentSet: number;
   filterType?: string;
 }
+
+interface ButtonListProps {
+  tooltipTitle: string;
+  icon: React.ComponentType<{ className: string }>;
+  onClick: () => void;
+  ariaLabel: string;
+}
+
+const ButtonList = ({
+  tooltipTitle,
+  icon: Icon,
+  onClick,
+  ariaLabel,
+}: ButtonListProps) => {
+  const buttonClasses =
+    "bg-gradient-to-r from-blue-500 to-purple-500 py-1 px-4 rounded-full hover:bg-green-700 focus:outline-none focus:ring-2 focus:ring-white focus:ring-opacity-75 transition-colors cursor-pointer";
+  const heroiconsStyle = "size-4 fill-white";
+
+  return (
+    <Tooltip
+      title={tooltipTitle}
+      placement="top"
+      componentsProps={{
+        tooltip: {
+          sx: {
+            backgroundColor: "#0f1510 !important",
+            borderRadius: "4px !important",
+            border: "1px solid var(--color-slate-800)",
+            color: "#fff !important",
+            padding: "4px 8px !important",
+            fontSize: "0.6875rem !important",
+            maxWidth: "300px",
+            margin: "2px",
+            wordWrap: "break-word",
+            fontWeight: 500,
+          },
+        },
+      }}
+    >
+      <button
+        onClick={onClick}
+        className={buttonClasses}
+        aria-label={ariaLabel}
+      >
+        <Icon className={heroiconsStyle} />
+      </button>
+    </Tooltip>
+  );
+};
+
 export default function CompHeadCoppy({
   finalComp,
   augments,
@@ -43,20 +92,15 @@ export default function CompHeadCoppy({
 
   // handleDirect
   const handleDirect = () => {
-    // Chuyển đổi Carousel[] thành Augment[]
     const selectedAugments = augments
       ? augments
-          .map((carousel) => {
-            const augment = augmentsMap[carousel.apiName];
-            return augment;
-          })
-          .filter((aug): aug is Augment => !!aug) // Lọc ra các giá trị undefined và đảm bảo kiểu dữ liệu
+          .map((carousel) => augmentsMap[carousel.apiName])
+          .filter((aug): aug is Augment => !!aug)
       : [];
 
     sessionStorage.setItem("finalComp", JSON.stringify(finalComp));
     sessionStorage.setItem("augments", JSON.stringify(selectedAugments));
 
-    // Điều hướng đến trang builder hoặc builder-revival
     if (setNumber === currentSet) {
       router.push("/builder");
     } else if (setNumber + 1 === currentSet) {
@@ -66,67 +110,56 @@ export default function CompHeadCoppy({
     }
   };
 
-  return (
-    <div className="absolute top-4 right-4 flex gap-3">
-      <Menu>
-        <MenuButton className="bg-green-500 w-full px-4 py-[2px] rounded-full focus:not-data-focus:outline-none data-focus:outline data-focus:outline-white data-hover:bg-green-700 data-open:bg-green-700 cursor-pointer">
-          <EllipsisHorizontalIcon className="size-4 fill-black" />
-        </MenuButton>
+  // handleClose
+  const handleClose = () => {
+    if (setNumber === currentSet) {
+      router.push("/tierlist/style/all");
+    } else if (setNumber + 1 === currentSet) {
+      router.push("/tierlist-finally");
+    } else {
+      router.push("/tierlist-revival");
+    }
+  };
 
-        <MenuItems
-          transition
-          className="absolute right-0 mt-8 w-48 flex flex-col gap-1 text-black rounded-xl border border-white/5 bg-slate-950 p-1 text-sm/6 transition duration-100 ease-out [--anchor-gap:--spacing(1)] focus:outline-none data-closed:scale-95 data-closed:opacity-0"
-        >
-          <MenuItem>
-            <button
-              className="bg-green-500 group flex w-full items-center gap-2 rounded-lg px-3 py-1.5 data-focus:bg-green-700 cursor-pointer"
-              onClick={handleCopyTeamCode}
-            >
-              <ClipboardIcon className="size-4 fill-black" />
-              Copy TeamCode
-              <kbd className="ml-auto hidden font-sans text-xs text-white/50 group-data-focus:inline">
-                ⌘C
-              </kbd>
-            </button>
-          </MenuItem>
-          <MenuItem>
-            <button
-              className="bg-green-500 group flex w-full items-center gap-2 rounded-lg px-3 py-1.5 data-focus:bg-green-700 cursor-pointer"
-              onClick={handleCopyLink}
-            >
-              <LinkIcon className="size-4 fill-black" />
-              Copy Link
-              <kbd className="ml-auto hidden font-sans text-xs text-white/50 group-data-focus:inline">
-                ⌘L
-              </kbd>
-            </button>
-          </MenuItem>
-          <MenuItem>
-            <button
-              className="bg-green-500 group flex w-full items-center gap-2 rounded-lg px-3 py-1.5 data-focus:bg-green-700 cursor-pointer"
-              onClick={handleDirect}
-            >
-              <WrenchScrewdriverIcon className="size-4 fill-black" />
-              Open in builder
-              <kbd className="ml-auto hidden font-sans text-xs text-white/50 group-data-focus:inline">
-                ⌘O
-              </kbd>
-            </button>
-          </MenuItem>
-        </MenuItems>
-      </Menu>
-      <Link
-        href={
-          setNumber === currentSet
-            ? "/tierlist/style/all"
-            : setNumber + 1 === currentSet
-            ? "/tierlist-finally"
-            : "/tierlist-revival"
-        }
-        className="bg-green-500 w-full px-4 py-[2px] rounded-full hover:bg-green-700 data-focus:bg-green-700 cursor-pointer"
-      >
-        <XMarkIcon className="size-4 fill-black" />
-      </Link>
+  // Mảng cấu hình cho các nút
+  const buttonConfigs = [
+    {
+      tooltipTitle: "Copy Team Code",
+      icon: DocumentIcon,
+      onClick: handleCopyTeamCode,
+      ariaLabel: "Copy Team Code",
+    },
+    {
+      tooltipTitle: "Copy Link",
+      icon: LinkIcon,
+      onClick: handleCopyLink,
+      ariaLabel: "Copy Link",
+    },
+    {
+      tooltipTitle: "Open in Builder",
+      icon: WrenchIcon,
+      onClick: handleDirect,
+      ariaLabel: "Open in Builder",
+    },
+    {
+      tooltipTitle: "Close",
+      icon: XMarkIcon,
+      onClick: handleClose,
+      ariaLabel: "Close",
+    },
+  ];
+
+  return (
+    <div className="absolute top-2 right-2 md:top-4 md:right-4 flex gap-3">
+      {buttonConfigs.map((config, idx) => (
+        <ButtonList
+          key={idx}
+          tooltipTitle={config.tooltipTitle}
+          icon={config.icon}
+          onClick={config.onClick}
+          ariaLabel={config.ariaLabel}
+        />
+      ))}
     </div>
   );
 }

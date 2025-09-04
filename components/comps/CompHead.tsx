@@ -55,9 +55,9 @@ export default async function CompHead({
 
   return (
     <div
-      className={`tier-${tier} flex flex-col gap-8 sm:flex-row md:border-2 md:border-green-900 md:px-8 py-8 md:py-6 relative`}
+      className={`tier-${tier} flex flex-col gap-8 sm:flex-row md:border-2 md:border-green-900 md:px-8 py-8 md:py-6  relative`}
     >
-      <div className="flex flex-col gap-4 md:justify-between sm:w-1/2">
+      <div className="flex flex-col gap-4 mt-4 md:justify-between sm:w-1/2">
         <div className="flex flex-col gap-3 justify-center items-center font-semibold">
           <div className="absolute w-[400px] h-[450px] bg-[image:radial-gradient(ellipse_at_top_left,var(--tier-gradient)_400px)] pointer-events-none z-0 top-0 left-0" />
           <div className="w-[150px] h-[150px] relative flex [filter:drop-shadow(var(--tier-bg)_0px_0px_10px)]">
@@ -119,9 +119,9 @@ export default async function CompHead({
         </div>
       </div>
       <div className="flex flex-col gap-4 justify-center items-center font-semibold sm:w-1/2">
-        <div className="flex flex-col gap-2 sm:gap-4 justify-center items-center sm:mt-6">
+        <div className="flex flex-col gap-2 justify-center items-center sm:mt-6 md:mt-10">
           <h2 className="uppercase text-center">{translate("h2")}</h2>
-          <div className="flex flex-wrap justify-center gap-3 sm:gap-5 sm:mt-2 w-[300px]">
+          <div className="flex flex-wrap justify-center gap-3 w-[300px]">
             {augments.map(({ apiName }) => (
               <IconTooltip
                 key={apiName}
@@ -145,13 +145,13 @@ export default async function CompHead({
                 key={index}
                 className="flex justify-center items-center gap-2"
               >
-                <div className="flex flex-col justify-around items-center w-16 h-20 rounded-xl bg-[linear-gradient(150deg,#04190c_50%,#065513)] border border-transparent border-t-[#16dc4c] text-xs p-2 pb-1">
+                <div className="flex flex-col justify-around items-center w-14 h-18 rounded-xl bg-[linear-gradient(150deg,#04190c_50%,#065513)] text-xs p-2 pb-1">
                   <Image
                     src={`/assets/images/${toLower(value)}.png`}
-                    width={56}
-                    height={56}
+                    width={44}
+                    height={44}
                     alt={value}
-                    className="h-auto w-full"
+                    className="h-auto w-44"
                   />
                   <span>{value}</span>
                 </div>
@@ -166,7 +166,7 @@ export default async function CompHead({
                   >
                     <path
                       d="M137.225 81.825L55.625 8.625C34.325-10.475.525 4.625.525 33.225v146.3c0 28.6 33.8 43.7 55.1 24.6l81.6-73.2c14.6-13.1 14.6-36.1 0-49.2z"
-                      fill="#FFC808"
+                      fill="green"
                     />
                   </svg>
                 )}
@@ -180,15 +180,15 @@ export default async function CompHead({
           </span>
           <p>{parse(augmentsTip)}</p>
         </div>
-        <CompHeadCoppy
-          finalComp={finalComp}
-          augments={augments}
-          championsMap={championsMap}
-          augmentsMap={augmentsMap}
-          setNumber={setNumber}
-          currentSet={currentSet}
-        />
       </div>
+      <CompHeadCoppy
+        finalComp={finalComp}
+        augments={augments}
+        championsMap={championsMap}
+        augmentsMap={augmentsMap}
+        setNumber={setNumber}
+        currentSet={currentSet}
+      />
     </div>
   );
 }

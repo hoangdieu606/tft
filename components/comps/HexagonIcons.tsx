@@ -18,7 +18,7 @@ interface HexagonIconsProps {
   styleNotItem?: string;
   sizeHexagon?: string;
   isPlayer?: boolean;
-  anomaliedChampions?: string[];
+  anomaliedChampions?: Record<string, string>[];
 }
 
 function HexagonIcons({
@@ -65,7 +65,7 @@ function HexagonIcons({
         sizeHexagon ? sizeHexagon : "w-full aspect-square",
         anomaliedChampions &&
           champ &&
-          anomaliedChampions.includes(champ.id) &&
+          (anomaliedChampions||[]).some(obj=>obj.apiName === champ.apiName) &&
           "[filter:drop-shadow(0_0_2px_var(--color-lime-400))_drop-shadow(0_0_4px_var(--color-lime-400))]"
       )}
     >
