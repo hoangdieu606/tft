@@ -11,7 +11,7 @@ import {
   getPowerUpsChamp,
   getPowerUpsChampApi,
 } from "@/lib/getData";
-import FacebookComments from "@/components/FacebookComments";
+// import FacebookComments from "@/components/FacebookComments";
 
 interface PageProps {
   params: Promise<{ slug: string; locale: string }>;
