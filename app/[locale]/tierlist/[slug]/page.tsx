@@ -110,9 +110,9 @@ export default async function TierDetailPage({ params }: PageProps) {
         championsIdMap={championsIdMap}
       />
       {/* Thêm phần bình luận Facebook */}
-      <div className="mt-8 bg-white rounded-sm">
+      {/* <div className="mt-8 bg-white rounded-sm">
         <FacebookComments />
-      </div>
+      </div> */}
     </>
   );
 }
