@@ -11,6 +11,7 @@ import {
   getPowerUpsChamp,
   getPowerUpsChampApi,
 } from "@/lib/getData";
+import FacebookComments from "@/components/FacebookComments";
 
 interface PageProps {
   params: Promise<{ slug: string; locale: string }>;
@@ -95,17 +96,23 @@ export default async function TierDetailPage({ params }: PageProps) {
   const augmentsMap = keyBy(dataAugments.data, "apiName");
 
   return (
-    <CompPost
-      selectedGuide={guide}
-      championsMap={championsMap}
-      traitsMap={traitsMap}
-      itemsMap={itemsMap}
-      augmentsMap={augmentsMap}
-      setNumber={setNumber}
-      currentSet={setNumber}
-      powerups={powerups}
-      powerupChampions={{ powerupChamp, powerupChampApi }}
-      championsIdMap={championsIdMap}
-    />
+    <>
+      <CompPost
+        selectedGuide={guide}
+        championsMap={championsMap}
+        traitsMap={traitsMap}
+        itemsMap={itemsMap}
+        augmentsMap={augmentsMap}
+        setNumber={setNumber}
+        currentSet={setNumber}
+        powerups={powerups}
+        powerupChampions={{ powerupChamp, powerupChampApi }}
+        championsIdMap={championsIdMap}
+      />
+      {/* Thêm phần bình luận Facebook */}
+      <div className="mt-8 bg-white rounded-sm">
+        <FacebookComments />
+      </div>
+    </>
   );
 }

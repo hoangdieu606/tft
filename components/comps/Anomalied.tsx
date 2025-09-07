@@ -14,7 +14,10 @@ interface AnomaliedProps {
   traitsMap: Record<string, Trait>;
   style?: string;
 }
-
+/* 
+anomalied: {apiName:string}
+anomaliesOverride: []
+ */
 export default function Anomalied({
   anomalied,
   powerups,
@@ -29,18 +32,18 @@ export default function Anomalied({
     return;
   }
 
-  // anomalied là id hoặc object có key apiName
+  // Nếu anomalied là id
   let anomalieChamp = powerupChampions.powerupChamp[anomalied];
 
-  // Nếu anomalied không phải id
+  // Nếu anomalied không phải id mà object có key apiName
   if (!anomalieChamp) {
     anomalieChamp = powerupChampions.powerupChampApi[anomalied.apiName];
   }
 
-  // anomalied là id hoặc object có key {apiName:string}
+  // Nếu anomalied là id
   let anomaliedId = championsIdMap[anomalied]?.apiName;
 
-  // Nếu anomalied không phải id
+  // Nếu anomalied không phải id mà object có key apiName
   if (!anomaliedId) {
     anomaliedId = championsMap[anomalied.apiName]?.apiName;
   }
@@ -85,6 +88,7 @@ export default function Anomalied({
                   <PowerCard
                     name={powerups[id].name}
                     desc={powerups[id].desc}
+                    set15_mechanic={powerups[id].set15_mechanic}
                   />
                 }
                 className="grow text-center"
