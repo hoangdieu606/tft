@@ -41,7 +41,7 @@ export default function LocaleSwitcherSelect({
         isPending && "transition-opacity [&:disabled]:opacity-30"
       )}
     >
-      <GlobeAltIcon className="size-5 md:size-6 absolute top-1 left-1/2 transform -translate-x-1/2 md:top-1/2 md:left-2 lg:left-6 md:translate-x-0 md:-translate-y-1/2" />
+      <GlobeAltIcon className="size-5 md:size-6 absolute top-1 left-1/2 transform -translate-x-1/2 md:top-1/2 md:left-2 lg:left-6 md:translate-x-0 md:-translate-y-1/2 pointer-events-none" />
       <select
         className="flex text-center items-end md:items-center bg-transparent w-full h-full py-1 md:px-2 text-white rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 cursor-pointer"
         defaultValue={defaultValue}
