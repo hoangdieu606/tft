@@ -31,7 +31,7 @@ export default function TraitCard({
     <div className={`trait-${type} overflow-hidden ${styles.container}`}>
       <div
         className={clsx(
-          "flex justify-start items-center gap-2 text-gray-900 p-2",
+          "flex justify-start items-center gap-2 text-gray-900 font-black p-2",
           type === "origin" ? "bg-yellow-300" : "bg-pink-400"
         )}
       >
@@ -42,55 +42,53 @@ export default function TraitCard({
           height={styles.traitIconSize}
           className="filter brightness-[0.1] invert-0"
         />
-        <h3 className={styles.nameText}>{name}</h3>
+        <div className={styles.nameText}>{name}</div>
       </div>
       <div className={styles.padding}>
-        <div className="min-h-[60px]">
-          <div className="flex flex-wrap gap-2">
-            {champions.length > 0
-              ? champions.map(
-                  (champApi) =>
-                    championsMap[champApi] &&
-                    (traitsMap ? (
-                      <IconTooltip
-                        key={champApi}
-                        tooltipContent={
-                          <ChampionCard
-                            champion={championsMap[champApi]}
-                            traitsMap={traitsMap}
-                            styles={championCardTooltipStyles}
-                          />
-                        }
-                        className={`champ-cost-${championsMap[champApi].cost}`}
-                      >
-                        <Image
-                          src={championsMap[champApi].icon}
-                          alt={championsMap[champApi].name}
-                          width={styles.champIconSize}
-                          height={styles.champIconSize}
-                          className="champ-border rounded-lg"
+        <div className="flex flex-wrap gap-2 pb-4">
+          {champions.length > 0
+            ? champions.map(
+                (champApi) =>
+                  championsMap[champApi] &&
+                  (traitsMap ? (
+                    <IconTooltip
+                      key={champApi}
+                      tooltipContent={
+                        <ChampionCard
+                          champion={championsMap[champApi]}
+                          traitsMap={traitsMap}
+                          styles={championCardTooltipStyles}
                         />
-                      </IconTooltip>
-                    ) : (
-                      <div
-                        key={championsMap[champApi].id}
-                        className={`champ-cost-${championsMap[champApi].cost}`}
-                      >
-                        <Image
-                          src={championsMap[champApi].icon}
-                          alt={championsMap[champApi].name}
-                          width={styles.champIconSize}
-                          height={styles.champIconSize}
-                          className="champ-border rounded-lg"
-                        />
-                      </div>
-                    ))
-                )
-              : null}
-          </div>
+                      }
+                      className={`champ-cost-${championsMap[champApi].cost}`}
+                    >
+                      <Image
+                        src={championsMap[champApi].icon}
+                        alt={championsMap[champApi].name}
+                        width={styles.champIconSize}
+                        height={styles.champIconSize}
+                        className="champ-border rounded-lg"
+                      />
+                    </IconTooltip>
+                  ) : (
+                    <div
+                      key={championsMap[champApi].id}
+                      className={`champ-cost-${championsMap[champApi].cost}`}
+                    >
+                      <Image
+                        src={championsMap[champApi].icon}
+                        alt={championsMap[champApi].name}
+                        width={styles.champIconSize}
+                        height={styles.champIconSize}
+                        className="champ-border rounded-lg"
+                      />
+                    </div>
+                  ))
+              )
+            : null}
         </div>
         <div>
-          <p className="my-5">{parse(desc)}</p>
+          <p className="font-bold text-xs opacity-80">{parse(desc)}</p>
         </div>
       </div>
     </div>

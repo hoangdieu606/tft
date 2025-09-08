@@ -60,7 +60,7 @@ export default function Anomalied({
   return (
     <div
       className={clsx(
-        "flex gap-4 p-4 border-2 border-green-900 rounded-lg justify-center items-center w-full md:w-80",
+        "flex gap-5 p-4 border-2 border-green-900 rounded-lg justify-center items-center w-full md:w-80",
         style
       )}
     >
@@ -73,30 +73,29 @@ export default function Anomalied({
           sizeHexagon="w-20 h-20"
         />
       </div>
-      <div className="flex flex-col grow">
+      <div className="flex flex-col gap-4">
         {anomalieChamp.map((id: any, index: any) => (
-          <div key={index} className="flex flex-col gap-2 py-3 text-sm">
-            <h3
-              className={clsx(
-                "flex justify-center bg-slate-800 py-2 px-2 rounded-lg",
-                index === 0 &&
-                  "bg-gradient-to-r from-blue-500 to-purple-500 transition-colors"
-              )}
+          <h3
+            key={index}
+            className={clsx(
+              "flex justify-center bg-slate-800 text-sm max-w-60 py-2 px-3 rounded-lg",
+              index === 0 &&
+                "bg-gradient-to-r from-blue-500 to-purple-500 transition-colors"
+            )}
+          >
+            <IconTooltip
+              tooltipContent={
+                <PowerCard
+                  name={powerups[id].name}
+                  desc={powerups[id].desc}
+                  set15_mechanic={powerups[id].set15_mechanic}
+                />
+              }
+              className="grow text-center"
             >
-              <IconTooltip
-                tooltipContent={
-                  <PowerCard
-                    name={powerups[id].name}
-                    desc={powerups[id].desc}
-                    set15_mechanic={powerups[id].set15_mechanic}
-                  />
-                }
-                className="grow text-center"
-              >
-                {powerups[id].name}
-              </IconTooltip>
-            </h3>
-          </div>
+              {powerups[id].name}
+            </IconTooltip>
+          </h3>
         ))}
       </div>
     </div>

@@ -15,7 +15,7 @@ export default function AugmentCard({
   augment,
   styles = augmentCardTooltipStyles,
 }: AugmentCardProps) {
-  const { icon, name, desc, tier2 } = augment ?? {};
+  const { icon, name, desc, tier2, tags } = augment ?? {};
   if (!name || !icon) {
     return "augment undefined";
   }
@@ -31,11 +31,21 @@ export default function AugmentCard({
           height={styles.iconSize}
           className="max-w-none"
         />
-        <span className="tier-color">{tier2}</span>
+        <span className="tier-color font-black">{tier2}</span>
       </div>
       <div className="flex flex-col gap-2">
-        <h3 className="text-sm">{name}</h3>
-        <div>{parse(desc)}</div>
+        <div className="font-black text-base">{name}</div>
+        <div className="flex flex-wrap gap-2">
+          {(tags||[]).map((stage, index) => (
+            <span
+              key={index}
+              className="rounded-lg px-3 py-0.5 text-xs font-bold bg-white/10"
+            >
+              {stage}
+            </span>
+          ))}
+        </div>
+        <div className="font-bold text-xs opacity-90">{parse(desc)}</div>
       </div>
     </div>
   );

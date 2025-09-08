@@ -8,7 +8,7 @@ import { GoogleAnalytics } from "@next/third-parties/google";
 import GoogleAdsense from "@/components/GoogleAdsense";
 import AdBanner from "@/components/AdBanner";
 import Footer from "@/components/Footer";
-import {setRequestLocale} from 'next-intl/server';
+import { setRequestLocale } from "next-intl/server";
 // import AdsenseRefresher from "@/lib/AdsenseRefresher";
 
 import { NextIntlClientProvider, hasLocale } from "next-intl";
@@ -17,15 +17,14 @@ import { routing } from "@/i18n/routing";
 
 const nunitoSans = Nunito_Sans({
   subsets: ["latin"],
-  weight: ["400", "700"],
+  weight: ["400", "600", "700", "900"],
   variable: "--font-nunito-sans",
 });
 const nunito = Nunito({
   subsets: ["latin"],
-  weight: ["400", "700"],
+  weight: ["400", "600", "700", "900"],
   variable: "--font-nunito",
 });
-
 
 export const metadata: Metadata = {
   title: "Hướng dẫn DTCL | TFT Guide",
@@ -50,7 +49,7 @@ export default async function RootLayout({
   }
   // Enable static rendering
   setRequestLocale(locale);
-  
+
   return (
     <html
       lang={locale}

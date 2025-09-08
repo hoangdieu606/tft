@@ -40,9 +40,9 @@ export function ChampionCard({
       aria-labelledby={`champ-${apiName}`}
     >
       <div
-        className={`champ-bg flex justify-between items-center ${styles.padding}`}
+        className={`champ-bg flex justify-between items-center font-black ${styles.padding}`}
       >
-        <h3 className={styles.nameText}>{name}</h3>
+        <div className={styles.nameText}>{name}</div>
         <span
           className={`flex items-center font-semibold gap-1 ${styles.nameText}`}
         >
@@ -104,20 +104,20 @@ export function ChampionCard({
               />
             </div>
             <div>
-              <h4>{abilityName}</h4>
-              <p className="flex items-center gap-1 mt-1">
+              <div className="font-bold">{abilityName}</div>
+              <div className="flex items-center gap-1 mt-1">
                 <Image
                   src="/assets/images/Mana.png"
                   alt="mana"
-                  width={20}
-                  height={20}
-                  className={styles.goldManaIcon}
+                  width={16}
+                  height={16}
+                  className="w-4 h-4"
                 />
                 {mana}
-              </p>
+              </div>
             </div>
           </div>
-          <div>{parse(ability)}</div>
+          <div className="font-bold text-xs opacity-80">{parse(ability)}</div>
         </div>
       </div>
     </div>

@@ -47,9 +47,9 @@ export default function ItemCard({
           )}
         />
 
-        <span className="tier-color">{tier}</span>
+        <span className="tier-color font-black">{tier}</span>
         {itemComps.length > 0 && (
-          <span className="flex flex-col items-center p-1 gap-1 bg-white/10">
+          <span className="flex flex-col items-center p-1 gap-0.5 rounded-sm bg-white/10">
             <span>
               <Image
                 src={itemCompIcon1}
@@ -74,11 +74,11 @@ export default function ItemCard({
       <div className="flex flex-col gap-2">
         <div className="flex flex-col gap-1">
           <div>
-            <h3 className="text-sm">{name}</h3>
+            <div className="font-black text-base">{name}</div>
           </div>
           <StatsDisplay stats={stats} />
         </div>
-        <div>{parse(desc)}</div>
+        <div className="font-bold text-xs opacity-80">{parse(desc)}</div>
       </div>
     </div>
   );

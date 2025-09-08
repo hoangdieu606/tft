@@ -42,7 +42,7 @@ export default function StatsDisplay({ stats }: StatsDisplayProps) {
         return (
           <span
             key={stat}
-            className="flex items-center gap-1 text-sm"
+            className="flex items-center gap-1 text-xs font-bold"
             title={label}
           >
             <Image

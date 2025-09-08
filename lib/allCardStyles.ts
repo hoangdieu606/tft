@@ -39,7 +39,7 @@ export const augmentCardTooltipStyles: AugmentCardStyles = {
 export const itemCardListStyles: ItemCardStyles = {
   container: "w-full md:max-w-xs p-4 gap-4 bg-gray-900 text-sm",
   IconSize: 44,
-  compIconSize: 24,
+  compIconSize: 20,
 };
 export const itemCardTooltipStyles: ItemCardStyles = {
   container: "w-2xs p-4 gap-4 bg-zinc-950 text-xs border border-(--tier-color)",
@@ -48,7 +48,7 @@ export const itemCardTooltipStyles: ItemCardStyles = {
 };
 /* Trait */
 export const traitCardListStyles: TraitCardStyles = {
-  container: "text-sm bg-stone-900 rounded-lg w-full sm:w-72 min-h-[440px]",
+  container: "text-sm bg-stone-900 rounded-lg w-full sm:w-72",
   padding: "p-4",
   nameText: "text-base",
   traitIconSize: 30,
@@ -56,34 +56,34 @@ export const traitCardListStyles: TraitCardStyles = {
 };
 
 export const traitCardTooltipStyles: TraitCardStyles = {
-  container: "text-xs md:text-sm bg-slate-900 rounded-lg w-[250px] min-h-[390px]",
+  container: "text-xs md:text-sm bg-slate-900 rounded-lg w-62",
   padding: "p-3",
   nameText: "text-sm",
   traitIconSize: 24,
-  champIconSize: 30,
+  champIconSize: 36,
 };
 
 /* Champion */
 export const championCardListStyles: ChampionCardStyles = {
-  container: "text-sm bg-[#1e1e1e] w-full sm:w-[288px] min-h-110",
+  container: "text-sm bg-slate-950 w-full sm:w-70",
   padding: "p-4",
   nameText: "text-base",
-  goldManaIcon: "w-[20px] h-[20px]",
-  traitIcon: "w-[18px] h-[18px]",
-  abilityIcon: "w-[40px] h-[40px]",
-  championIcon: "w-[70px] h-[70px]",
-  iconSize: 70,
+  goldManaIcon: "w-5 h-5",
+  traitIcon: "w-4 h-4",
+  championIcon: "w-17 h-17",
+  abilityIcon: "w-10 h-10",
+  iconSize: 68,
   iconAbilitySize: 40,
 };
 
 export const championCardTooltipStyles: ChampionCardStyles = {
-  container: "text-xs md:text-sm bg-[#333] w-[247px] min-h-90",
+  container: "text-xs md:text-sm bg-slate-900 w-62",
   padding: "p-3",
   nameText: "text-sm",
-  goldManaIcon: "w-[18px] h-[18px]",
-  traitIcon: "w-[16px] h-[16px]",
-  championIcon: "w-[44px] h-[44px]",
-  abilityIcon: "w-[30px] h-[30px]",
-  iconSize: 44,
-  iconAbilitySize: 30,
+  goldManaIcon: "w-4 h-4",
+  traitIcon: "w-4 h-4",
+  championIcon: "w-11 h-11",
+  abilityIcon: "w-7 h-7",
+  iconSize: 48,
+  iconAbilitySize: 28,
 };

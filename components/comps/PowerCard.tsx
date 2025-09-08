@@ -43,7 +43,7 @@ export default function PowerCard({
   set15_mechanic,
 }: PowerCardProps) {
   return (
-    <div className="py-2 px-4 bg-slate-950 rounded-lg w-80 flex flex-col gap-2 border border-slate-600">
+    <div className="py-2 px-4 bg-slate-950 rounded-lg w-full flex flex-col gap-2 border border-slate-600">
       <div className="flex gap-3 items-center">
         <Image
           src="/assets/images/powerup-icon.png"
@@ -78,7 +78,7 @@ export default function PowerCard({
             );
           })}
       </div>
-      <div className="font-semibold text-xs opacity-90">{parse(desc)}</div>
+      <div className="font-bold text-xs opacity-90">{parse(desc)}</div>
     </div>
   );
 }
