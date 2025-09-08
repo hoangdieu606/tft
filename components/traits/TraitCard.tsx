@@ -28,7 +28,13 @@ export default function TraitCard({
     return "trait undefined";
   }
   return (
-    <div className={`trait-${type} overflow-hidden ${styles.container}`}>
+    <div
+      className={clsx(
+        `trait-${type} overflow-hidden border-2`,
+        styles.container,
+        type === "origin" ? "border-yellow-300" : "border-pink-400"
+      )}
+    >
       <div
         className={clsx(
           "flex justify-start items-center gap-2 text-gray-900 font-black p-2",

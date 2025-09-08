@@ -36,19 +36,19 @@ export function ChampionCard({
 
   return (
     <div
-      className={`champ-cost-${cost} flex flex-col text-white text-sm rounded-lg overflow-hidden ${styles.container}`}
+      className={`champ-cost-${cost} flex flex-col text-white text-sm font-bold rounded-lg overflow-hidden border-2 border-(--border-color-cost) ${styles.container}`}
       aria-labelledby={`champ-${apiName}`}
     >
       <div
-        className={`champ-bg flex justify-between items-center font-black ${styles.padding}`}
+        className={`champ-bg flex justify-between items-center font-black py-2 px-3`}
       >
         <div className={styles.nameText}>{name}</div>
         <span
-          className={`flex items-center font-semibold gap-1 ${styles.nameText}`}
+          className={`flex items-center gap-1 ${styles.nameText}`}
         >
           {cost}
           <Image
-            src="/assets/images/gold.png"
+            src="/assets/images/gold.webp"
             alt="gold icon"
             width={20}
             height={20}
@@ -57,7 +57,7 @@ export function ChampionCard({
         </span>
       </div>
       <div className={styles.padding}>
-        <div className="flex justify-between mb-4">
+        <div className="flex justify-between items-center mb-4">
           {icon ? (
             <Image
               src={icon}
@@ -72,7 +72,7 @@ export function ChampionCard({
           <div className="flex flex-col gap-1">
             {champTraits.map((trait, index) =>
               trait ? (
-                <span key={index} className={`flex items-center gap-1`}>
+                <span key={index} className={`flex items-center gap-1 rounded-lg bg-slate-800 px-2 py-1 text-xs`}>
                   {trait.icon && (
                     <Image
                       src={trait.icon}
@@ -86,7 +86,7 @@ export function ChampionCard({
                 </span>
               ) : (
                 <span key={index} className="text-red-500">
-                  Trait không tồn tại
+                  Not Trait
                 </span>
               )
             )}
@@ -104,8 +104,8 @@ export function ChampionCard({
               />
             </div>
             <div>
-              <div className="font-bold">{abilityName}</div>
-              <div className="flex items-center gap-1 mt-1">
+              <div>{abilityName}</div>
+              <div className="flex items-center gap-1">
                 <Image
                   src="/assets/images/Mana.png"
                   alt="mana"
@@ -117,7 +117,7 @@ export function ChampionCard({
               </div>
             </div>
           </div>
-          <div className="font-bold text-xs opacity-80">{parse(ability)}</div>
+          <div className="text-xs opacity-80">{parse(ability)}</div>
         </div>
       </div>
     </div>

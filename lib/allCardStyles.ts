@@ -32,7 +32,7 @@ export const augmentCardListStyles: AugmentCardStyles = {
   iconSize: 64,
 };
 export const augmentCardTooltipStyles: AugmentCardStyles = {
-  container: "w-2xs bg-zinc-950 text-sm border border-(--tier-color)",
+  container: "w-2xs bg-slate-950 text-sm border border-(--tier-color)",
   iconSize: 52,
 };
 /* Item */
@@ -42,48 +42,48 @@ export const itemCardListStyles: ItemCardStyles = {
   compIconSize: 20,
 };
 export const itemCardTooltipStyles: ItemCardStyles = {
-  container: "w-2xs p-4 gap-4 bg-zinc-950 text-xs border border-(--tier-color)",
+  container: "w-2xs p-4 gap-4 bg-slate-950 text-xs border border-(--tier-color)",
   IconSize: 36,
   compIconSize: 16,
 };
 /* Trait */
 export const traitCardListStyles: TraitCardStyles = {
-  container: "text-sm bg-stone-900 rounded-lg w-full sm:w-72",
+  container: "text-sm bg-slate-900 rounded-lg w-full sm:w-72",
   padding: "p-4",
   nameText: "text-base",
-  traitIconSize: 30,
   champIconSize: 44,
+  traitIconSize: 30,
 };
 
 export const traitCardTooltipStyles: TraitCardStyles = {
   container: "text-xs md:text-sm bg-slate-900 rounded-lg w-62",
   padding: "p-3",
   nameText: "text-sm",
-  traitIconSize: 24,
   champIconSize: 36,
+  traitIconSize: 24,
 };
 
 /* Champion */
 export const championCardListStyles: ChampionCardStyles = {
   container: "text-sm bg-slate-950 w-full sm:w-70",
   padding: "p-4",
-  nameText: "text-base",
-  goldManaIcon: "w-5 h-5",
+  nameText: "text-lg",
+  goldManaIcon: "w-4 h-4",
   traitIcon: "w-4 h-4",
-  championIcon: "w-17 h-17",
+  championIcon: "w-15 h-15",
   abilityIcon: "w-10 h-10",
-  iconSize: 68,
+  iconSize: 60,
   iconAbilitySize: 40,
 };
 
 export const championCardTooltipStyles: ChampionCardStyles = {
   container: "text-xs md:text-sm bg-slate-900 w-62",
   padding: "p-3",
-  nameText: "text-sm",
+  nameText: "text-base",
   goldManaIcon: "w-4 h-4",
   traitIcon: "w-4 h-4",
-  championIcon: "w-11 h-11",
-  abilityIcon: "w-7 h-7",
+  championIcon: "w-12 h-12",
+  abilityIcon: "w-9 h-9",
   iconSize: 48,
-  iconAbilitySize: 28,
+  iconAbilitySize: 36,
 };

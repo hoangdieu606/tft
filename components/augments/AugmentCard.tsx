@@ -36,7 +36,7 @@ export default function AugmentCard({
       <div className="flex flex-col gap-2">
         <div className="font-black text-base">{name}</div>
         <div className="flex flex-wrap gap-2">
-          {tags
+          {(tags || [])
             .filter((stage) => ["2-1", "3-2", "4-2"].includes(stage))
             .map((stage, index) => (
               <span

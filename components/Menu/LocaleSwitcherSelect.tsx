@@ -37,13 +37,13 @@ export default function LocaleSwitcherSelect({
   return (
     <label
       className={clsx(
-        "flex flex-col w-full h-[50px] justify-center items-center gap-1 text-xs sm:text-sm md:text-lg md:flex-row md:gap-2 text-white",
+        "flex flex-col w-full h-[50px] justify-center items-center gap-1 text-xs sm:text-sm md:text-lg md:flex-row md:gap-2 text-white relative",
         isPending && "transition-opacity [&:disabled]:opacity-30"
       )}
     >
-      <GlobeAltIcon className="h-5 w-5 md:h-6 md:w-6" />
+      <GlobeAltIcon className="size-5 md:size-6 absolute top-1 left-1/2 transform -translate-x-1/2 md:top-1/2 md:left-2 lg:left-6 md:translate-x-0 md:-translate-y-1/2" />
       <select
-        className="inline-flex bg-transparent w-16 md:w-28 text-white rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 cursor-pointer md:pr-1"
+        className="flex text-center items-end md:items-center bg-transparent w-full h-full py-1 md:px-2 text-white rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 cursor-pointer"
         defaultValue={defaultValue}
         disabled={isPending}
         onChange={onSelectChange}
