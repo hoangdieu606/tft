@@ -10,7 +10,6 @@ interface AnomaliedProps {
   powerupChampions: any;
   anomaliesOverride: Record<string, any>[];
   championsMap: Record<string, Champion>;
-  championsIdMap: Record<string, Champion>;
   traitsMap: Record<string, Trait>;
   style?: string;
 }
@@ -24,29 +23,24 @@ export default function Anomalied({
   powerupChampions,
   anomaliesOverride,
   championsMap,
-  championsIdMap,
   traitsMap,
   style,
 }: AnomaliedProps) {
-  if (!championsIdMap) {
-    return;
-  }
-
   // Nếu anomalied là id
-  let anomalieChamp = powerupChampions.powerupChamp[anomalied];
+  let anomalieChamp = powerupChampions.powerupChampApi[anomalied.apiName];
 
   // Nếu anomalied không phải id mà object có key apiName
-  if (!anomalieChamp) {
-    anomalieChamp = powerupChampions.powerupChampApi[anomalied.apiName];
-  }
+  /* if (!anomalieChamp) {
+    anomalieChamp = powerupChampions.powerupChamp[anomalied];
+  } */
 
-  // Nếu anomalied là id
-  let anomaliedId = championsIdMap[anomalied]?.apiName;
+  // Nếu anomalied là object có key apiName
+  const anomaliedId = championsMap[anomalied.apiName]?.apiName;
 
-  // Nếu anomalied không phải id mà object có key apiName
-  if (!anomaliedId) {
-    anomaliedId = championsMap[anomalied.apiName]?.apiName;
-  }
+  // Nếu anomalied không phải object có key apiName mà là id
+  /* if (!anomaliedId) {
+    anomaliedId = championsIdMap[anomalied]?.apiName;
+  } */
 
   // Nếu có anomaliesOverride riêng
   if (Array.isArray(anomaliesOverride)) {
@@ -66,7 +60,7 @@ export default function Anomalied({
     >
       <div className="py-4">
         <HexagonIcons
-          apiName={championsIdMap && anomaliedId}
+          apiName={anomaliedId}
           championsMap={championsMap}
           traitsMap={traitsMap}
           items={[]}

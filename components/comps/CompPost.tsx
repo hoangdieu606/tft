@@ -11,7 +11,6 @@ import { Champion, Item, Augment, Trait, Guide } from "@/lib/types";
 import AdBanner from "../AdBanner";
 import { getTranslations } from "next-intl/server";
 
-
 interface CompPostProps {
   selectedGuide: Guide;
   championsMap: Record<string, Champion>;
@@ -22,7 +21,6 @@ interface CompPostProps {
   currentSet: number;
   powerups?: any;
   powerupChampions?: any;
-  championsIdMap?: Record<string, Champion>;
 }
 export default async function CompPost({
   selectedGuide,
@@ -34,7 +32,6 @@ export default async function CompPost({
   currentSet,
   powerups,
   powerupChampions,
-  championsIdMap,
 }: CompPostProps) {
   const {
     finalComp,
@@ -52,7 +49,6 @@ export default async function CompPost({
 
   const t = await getTranslations("tierlist.metaTitle");
 
-
   return (
     <div className="w-full mx-[auto] overflow-hidden relative">
       <CompHead
@@ -63,7 +59,7 @@ export default async function CompPost({
         augmentsMap={augmentsMap}
         setNumber={setNumber}
         currentSet={currentSet}
-        translate = {t}
+        translate={t}
       />
       <div className="flex flex-col border-t-2 border-t-green-900 md:border-2 md:border-green-900 pt-6 pb-10 gap-4 -mt-[2px]">
         <h2 className="uppercase text-center">{t("h5")}</h2>
@@ -125,7 +121,7 @@ export default async function CompPost({
       </div>
 
       {/* Dị thường */}
-      {anomaliedChampions.length > 0 && powerups && championsIdMap && (
+      {anomaliedChampions.length > 0 && powerups && (
         <div className="flex flex-col border-t-2 border-t-green-900 md:border-2 md:border-green-900 pt-6 pb-10 gap-4 -mt-[2px]">
           <h2 className="uppercase text-center">{t("h8")}</h2>
           <div className="flex flex-wrap justify-center items-center gap-8">
@@ -134,12 +130,10 @@ export default async function CompPost({
                 key={index}
                 anomalied={anomolied}
                 championsMap={championsMap}
-                championsIdMap={championsIdMap}
                 traitsMap={traitsMap}
                 powerups={powerups}
                 powerupChampions={powerupChampions}
                 anomaliesOverride={anomaliesOverride}
-                // style={index === 0 ? "order-1" : "order-3"}
               />
             ))}
             <div className="w-full">

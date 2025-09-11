@@ -87,11 +87,10 @@ export default async function TierDetailPage({ params }: PageProps) {
     return notFound();
   }
 
-  const championsMap = keyBy(dataChampions.data, "apiName");
-  const championsIdMap = keyBy(dataChampions.data, "id");
   const setNumber = dataChampions.set || 15;
-
+  
   const traitsMap = keyBy(dataTraits.data, "name");
+  const championsMap = keyBy(dataChampions.data, "apiName");
   const itemsMap = keyBy(dataItems.data, "apiName");
   const augmentsMap = keyBy(dataAugments.data, "apiName");
 
@@ -107,7 +106,6 @@ export default async function TierDetailPage({ params }: PageProps) {
         currentSet={setNumber}
         powerups={powerups}
         powerupChampions={{ powerupChamp, powerupChampApi }}
-        championsIdMap={championsIdMap}
       />
       {/* Thêm phần bình luận Facebook */}
       {/* <div className="mt-8 bg-white rounded-sm">
