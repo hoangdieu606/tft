@@ -95,17 +95,17 @@
     "rising": "Lên Hạng",
     "falling": "Xuống Hạng",
     "metaTitle": {
-      "h1": "Phong Cách",
-      "h2": "Những Lõi Mạnh",
-      "h3": "Ưu tiên lõi",
-      "h4": "Mẹo",
-      "h5": "Đội hình hoàn thiện",
-      "h6": "Đội hình đầu trận",
-      "h7": "Ưu tiên trang bị",
-      "h8": "THỨC TỈNH",
-      "h9": "Tạo tác nếu có",
-      "h10": "Ví dụ về xếp đội hình",
-      "h11": "Tips các giai đoạn"
+      "style": "Phong Cách",
+      "bestAugments": "Những Lõi Mạnh",
+      "augsPriority": "Ưu tiên lõi",
+      "tip": "Mẹo",
+      "finalComp": "Đội hình hoàn thiện",
+      "earlyComp": "Đội hình đầu trận",
+      "itemPriority": "Ưu tiên trang bị",
+      "powerup": "THỨC TỈNH",
+      "artifact": "Tạo tác nếu có",
+      "exPosition": "Ví dụ về xếp đội hình",
+      "stageTips": "Tips các giai đoạn"
     }
   },
   "tierlist-augments": {

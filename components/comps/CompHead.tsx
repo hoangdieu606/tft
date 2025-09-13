@@ -7,7 +7,8 @@ import IconTooltip from "../IconTooltip";
 import AugmentCard from "../augments/AugmentCard";
 import ItemCard from "../items/ItemCard";
 import parse from "html-react-parser";
-import AdBanner from "../AdBanner";
+import clsx from "clsx";
+import HexagonIcons from "./HexagonIcons";
 import { getLocale } from "next-intl/server";
 
 interface CompHeadProps {
@@ -19,6 +20,7 @@ interface CompHeadProps {
   setNumber: number;
   currentSet: number;
   translate: any;
+  anomaliedChampions?: Record<string, string>[];
 }
 export default async function CompHead({
   guide,
@@ -29,6 +31,7 @@ export default async function CompHead({
   setNumber,
   currentSet,
   translate,
+  anomaliedChampions,
 }: CompHeadProps) {
   const {
     mainChampion,
@@ -40,7 +43,6 @@ export default async function CompHead({
     style,
     augments,
     augmentTypes,
-    augmentsTip,
     finalComp,
   } = guide;
 
@@ -52,13 +54,16 @@ export default async function CompHead({
 
   const locale = await getLocale();
   const titleLocale = locale === "en" ? metaTitle : title;
+  const finalFilter = finalComp.filter(
+    (obj) => championsMap[obj.apiName].traits.length
+  );
 
   return (
     <div
-      className={`tier-${tier} flex flex-col gap-8 sm:flex-row md:border-2 md:border-green-900 md:px-8 py-8 md:py-6  relative`}
+      className={`tier-${tier} flex flex-col gap-8 md:border-2 md:border-green-900 md:px-8 py-8 md:py-6  relative`}
     >
-      <div className="flex flex-col gap-4 mt-4 md:justify-between sm:w-1/2">
-        <div className="flex flex-col gap-3 justify-center items-center font-semibold">
+      <div className="flex flex-col sm:flex-row">
+        <div className="flex flex-col gap-3 p-4 justify-center items-center font-semibold sm:w-1/2">
           <div className="absolute w-[400px] h-[450px] bg-[image:radial-gradient(ellipse_at_top_left,var(--tier-gradient)_400px)] pointer-events-none z-0 top-0 left-0" />
           <div className="w-[150px] h-[150px] relative flex [filter:drop-shadow(var(--tier-bg)_0px_0px_10px)]">
             <div className="text-(--tier-bg) text-[10rem] leading-none opacity-[.4] font-black absolute h-full -left-[90px]">
@@ -78,7 +83,7 @@ export default async function CompHead({
                 tooltipContent={
                   <AugmentCard augment={augmentsMap[mainAugment.apiName]} />
                 }
-                className="flex justify-center items-center absolute w-[40px] h-[40px] rounded-[50%] bottom-[20px] right-[0] border-4 border-[var(--tier-bg)] bg-[#1e1e1e] [filter:drop-shadow(var(--tier-bg)_0px_0px_10px)] overflow-hidden"
+                className="flex justify-center items-center absolute w-10 h-10 rounded-full bottom-5 right-0 border-4 border-[var(--tier-bg)] bg-slate-900 [filter:drop-shadow(var(--tier-bg)_0px_0px_10px)] overflow-hidden"
               >
                 <Image
                   src={iconAugment}
@@ -96,7 +101,7 @@ export default async function CompHead({
                     itemsMap={itemsMap}
                   />
                 }
-                className="flex justify-center items-center absolute w-[40px] h-[40px] rounded-[50%] bottom-[20px] right-[0] border-4 border-[var(--tier-bg)] bg-[#1e1e1e] [filter:drop-shadow(var(--tier-bg)_0px_0px_10px)] overflow-hidden"
+                className="flex justify-center items-center absolute w-10 h-10 rounded-full bottom-5 right-0 border-4 border-[var(--tier-bg)] bg-slate-900 [filter:drop-shadow(var(--tier-bg)_0px_0px_10px)] overflow-hidden"
               >
                 <Image src={iconItem} width={32} height={32} alt={nameItem} />
               </IconTooltip>
@@ -104,7 +109,7 @@ export default async function CompHead({
           </div>
           <h1 className="uppercase text-lime-500">{parse(titleLocale)}</h1>
           <div className="uppercase text-xs leading-4 font-bold">
-            {translate("h1")}: {style}
+            {translate("style")}: {style}
           </div>
           <CompHeadTraits
             finalComp={finalComp}
@@ -113,72 +118,83 @@ export default async function CompHead({
             itemsMap={itemsMap}
           />
         </div>
-
-        <div className="w-full">
-          <AdBanner adSlot="5199365442" />
+        <div className="flex flex-col gap-4 justify-center items-center font-semibold sm:w-1/2">
+          <div className="flex flex-col gap-2 justify-center items-center sm:mt-6 md:mt-10">
+            <h2 className="uppercase text-center">
+              {translate("bestAugments")}
+            </h2>
+            <div className="flex flex-wrap justify-center gap-3 w-[300px]">
+              {augments.map(({ apiName }) => (
+                <IconTooltip
+                  key={apiName}
+                  tooltipContent={
+                    <AugmentCard augment={augmentsMap[apiName]} />
+                  }
+                >
+                  <Image
+                    src={augmentsMap[apiName].icon}
+                    width={60}
+                    height={60}
+                    alt={augmentsMap[apiName].name}
+                  />
+                </IconTooltip>
+              ))}
+            </div>
+          </div>
+          <div className="flex flex-col gap-4">
+            <h2 className="uppercase text-center">
+              {translate("augsPriority")}
+            </h2>
+            <div className="flex gap-2">
+              {augmentTypes.map((value, index) => (
+                <div
+                  key={index}
+                  className="flex justify-center items-center gap-2"
+                >
+                  <div
+                    className={clsx(
+                      "flex gap-2 items-center px-2 py-1 rounded-xl text-xs font-bold border-1",
+                      value === "ECON" && "border-yellow-600 text-yellow-600",
+                      value === "COMBAT" && "border-red-600 text-red-600",
+                      value === "ITEMS" && "border-green-600 text-green-600",
+                      value === "HERO" && "border-blue-600 text-blue-600",
+                      value === "EMBLEM" && "border-teal-600 text-teal-600"
+                    )}
+                  >
+                    <Image
+                      src={`/assets/images/${toLower(value)}.webp`}
+                      width={16}
+                      height={16}
+                      alt={value}
+                      className={clsx(
+                        "h-3 w-3",
+                        value === "EMBLEM" && "h-4 w-4"
+                      )}
+                    />
+                    <span>{value}</span>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
         </div>
       </div>
-      <div className="flex flex-col gap-4 justify-center items-center font-semibold sm:w-1/2">
-        <div className="flex flex-col gap-2 justify-center items-center sm:mt-6 md:mt-10">
-          <h2 className="uppercase text-center">{translate("h2")}</h2>
-          <div className="flex flex-wrap justify-center gap-3 w-[300px]">
-            {augments.map(({ apiName }) => (
-              <IconTooltip
-                key={apiName}
-                tooltipContent={<AugmentCard augment={augmentsMap[apiName]} />}
-              >
-                <Image
-                  src={augmentsMap[apiName].icon}
-                  width={60}
-                  height={60}
-                  alt={augmentsMap[apiName].name}
-                />
-              </IconTooltip>
-            ))}
-          </div>
-        </div>
-        <div className="flex flex-col gap-4">
-          <h2 className="uppercase text-center">{translate("h3")}</h2>
-          <div className="flex gap-2">
-            {augmentTypes.map((value, index) => (
-              <div
-                key={index}
-                className="flex justify-center items-center gap-2"
-              >
-                <div className="flex flex-col justify-around items-center w-14 h-18 rounded-xl bg-[linear-gradient(150deg,#04190c_50%,#065513)] text-xs p-2 pb-1">
-                  <Image
-                    src={`/assets/images/${toLower(value)}.png`}
-                    width={44}
-                    height={44}
-                    alt={value}
-                    className="h-auto w-44"
-                  />
-                  <span>{value}</span>
-                </div>
 
-                {index < 2 && (
-                  <svg
-                    width={9}
-                    height={13}
-                    viewBox="0 0 149 213"
-                    fill="none"
-                    className="filter invert-[66%] sepia-[91%] saturate-[1145%] hue-rotate-[79deg] brightness-[200%] contrast-[94%]"
-                  >
-                    <path
-                      d="M137.225 81.825L55.625 8.625C34.325-10.475.525 4.625.525 33.225v146.3c0 28.6 33.8 43.7 55.1 24.6l81.6-73.2c14.6-13.1 14.6-36.1 0-49.2z"
-                      fill="green"
-                    />
-                  </svg>
-                )}
-              </div>
-            ))}
-          </div>
-        </div>
-        <div className="p-7 border-2 border-green-900 rounded-4xl w-full relative mt-8 text-justify">
-          <span className="absolute px-4 bg-green-500 -top-4 left-2/4 -translate-x-1/2 rounded-full text-black">
-            {translate("h4")}
-          </span>
-          <p>{parse(augmentsTip)}</p>
+      <div className="mt-2 mb-4">
+        <div className="flex flex-wrap justify-center items-center gap-6">
+          {finalFilter.map((obj, index) => (
+            <HexagonIcons
+              key={index}
+              apiName={obj.apiName}
+              championsMap={championsMap}
+              items={obj.items}
+              itemsMap={itemsMap}
+              traitsMap={traitsMap}
+              stars={obj.stars}
+              sizeHexagon="w-24 h-24"
+              anomaliedChampions={anomaliedChampions}
+            />
+          ))}
         </div>
       </div>
       <CompHeadCoppy

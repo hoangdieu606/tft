@@ -42,10 +42,8 @@ export default async function CompPost({
     anomaliedChampions,
     anomaliesOverride,
     maxCap,
+    augmentsTip,
   } = selectedGuide;
-  const finalFilter = finalComp.filter(
-    (obj) => championsMap[obj.apiName].traits.length
-  );
 
   const t = await getTranslations("tierlist.metaTitle");
 
@@ -60,71 +58,57 @@ export default async function CompPost({
         setNumber={setNumber}
         currentSet={currentSet}
         translate={t}
+        anomaliedChampions={anomaliedChampions}
       />
-      <div className="flex flex-col border-t-2 border-t-green-900 md:border-2 md:border-green-900 pt-6 pb-10 gap-4 -mt-[2px]">
-        <h2 className="uppercase text-center">{t("h5")}</h2>
-        <div className="flex flex-wrap justify-center items-center gap-6">
-          {finalFilter.map((obj, index) => (
-            <HexagonIcons
-              key={index}
-              apiName={obj.apiName}
-              championsMap={championsMap}
-              items={obj.items}
-              itemsMap={itemsMap}
-              traitsMap={traitsMap}
-              stars={obj.stars}
-              sizeHexagon="w-24 h-24"
-              anomaliedChampions={anomaliedChampions}
-            />
-          ))}
+
+      {/* 2: earlyComp & itemPriority */}
+      <div className="flex flex-col lg:flex-row">
+        <div className="flex flex-col border-t-2 border-t-green-900 md:border-2 md:border-green-900 pt-6 pb-10 gap-4 -mt-[2px] lg:border-r-0 lg:w-1/2">
+          <h2 className="uppercase text-center">{t("earlyComp")}</h2>
+          <div className="flex flex-wrap justify-center items-center gap-4">
+            {earlyComp.map((obj, index) => (
+              <HexagonIcons
+                key={index}
+                apiName={obj.apiName}
+                championsMap={championsMap}
+                items={obj.items}
+                itemsMap={itemsMap}
+                traitsMap={traitsMap}
+                stars={obj.stars}
+                sizeHexagon="w-18 h-18"
+              />
+            ))}
+          </div>
         </div>
-      </div>
-      {/* 2 */}
-      <div className="flex flex-col border-t-2 border-t-green-900 md:border-2 md:border-green-900 pt-6 pb-10 gap-4 -mt-[2px]">
-        <h2 className="uppercase text-center">{t("h6")}</h2>
-        <div className="flex flex-wrap justify-center items-center gap-4">
-          {earlyComp.map((obj, index) => (
-            <HexagonIcons
-              key={index}
-              apiName={obj.apiName}
-              championsMap={championsMap}
-              items={obj.items}
-              itemsMap={itemsMap}
-              traitsMap={traitsMap}
-              stars={obj.stars}
-              sizeHexagon="w-18 h-18"
-            />
-          ))}
-        </div>
-      </div>
-      {/* 3 */}
-      <div className="flex flex-col border-t-2 border-t-green-900 md:border-2 md:border-green-900 py-6 gap-8 -mt-[2px]">
-        <h2 className="uppercase text-center">{t("h7")}</h2>
-        <div className="flex flex-wrap justify-center items-center gap-4">
-          {carousel.map((obj, index) => (
-            <IconTooltip
-              key={index}
-              tooltipContent={
-                <ItemCard item={itemsMap[obj.apiName]} itemsMap={itemsMap} />
-              }
-            >
-              <div className="w-18 h-18">
-                <Hexagon
-                  imageSrc={itemsMap[obj.apiName]?.icon}
-                  iconSize={72}
-                  name={itemsMap[obj.apiName]?.name}
-                />
-              </div>
-            </IconTooltip>
-          ))}
+        {/* 3 */}
+        <div className="flex flex-col border-t-2 border-t-green-900 md:border-2 md:border-green-900 py-6 gap-8 -mt-[2px] lg:w-1/2">
+          <h2 className="uppercase text-center">{t("itemPriority")}</h2>
+          <div className="flex flex-wrap justify-center items-center gap-4">
+            {carousel.map((obj, index) => (
+              <IconTooltip
+                key={index}
+                tooltipContent={
+                  <ItemCard item={itemsMap[obj.apiName]} itemsMap={itemsMap} />
+                }
+              >
+                <div className="w-18 h-18">
+                  <Hexagon
+                    imageSrc={itemsMap[obj.apiName]?.icon}
+                    iconSize={72}
+                    name={itemsMap[obj.apiName]?.name}
+                  />
+                </div>
+              </IconTooltip>
+            ))}
+          </div>
         </div>
       </div>
 
       {/* Dị thường */}
       {anomaliedChampions.length > 0 && powerups && (
-        <div className="flex flex-col border-t-2 border-t-green-900 md:border-2 md:border-green-900 pt-6 pb-10 gap-4 -mt-[2px]">
-          <h2 className="uppercase text-center">{t("h8")}</h2>
-          <div className="flex flex-wrap justify-center items-center gap-8">
+        <div className="flex flex-col border-t-2 border-t-green-900 md:border-2 md:border-green-900 py-6 md:px-6 gap-4 -mt-[2px]">
+          <h2 className="uppercase text-center">{t("powerup")}</h2>
+          <div className="flex flex-col sm:flex-row justify-center items-center gap-8">
             {anomaliedChampions.map((anomolied, index) => (
               <Anomalied
                 key={index}
@@ -136,35 +120,17 @@ export default async function CompPost({
                 anomaliesOverride={anomaliesOverride}
               />
             ))}
-            <div className="w-full">
-              <AdBanner adSlot="2629058338" />
-            </div>
+          </div>
+          {/* ADsense 3 -in-post */}
+          <div className="w-full">
+            <AdBanner adSlot="2629058338" />
           </div>
         </div>
       )}
-      {/* 4 */}
-      {altBuilds?.length > 0 && (
-        <div className="flex flex-col border-t-2 border-t-green-900 md:border-2 md:border-green-900 pt-6 pb-10 gap-4 -mt-[2px]">
-          <h2 className="uppercase text-center">{t("h9")}</h2>
-          <div className="flex flex-wrap justify-center items-center gap-4">
-            {altBuilds.map((obj, index) => (
-              <HexagonIcons
-                key={index}
-                apiName={obj.apiName}
-                championsMap={championsMap}
-                items={obj.items}
-                itemsMap={itemsMap}
-                traitsMap={traitsMap}
-                stars={obj.stars}
-                sizeHexagon="w-24 h-24"
-              />
-            ))}
-          </div>
-        </div>
-      )}
+
       {/* Đặt component HexagonIcons vào Chess Board ở đây*/}
       <div className="flex flex-col border-t-2 border-t-green-900 md:border-2 md:border-green-900 pb-8 gap-8 pt-6 md:pt-8 -mt-[2px] relative">
-        <h2 className="uppercase text-center">{t("h10")}</h2>
+        <h2 className="uppercase text-center">{t("exPosition")}</h2>
         <TeamCode
           finalComp={finalComp}
           championsMap={championsMap}
@@ -179,13 +145,13 @@ export default async function CompPost({
         />
       </div>
 
-      {/* Flex Max Cap */}
-      {maxCap?.length > 0 && (
-        <div className="flex flex-col border-t-2 border-t-green-900 md:border-2 md:border-green-900 pt-6 pb-10 gap-4 -mt-[2px]">
-          <h2 className="uppercase text-center">Flex</h2>
-          <div className="flex gap-6 flex-wrap justify-center">
+      {/* 4 */}
+      <div className="flex flex-col md:flex-row">
+        {altBuilds?.length > 0 && (
+          <div className="flex flex-col border-t-2 border-t-green-900 md:border-2 md:border-green-900 pt-6 pb-10 gap-4 -mt-[2px] md:border-r-0 md:w-1/2">
+            <h2 className="uppercase text-center">{t("artifact")}</h2>
             <div className="flex flex-wrap justify-center items-center gap-4">
-              {maxCap.map((obj, index) => (
+              {altBuilds.map((obj, index) => (
                 <HexagonIcons
                   key={index}
                   apiName={obj.apiName}
@@ -198,17 +164,42 @@ export default async function CompPost({
                 />
               ))}
             </div>
-            {/* <div className="border-2 border-green-900 rounded-lg w-full min-h-40 md:w-80">
-              <AdBanner adSlot="1260120431" />
-            </div> */}
           </div>
-        </div>
-      )}
+        )}
+        {/* Flex Max Cap */}
+        {maxCap?.length > 0 && (
+          <div className="flex flex-col border-t-2 border-t-green-900 md:border-2 md:border-green-900 pt-6 pb-10 gap-4 -mt-[2px] md:w-1/2">
+            <h2 className="uppercase text-center">Flex</h2>
+            <div className="flex gap-6 flex-wrap justify-center">
+              <div className="flex flex-wrap justify-center items-center gap-4">
+                {maxCap.map((obj, index) => (
+                  <HexagonIcons
+                    key={index}
+                    apiName={obj.apiName}
+                    championsMap={championsMap}
+                    items={obj.items}
+                    itemsMap={itemsMap}
+                    traitsMap={traitsMap}
+                    stars={obj.stars}
+                    sizeHexagon="w-24 h-24"
+                  />
+                ))}
+              </div>
+            </div>
+          </div>
+        )}
+      </div>
 
       {/* 6 */}
-      <div className="flex flex-col border-t-2 border-t-green-900 md:border-2 md:border-green-900 py-8 gap-8 -mt-[2px]">
-        <h2 className="uppercase text-center">{t("h11")}</h2>
-        <div className="flex flex-col md:flex-row md:px-8 gap-4">
+      <div className="flex flex-col border-t-2 border-t-green-900 md:border-2 md:border-green-900 py-8 md:px-6 gap-8 -mt-[2px]">
+        <h2 className="uppercase text-center">{t("stageTips")}</h2>
+        <div className="p-7 border-2 border-green-900 rounded-4xl w-full relative text-justify">
+          <span className="absolute px-4 bg-green-500 -top-4 left-2/4 -translate-x-1/2 rounded-full text-black">
+            {t("tip")}
+          </span>
+          <p>{parse(augmentsTip)}</p>
+        </div>
+        <div className="flex flex-col md:flex-row gap-4">
           {tips.map((obj, index) => (
             <div
               key={index}

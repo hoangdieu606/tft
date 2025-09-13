@@ -9,7 +9,6 @@ import GoogleAdsense from "@/components/GoogleAdsense";
 import AdBanner from "@/components/AdBanner";
 import Footer from "@/components/Footer";
 import { setRequestLocale } from "next-intl/server";
-// import AdsenseRefresher from "@/lib/AdsenseRefresher";
 
 import { NextIntlClientProvider, hasLocale } from "next-intl";
 import { notFound } from "next/navigation";
@@ -58,13 +57,15 @@ export default async function RootLayout({
       <body className="flex flex-col justify-between text-base max-w-screen-lg m-auto min-h-screen">
         <NextIntlClientProvider>
           <NavDynamic />
-          {/*  <div className="mt-15">
-          <AdBanner adSlot="5199365442" />
-        </div> */}
-
-          <main className="mt-15 p-2 md:p-4 lg:px-0 grow">{children}</main>
-          <div className="mt-5">
+          {/* ADsense 1 */}
+          <div className="mt-15">
             <AdBanner adSlot="5199365442" />
+          </div>
+
+          <main className="mt-5 p-2 md:p-4 lg:px-0 grow">{children}</main>
+          {/* ADsense 2 */}
+          <div className="mt-5">
+            <AdBanner adSlot="1260120431" />
           </div>
           <Footer />
           <ToastContainer
@@ -75,7 +76,6 @@ export default async function RootLayout({
         </NextIntlClientProvider>
       </body>
       <GoogleAdsense pId={`${process.env.GOOGLE_ADS}`} />
-      {/* <AdsenseRefresher /> */}
       <GoogleAnalytics gaId="G-FE7ZMBTWRP" />
     </html>
   );

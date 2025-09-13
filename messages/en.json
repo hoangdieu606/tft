@@ -94,17 +94,17 @@
     "rising": "Rising",
     "falling": "Falling",
     "metaTitle": {
-      "h1": "Playstyle",
-      "h2": "Best Augments",
-      "h3": "Augment Priority",
-      "h4": "Tips",
-      "h5": "Final Team",
-      "h6": "Early Game",
-      "h7": "Item Priority",
-      "h8": "POWERUP",
-      "h9": "Artifact Priority",
-      "h10": "Example Positioning",
-      "h11": "Stage-by-Stage Tips"
+      "style": "Playstyle",
+      "bestAugments": "Best Augments",
+      "augsPriority": "Augment Priority",
+      "tip": "Tips",
+      "finalComp": "Final Team",
+      "earlyComp": "Early Game",
+      "itemPriority": "Item Priority",
+      "powerup": "POWERUP",
+      "artifact": "Artifact Priority",
+      "exPosition": "Example Positioning",
+      "stageTips": "Stage-by-Stage Tips"
     }
   },
   "tierlist-augments": {
