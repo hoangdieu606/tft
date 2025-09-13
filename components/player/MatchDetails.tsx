@@ -113,7 +113,7 @@ export default function MatchDetails({
                     className={clsx(
                       "w-30 truncate text-sm hover:text-lime-500 hover:underline",
                       playerInfo.puuid === puuid &&
-                        "text-lime-500 font-semibold"
+                        "text-lime-500 font-black"
                     )}
                   >
                     {riotIdGameName}

@@ -74,7 +74,7 @@ export default function MatchList({
   const HistoryTitle = ({ value, text }: { value: any; text?: string }) => {
     return (
       <div className="flex gap-1 justify-center items-center bg-slate-800 rounded-lg py-1 px-2">
-        <span className={clsx(text && "text-lime-500")}>{value}</span>
+        <span className={clsx(text && "text-lime-500 font-black")}>{value}</span>
         <span className="text-gray-300">{text}</span>
       </div>
     );

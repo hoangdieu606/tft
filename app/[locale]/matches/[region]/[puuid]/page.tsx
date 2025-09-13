@@ -63,7 +63,7 @@ export default async function MatchHistoryPage({
       <Suspense
         fallback={
           <div className="flex items-center gap-2 text-blue-500">
-            <span className="animate-spin">⏳</span> Đây là bản thử nghiệm đang xin cấp phép API Riot nên thời gian xử lý có thể lâu hơn bình thường. Loading...
+            <span className="animate-spin">⏳</span> Beta Version ...
           </div>
         }
       >

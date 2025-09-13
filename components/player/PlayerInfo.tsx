@@ -92,7 +92,7 @@ export default function PlayerInfo({
             <span className="text-gray-500 text-sm"> #{account.tagLine}</span>
           )}
           {isLive && (
-            <span className="flex justify-center items-center w-12 h-5 rounded-4xl bg-gradient-to-r from-blue-500 to-violet-500 text-[10px] font-extrabold text-white">
+            <span className="flex justify-center items-center w-12 h-5 rounded-4xl bg-gradient-to-r from-blue-500 to-violet-500 text-xs font-extrabold text-white">
               LIVE
             </span>
           )}
