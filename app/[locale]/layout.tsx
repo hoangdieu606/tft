@@ -58,13 +58,12 @@ export default async function RootLayout({
         <NextIntlClientProvider>
           <NavDynamic />
           {/* ADsense 1 */}
-          <div className="mt-15">
+          <div className="mt-15 w-full">
             <AdBanner adSlot="5199365442" />
           </div>
-
-          <main className="mt-5 p-2 md:p-4 lg:px-0 grow">{children}</main>
+          <main className="mt-1 p-2 md:p-4 lg:px-0 grow">{children}</main>
           {/* ADsense 2 */}
-          <div className="mt-5">
+          <div className="mt-5 w-full">
             <AdBanner adSlot="1260120431" />
           </div>
           <Footer />
