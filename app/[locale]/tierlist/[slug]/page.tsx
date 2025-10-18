@@ -20,13 +20,12 @@ interface PageProps {
 export async function generateMetadata({ params }: PageProps) {
   const { slug, locale } = await params;
   const guidesData = await getGuides(locale);
-  const championsData = await getChampions(locale);
   const guide = guidesData?.guides.find((g: any) => g.slug === slug);
-  const patch = championsData?.version;
+  
   const titleLocale = locale === "en" ? guide.metaTitle : guide.title;
 
   return {
-    title: `${titleLocale} - Patch ${patch}` || `Tier List - ${slug}`,
+    title: `${titleLocale} tft|| `Tier List - ${slug}`,
     description: guide?.augmentsTip,
   };
 }
