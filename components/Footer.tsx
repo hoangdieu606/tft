@@ -33,14 +33,6 @@ export default async function Footer() {
             className="w-5 h-5"
           />
         </Link>
-        <Link
-          prefetch={false}
-          className="hover:underline hover:text-blue-500"
-          href="/donate"
-          title="Donate"
-        >
-          Donate
-        </Link>
       </div>
     </footer>
   );
