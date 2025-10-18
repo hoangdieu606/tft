@@ -25,7 +25,7 @@ export async function generateMetadata({ params }: PageProps) {
   const titleLocale = locale === "en" ? guide.metaTitle : guide.title;
 
   return {
-    title: `${titleLocale} tft|| `Tier List - ${slug}`,
+    title: `${titleLocale} tft`,
     description: guide?.augmentsTip,
   };
 }
