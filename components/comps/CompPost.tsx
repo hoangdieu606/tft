@@ -190,9 +190,9 @@ export default async function CompPost({
             <Image 
               src={championsMap[obj.predecessors[0]]?.icon} 
               alt={obj.predecessors[0] || 'unit'}
-              fill
-              sizes="40px"
-              className="object-cover scale-110" 
+              width={40}
+              height={40}
+              className="object-cover w-full h-full" 
             />
           </div>
         </div>
