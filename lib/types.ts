@@ -82,6 +82,12 @@ interface AltBuild {
   items: string[];
   stars: number;
 }
+interface MaxCap {
+  apiName: string;
+  items: string[];
+  stars: number;
+  predecessors?: string[];
+}
 interface EarlyComp {
   apiName: string;
   items: string[];
@@ -101,7 +107,7 @@ export interface FinalComp {
 export interface Guide {
   altBuilds: AltBuild[];
   anomaliedChampions: Record<string, string>[];
-  maxCap: AltBuild[];
+  maxCap: MaxCap[];
   anomaliesOverride: Record<string, any>[];
   augmentTypes: string[];
   augments: Carousel[];

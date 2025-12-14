@@ -10,6 +10,7 @@ import Anomalied from "./Anomalied";
 import { Champion, Item, Augment, Trait, Guide } from "@/lib/types";
 import AdBanner from "../AdBanner";
 import { getTranslations } from "next-intl/server";
+import Image from "next/image";
 
 interface CompPostProps {
   selectedGuide: Guide;
@@ -173,17 +174,43 @@ export default async function CompPost({
             <div className="flex gap-6 flex-wrap justify-center">
               <div className="flex flex-wrap justify-center items-center gap-4">
                 {maxCap.map((obj, index) => (
-                  <HexagonIcons
-                    key={index}
-                    apiName={obj.apiName}
-                    championsMap={championsMap}
-                    items={obj.items}
-                    itemsMap={itemsMap}
-                    traitsMap={traitsMap}
-                    stars={obj.stars}
-                    sizeHexagon="w-24 h-24"
-                  />
-                ))}
+  // 1. Thẻ bao ngoài cùng với class "relative" để định vị hình con
+  <div key={index} className="relative group">
+    
+    {/* 2. Hiển thị hình Hexagon nhỏ từ mảng predecessors */}
+    {obj.predecessors && obj.predecessors.length > 0 && (
+      <div className={`absolute top-0 left-0 z-10 -translate-x-1/4 -translate-y-1/4 champ-cost-${championsMap[obj.predecessors[0]]?.cost} `}>
+        {/* Hình hexagon nhỏ */}
+        <div 
+          className="w-10 h-10 flex justify-center items-center bg-green-900 p-[1px] [clip-path:polygon(50%_0%,_95%_25%,_95%_75%,_50%_100%,_5%_75%,_5%_25%)]"
+         style={{
+        background: "var(--border-color-cost, var(--color-green-900))",
+      }}>
+          <div className="w-[85%] h-[85%] bg-black [clip-path:polygon(50%_0%,_95%_25%,_95%_75%,_50%_100%,_5%_75%,_5%_25%)] overflow-hidden">
+            <Image 
+              src={championsMap[obj.predecessors[0]]?.icon} 
+              alt={obj.predecessors[0] || 'unit'}
+              fill
+              sizes="40px"
+              className="object-cover scale-110" 
+            />
+          </div>
+        </div>
+      </div>
+    )}
+
+    {/* 3. Component Hexagon lớn ban đầu của bạn */}
+    <HexagonIcons
+      apiName={obj.apiName}
+      championsMap={championsMap}
+      items={obj.items}
+      itemsMap={itemsMap}
+      traitsMap={traitsMap}
+      stars={obj.stars}
+      sizeHexagon="w-24 h-24"
+    />
+  </div>
+))}
               </div>
             </div>
           </div>
