@@ -60,7 +60,7 @@ async function fetchWithRetry(url, retries = 3, delay = 10000) {
 }
 
 async function processApi(apiUrl, subDir, imageUrlGenerator) {
-  const setVersion = await getCurrentSet('public/data/auto/setVersion');
+  const setVersion = await getCurrentSet('data/en/set');
   const outputDir = `public/assets/images/set${setVersion}/${subDir}`;
   let successCount = 0;
   let failCount = 0;
@@ -105,7 +105,7 @@ async function processApi(apiUrl, subDir, imageUrlGenerator) {
 }
 
 async function main() {
-  const setVersion = await getCurrentSet('public/data/auto/setVersion');
+  const setVersion = await getCurrentSet('data/en/set');
 
   console.log(`Phát hiện setVersion: ${setVersion}. Bắt đầu tải assets...`);
   const baseDir = `public/assets/images/set${setVersion}`;
@@ -114,7 +114,7 @@ async function main() {
 
   const apiConfigs = [
     {
-      url: 'https://tftacademy.com/api/assets/champions',
+      url: `https://tftacademy.com/api/assets/champions?set=${setVersion}`,
       subDir: 'champions',
       imageUrlGenerator: (item) => [
         { url: `https://assets.tftacademy.com/champions/champion_icons/${item.apiName}.webp`, filename: `${item.apiName}.webp` },
@@ -122,17 +122,17 @@ async function main() {
       ]
     },
     {
-      url: 'https://tftacademy.com/api/assets/traits',
+      url: `https://tftacademy.com/api/assets/traits?set=${setVersion}`,
       subDir: 'traits',
       imageUrlGenerator: (item) => [{ url: `https://assets.tftacademy.com/traits/${item.apiName}.webp`, filename: `${item.apiName}.webp` }]
     },
     {
-      url: 'https://tftacademy.com/api/assets/augments',
+      url: `https://tftacademy.com/api/assets/augments?set=${setVersion}`,
       subDir: 'augments',
       imageUrlGenerator: (item) => [{ url: `https://assets.tftacademy.com/augments/${item.apiName}.webp`, filename: `${item.apiName}.webp` }]
     },
     {
-      url: 'https://tftacademy.com/api/assets/items',
+      url: `https://tftacademy.com/api/assets/items?set=${setVersion}`,
       subDir: 'items',
       imageUrlGenerator: (item) => [{ url: `https://assets.tftacademy.com/items/${item.apiName}.webp`, filename: `${item.apiName}.webp` }]
     }
