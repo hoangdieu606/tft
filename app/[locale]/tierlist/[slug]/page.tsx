@@ -7,9 +7,9 @@ import {
   getAugments,
   getTraits,
   getGuides,
-  getPowerUps,
-  getPowerUpsChamp,
-  getPowerUpsChampApi,
+  // getPowerUps,
+  // getPowerUpsChamp,
+  // getPowerUpsChampApi,
 } from "@/lib/getData";
 // import FacebookComments from "@/components/FacebookComments";
 
@@ -56,18 +56,18 @@ export default async function TierDetailPage({ params }: PageProps) {
     dataTraits,
     dataItems,
     dataAugments,
-    powerups,
-    powerupChamp,
-    powerupChampApi,
+    // powerups,
+    // powerupChamp,
+    // powerupChampApi,
   ] = await Promise.all([
     getGuides(locale),
     getChampions(locale),
     getTraits(locale),
     getItems(locale),
     getAugments(locale),
-    getPowerUps(locale),
-    getPowerUpsChamp(locale),
-    getPowerUpsChampApi(locale),
+    // getPowerUps(locale),
+    // getPowerUpsChamp(locale),
+    // getPowerUpsChampApi(locale),
   ]);
 
   if (
@@ -103,8 +103,8 @@ export default async function TierDetailPage({ params }: PageProps) {
         augmentsMap={augmentsMap}
         setNumber={setNumber}
         currentSet={setNumber}
-        powerups={powerups}
-        powerupChampions={{ powerupChamp, powerupChampApi }}
+        // powerups={powerups}
+        // powerupChampions={{ powerupChamp, powerupChampApi }}
       />
       {/* Thêm phần bình luận Facebook */}
       {/* <div className="mt-8 bg-white rounded-sm">

@@ -6,9 +6,9 @@ import ItemCard from "@/components/items/ItemCard";
 import ChessBoard from "@/components/comps/ChessBoard";
 import HexagonIcons from "@/components/comps/HexagonIcons";
 import TeamCode from "./TeamCode";
-import Anomalied from "./Anomalied";
+// import Anomalied from "./Anomalied";
 import { Champion, Item, Augment, Trait, Guide } from "@/lib/types";
-import AdBanner from "../AdBanner";
+// import AdBanner from "../AdBanner";
 import { getTranslations } from "next-intl/server";
 import Image from "next/image";
 
@@ -20,8 +20,8 @@ interface CompPostProps {
   augmentsMap: Record<string, Augment>;
   setNumber: number;
   currentSet: number;
-  powerups?: any;
-  powerupChampions?: any;
+  // powerups?: any;
+  // powerupChampions?: any;
 }
 export default async function CompPost({
   selectedGuide,
@@ -31,8 +31,8 @@ export default async function CompPost({
   augmentsMap,
   setNumber,
   currentSet,
-  powerups,
-  powerupChampions,
+  // powerups,
+  // powerupChampions,
 }: CompPostProps) {
   const {
     finalComp,
@@ -41,11 +41,10 @@ export default async function CompPost({
     carousel,
     tips,
     anomaliedChampions,
-    anomaliesOverride,
+    // anomaliesOverride,
     maxCap,
     augmentsTip,
   } = selectedGuide;
-
   const t = await getTranslations("tierlist.metaTitle");
 
   return (
@@ -106,7 +105,7 @@ export default async function CompPost({
       </div>
 
       {/* Dị thường */}
-      {anomaliedChampions.length > 0 && powerups && (
+      {/*anomaliedChampions.length > 0 && powerups && (
         <div className="flex flex-col border-t-2 border-t-green-900 md:border-2 md:border-green-900 py-6 md:px-6 gap-4 -mt-[2px]">
           <h2 className="uppercase text-center">{t("powerup")}</h2>
           <div className="flex flex-col sm:flex-row justify-center items-center gap-8">
@@ -122,12 +121,12 @@ export default async function CompPost({
               />
             ))}
           </div>
-          {/* ADsense 3 -in-post */}
+          // Ad Banner giữa bài viết 
           <div className="w-full">
             <AdBanner adSlot="2629058338" />
           </div>
         </div>
-      )}
+      )*/}
 
       {/* Đặt component HexagonIcons vào Chess Board ở đây*/}
       <div className="flex flex-col border-t-2 border-t-green-900 md:border-2 md:border-green-900 pb-8 gap-8 pt-6 md:pt-8 -mt-[2px] relative">

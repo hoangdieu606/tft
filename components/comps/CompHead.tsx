@@ -55,9 +55,8 @@ export default async function CompHead({
   const locale = await getLocale();
   const titleLocale = locale === "en" ? metaTitle : title;
   const finalFilter = finalComp.filter(
-    (obj) => championsMap[obj.apiName].traits.length
+    (obj) => championsMap[obj.apiName].traits||[].length
   );
-
   return (
     <div
       className={`tier-${tier} flex flex-col gap-8 md:border-2 md:border-green-900 md:px-8 py-8 md:py-6  relative`}
