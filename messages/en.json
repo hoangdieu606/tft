@@ -102,6 +102,7 @@
       "earlyComp": "Early Game",
       "itemPriority": "Item Priority",
       "powerup": "POWERUP",
+      "gods": "GODS",
       "artifact": "Artifact Priority",
       "exPosition": "Example Positioning",
       "stageTips": "Stage-by-Stage Tips"

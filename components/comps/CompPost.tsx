@@ -41,7 +41,7 @@ export default async function CompPost({
     carousel,
     tips,
     anomaliedChampions,
-    // anomaliesOverride,
+    anomaliesOverride,
     maxCap,
     augmentsTip,
   } = selectedGuide;
@@ -105,29 +105,55 @@ export default async function CompPost({
       </div>
 
       {/* Dị thường */}
-      {/*anomaliedChampions.length > 0 && powerups && (
+      {Array.isArray(anomaliesOverride) && anomaliesOverride.length > 0 && (
         <div className="flex flex-col border-t-2 border-t-green-900 md:border-2 md:border-green-900 py-6 md:px-6 gap-4 -mt-[2px]">
-          <h2 className="uppercase text-center">{t("powerup")}</h2>
+          <h2 className="uppercase text-center">{t("gods")}</h2>
           <div className="flex flex-col sm:flex-row justify-center items-center gap-8">
-            {anomaliedChampions.map((anomolied, index) => (
-              <Anomalied
-                key={index}
-                anomalied={anomolied}
-                championsMap={championsMap}
-                traitsMap={traitsMap}
-                powerups={powerups}
-                powerupChampions={powerupChampions}
-                anomaliesOverride={anomaliesOverride}
-              />
-            ))}
-          </div>
-          // Ad Banner giữa bài viết 
-          <div className="w-full">
-            <AdBanner adSlot="2629058338" />
+            {anomaliesOverride.map((anomaly, index) => {
+              // 1. Tách lấy tên tướng (Ahri, Kayle, Asol...)
+              const name = anomaly.split("_").pop() ?? "";
+
+              // 2. Tạo nội dung hiển thị khi hover
+              const hoverText =
+                index === 0
+                  ? `Đề xuất chơi ${name}`
+                  : `Thích hợp để chơi ${name}`;
+
+              return (
+                <div
+                  key={index}
+                  className="group relative flex flex-col items-center gap-2"
+                >
+                  {/* Tooltip hiển thị khi hover vào vùng chứa (group-hover) */}
+                  <div className="absolute -top-10 scale-0 transition-all rounded bg-gray-800 p-2 text-xs text-white group-hover:scale-100 whitespace-nowrap z-10">
+                    {hoverText}
+                  </div>
+
+                  <div className="relative w-16 h-20 overflow-hidden rounded-lg border border-yellow-500 transition-colors">
+                    <Image
+                      src={`/assets/images/img17/${name}.webp`}
+                      alt={name}
+                      width={360}
+                      height={450}
+                      className="w-full h-full object-contain"
+                    />
+                  </div>
+
+                  <span
+                    className={`text-xs uppercase font-semibold ${
+                      index === 0
+                        ? "text-yellow-400" // Màu vàng và font cực đậm cho ảnh đầu tiên
+                        : "text-white " // Màu trắng và đậm vừa cho các ảnh sau
+                    }`}
+                  >
+                    {name}
+                  </span>
+                </div>
+              );
+            })}
           </div>
         </div>
-      )*/}
-
+      )}
       {/* Đặt component HexagonIcons vào Chess Board ở đây*/}
       <div className="flex flex-col border-t-2 border-t-green-900 md:border-2 md:border-green-900 pb-8 gap-8 pt-6 md:pt-8 -mt-[2px] relative">
         <h2 className="uppercase text-center">{t("exPosition")}</h2>
@@ -173,43 +199,46 @@ export default async function CompPost({
             <div className="flex gap-6 flex-wrap justify-center">
               <div className="flex flex-wrap justify-center items-center gap-4">
                 {maxCap.map((obj, index) => (
-  // 1. Thẻ bao ngoài cùng với class "relative" để định vị hình con
-  <div key={index} className="relative group">
-    
-    {/* 2. Hiển thị hình Hexagon nhỏ từ mảng predecessors */}
-    {obj.predecessors && obj.predecessors.length > 0 && (
-      <div className={`absolute top-0 left-0 z-10 -translate-x-1/4 -translate-y-1/4 champ-cost-${championsMap[obj.predecessors[0]]?.cost} `}>
-        {/* Hình hexagon nhỏ */}
-        <div 
-          className="w-10 h-10 flex justify-center items-center bg-green-900 p-[1px] [clip-path:polygon(50%_0%,_95%_25%,_95%_75%,_50%_100%,_5%_75%,_5%_25%)]"
-         style={{
-        background: "var(--border-color-cost, var(--color-green-900))",
-      }}>
-          <div className="w-[85%] h-[85%] bg-black [clip-path:polygon(50%_0%,_95%_25%,_95%_75%,_50%_100%,_5%_75%,_5%_25%)] overflow-hidden">
-            <Image 
-              src={championsMap[obj.predecessors[0]]?.icon} 
-              alt={obj.predecessors[0] || 'unit'}
-              width={40}
-              height={40}
-              className="object-cover w-full h-full" 
-            />
-          </div>
-        </div>
-      </div>
-    )}
+                  // 1. Thẻ bao ngoài cùng với class "relative" để định vị hình con
+                  <div key={index} className="relative group">
+                    {/* 2. Hiển thị hình Hexagon nhỏ từ mảng predecessors */}
+                    {obj.predecessors && obj.predecessors.length > 0 && (
+                      <div
+                        className={`absolute top-0 left-0 z-10 -translate-x-1/4 -translate-y-1/4 champ-cost-${championsMap[obj.predecessors[0]]?.cost} `}
+                      >
+                        {/* Hình hexagon nhỏ */}
+                        <div
+                          className="w-10 h-10 flex justify-center items-center bg-green-900 p-[1px] [clip-path:polygon(50%_0%,_95%_25%,_95%_75%,_50%_100%,_5%_75%,_5%_25%)]"
+                          style={{
+                            background:
+                              "var(--border-color-cost, var(--color-green-900))",
+                          }}
+                        >
+                          <div className="w-[85%] h-[85%] bg-black [clip-path:polygon(50%_0%,_95%_25%,_95%_75%,_50%_100%,_5%_75%,_5%_25%)] overflow-hidden">
+                            <Image
+                              src={championsMap[obj.predecessors[0]]?.icon}
+                              alt={obj.predecessors[0] || "unit"}
+                              width={40}
+                              height={40}
+                              className="object-cover w-full h-full"
+                            />
+                          </div>
+                        </div>
+                      </div>
+                    )}
 
-    {/* 3. Component Hexagon lớn ban đầu của bạn */}
-    <HexagonIcons
-      apiName={obj.apiName}
-      championsMap={championsMap}
-      items={obj.items}
-      itemsMap={itemsMap}
-      traitsMap={traitsMap}
-      stars={obj.stars}
-      sizeHexagon="w-24 h-24"
-    />
-  </div>
-))}
+                    {/* 3. Component Hexagon lớn ban đầu của bạn */}
+                    <HexagonIcons
+                      apiName={obj.apiName}
+                      championsMap={championsMap}
+                      items={obj.items}
+                      itemsMap={itemsMap}
+                      traitsMap={traitsMap}
+                      stars={obj.stars}
+                      sizeHexagon="w-24 h-24"
+                    />
+                  </div>
+                ))}
               </div>
             </div>
           </div>
