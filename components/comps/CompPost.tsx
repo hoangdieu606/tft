@@ -108,7 +108,7 @@ export default async function CompPost({
       {Array.isArray(anomaliesOverride) && anomaliesOverride.length > 0 && (
         <div className="flex flex-col border-t-2 border-t-green-900 md:border-2 md:border-green-900 py-6 md:px-6 gap-4 -mt-[2px]">
           <h2 className="uppercase text-center">{t("gods")}</h2>
-          <div className="flex flex-col sm:flex-row justify-center items-center gap-8">
+          <div className="flex justify-center items-center gap-6">
             {anomaliesOverride.map((anomaly, index) => {
               // 1. Tách lấy tên tướng (Ahri, Kayle, Asol...)
               const name = anomaly.split("_").pop() ?? "";
