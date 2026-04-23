@@ -20,22 +20,24 @@ export default function Hexagon({
     <div
       className={clsx(
         "flex justify-center items-center [clip-path:polygon(50%_0%,_95%_25%,_95%_75%,_50%_100%,_5%_75%,_5%_25%)] h-full aspect-square",
-        className
+        className,
       )}
       style={{
         background: "var(--border-color-cost, var(--color-green-900))",
       }}
     >
-      <Image
-        src={imageSrc}
-        alt={name || "icon"}
-        width={iconSize}
-        height={iconSize}
-        className={clsx(
-          "[clip-path:polygon(50%_0%,_95%_25%,_95%_75%,_50%_100%,_5%_75%,_5%_25%)] w-[80%] h-[80%] aspect-square",
-          classNameImage
-        )}
-      />
+      {imageSrc && (
+        <Image
+          src={imageSrc}
+          alt={name || "icon"}
+          width={iconSize}
+          height={iconSize}
+          className={clsx(
+            "[clip-path:polygon(50%_0%,_95%_25%,_95%_75%,_50%_100%,_5%_75%,_5%_25%)] w-[80%] h-[80%] aspect-square",
+            classNameImage,
+          )}
+        />
+      )}
     </div>
   );
 }
