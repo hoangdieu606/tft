@@ -32,7 +32,6 @@ export default function CompHeadTraits({
   // Định nghĩa kiểu cho traitCounts
   const traitCounts: Record<string, number> = {};
   const processedApiNames: Set<string> = new Set();
-
   finalComp.forEach((comp) => {
     // Tìm tướng trong championsMap
     const champion = championsMap[comp.apiName];
@@ -51,7 +50,17 @@ export default function CompHeadTraits({
     comp.items?.forEach((itemApiName) => {
       const item = itemsMap[itemApiName];
       if (item && item.trait) {
-        traitCounts[item.trait] = (traitCounts[item.trait] || 0) + 1;
+        
+        // Tìm trait object tương ứng với item.trait
+        const traitObj = traitsMap[item.trait] || Object.values(traitsMap).find(t => t.apiName === item.trait || t.name === item.trait);
+
+        if (traitObj) {
+          // Sử dụng traitObj.name để đồng bộ với logic cộng điểm của tướng
+          traitCounts[traitObj.name] = (traitCounts[traitObj.name] || 0) + 1;
+        } else {
+          // Fallback nếu không tìm thấy mapping
+          traitCounts[item.trait] = (traitCounts[item.trait] || 0) + 1;
+        }
       }
     });
   });

@@ -6,7 +6,7 @@ import { ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import { GoogleAnalytics } from "@next/third-parties/google";
 import GoogleAdsense from "@/components/GoogleAdsense";
-import AdBanner from "@/components/AdBanner";
+// import AdBanner from "@/components/AdBanner";
 import Footer from "@/components/Footer";
 import { setRequestLocale } from "next-intl/server";
 
@@ -58,10 +58,10 @@ export default async function RootLayout({
         <NextIntlClientProvider>
           <NavDynamic />
           {/* ADsense 1 */}
-          <div className="mt-15 w-full">
+          {/* <div className="mt-15 w-full">
             <AdBanner adSlot="5199365442" />
-          </div>
-          <main className="mt-1 p-2 md:p-4 lg:px-0 grow">{children}</main>
+          </div> */}
+          <main className="mt-15 p-2 md:p-4 lg:px-0 grow">{children}</main>
           {/* ADsense 2 */}
           {/* <div className="mt-5 w-full">
             <AdBanner adSlot="1260120431" />
