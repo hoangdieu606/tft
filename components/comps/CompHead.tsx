@@ -54,10 +54,10 @@ export default async function CompHead({
 
   const locale = await getLocale();
   const titleLocale = locale === "en" ? metaTitle : title;
- const finalFilter = finalComp.filter((obj) => {
-  // Kiểm tra xem tướng có tồn tại trong map và có mảng traits không
-  return (championsMap[obj.apiName]?.traits?.length ?? 0) > 0;
-});
+  const finalFilter = finalComp.filter((obj) => {
+    // Kiểm tra xem tướng có tồn tại trong map và có mảng traits không
+    return (championsMap[obj.apiName]?.traits?.length ?? 0) > 0;
+  });
   return (
     <div
       className={`tier-${tier} flex flex-col gap-8 md:border-2 md:border-green-900 md:px-8 py-8 md:py-6  relative`}
@@ -132,10 +132,10 @@ export default async function CompHead({
                   }
                 >
                   <Image
-                    src={augmentsMap[apiName].icon}
+                    src={augmentsMap[apiName]?.icon || "/fallback-image.png"} // Thêm ảnh mặc định nếu cần
                     width={60}
                     height={60}
-                    alt={augmentsMap[apiName].name}
+                    alt={augmentsMap[apiName]?.name || "Augment Icon"}
                   />
                 </IconTooltip>
               ))}
@@ -158,7 +158,7 @@ export default async function CompHead({
                       value === "COMBAT" && "border-red-600 text-red-600",
                       value === "ITEMS" && "border-green-600 text-green-600",
                       value === "HERO" && "border-blue-600 text-blue-600",
-                      value === "EMBLEM" && "border-teal-600 text-teal-600"
+                      value === "EMBLEM" && "border-teal-600 text-teal-600",
                     )}
                   >
                     <Image
@@ -168,7 +168,7 @@ export default async function CompHead({
                       alt={value}
                       className={clsx(
                         "h-3 w-3",
-                        value === "EMBLEM" && "h-4 w-4"
+                        value === "EMBLEM" && "h-4 w-4",
                       )}
                     />
                     <span>{value}</span>
