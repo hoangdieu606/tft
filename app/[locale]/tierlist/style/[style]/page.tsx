@@ -22,19 +22,16 @@ interface PageProps {
   params: Promise<{ locale: string; style: string }>;
 }
 
-/** Giới hạn trang SSG trong ALLOWED */
 export function generateStaticParams() {
   return ALLOWED.map((style) => ({ style }));
 }
 
-/** SEO theo từng type */
 export async function generateMetadata({ params }: PageProps) {
   const { locale, style } = await params;
   const data = await getChampions(locale);
   const t = await getTranslations({ locale, namespace: "tierlist" });
 
   if (!data || !("set" in data) || !("version" in data)) {
-    // Trả về metadata mặc định nếu không có dữ liệu
     return {
       title: "Tier List",
       description: "Danh sách đội hình mạnh nhất trong Teamfight Tactics.",
@@ -54,7 +51,6 @@ export async function generateMetadata({ params }: PageProps) {
 export default async function TierListPage({ params }: PageProps) {
   const { locale, style } = await params;
 
-  // Logic fetch dữ liệu không thay đổi
   const [guidesData, dataChampions, dataItems, dataAugments] =
     await Promise.all([
       getGuides(locale),
@@ -67,7 +63,6 @@ export default async function TierListPage({ params }: PageProps) {
     throw new Error("Không thể tải dữ liệu tier list");
   }
 
-  //   Lọc theo type
   const guides = (guidesData.guides || []).filter((x: any) => {
     if ((style === "all")) {
       return x;
@@ -82,16 +77,37 @@ export default async function TierListPage({ params }: PageProps) {
   const set = dataChampions.set || 15;
   const patch = dataChampions.version;
 
-  // Nhóm các guides đã lọc theo tier
+  // Nhóm các guides đã lọc theo tier và gộp Tier X
   const tierGroups = guides.reduce(
     (acc: any, guide: any) => {
-      acc[guide.tier].push(guide);
+      let currentTier = guide.tier;
+
+      // Logic chuyển đổi tier X sang các tier S, A, B, C dựa vào sticker
+      if (currentTier === "X") {
+        switch (guide.sticker) {
+          case 8:
+            currentTier = "S";
+            break;
+          case 9:
+            currentTier = "A";
+            break;
+          case 10:
+            currentTier = "B";
+            break;
+          case 11:
+            currentTier = "C";
+            break;
+        }
+      }
+
+      // Đẩy guide vào đúng tier
+      if (acc[currentTier]) {
+        acc[currentTier].push(guide);
+      }
       return acc;
     },
-    { S: [], A: [], B: [], C: [], X: [] }
+    { S: [], A: [], B: [], C: [] } // Đã xóa mảng khởi tạo X
   );
-
-  // console.log(tierGroups)
 
   return (
     <>
@@ -101,7 +117,8 @@ export default async function TierListPage({ params }: PageProps) {
         <TierCompNav />
       </div>
       <div className="mt-5 flex flex-col gap-5" role="navigation">
-        {(["S", "A", "B", "C", "X"] as const).map(
+        {/* Đã xóa "X" khỏi mảng map */}
+        {(["S", "A", "B", "C"] as const).map(
           (tier) =>
             tierGroups[tier].length > 0 && (
               <TierSection

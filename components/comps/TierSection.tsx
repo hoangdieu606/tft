@@ -1,9 +1,7 @@
-import clsx from "clsx";
 import Image from "next/image";
 import TierItem from "@/components/comps/TierItem";
 import { Champion, Item, Augment, Guide } from "@/lib/types";
 
-// Component cho mỗi tier
 interface TierSectionProps {
   tier: string;
   guides: Guide[];
@@ -12,6 +10,7 @@ interface TierSectionProps {
   augmentsMap: Record<string, Augment>;
   page: string;
 }
+
 export default function TierSection({
   tier,
   guides,
@@ -48,23 +47,8 @@ export default function TierSection({
             className="lg:hidden object-cover w-full h-auto"
           />
         </div>
-        <div
-          className={clsx(
-            `flex-1 bg-[#0f1510] relative shadow-[15px_12px_20px_#061b1266] w-full min-h-[132px] rounded-3xl before:content-[''] before:absolute before:-top-[1.5px] before:-left-[1.5px] before:-right-[1.5px] before:bottom-[2px] before:-z-[5] before:pointer-events-none before:[border-radius:inherit] before:bg-[linear-gradient(to_bottom,var(--tier-bg),transparent)]`,
-            tier === "X" && "mt-4 lg:mt-0"
-          )}
-        >
-          {tier === "X" && (
-            <div className="absolute left-2/4 -translate-x-1/2 -top-[15px] text-[rgb(0,_0,_0)] font-semibold bg-[image:var(--tier-image)] rounded-[12px] px-[15px] py-[3px]">
-              Hero Tier
-            </div>
-          )}
-          <div
-            className={clsx(
-              "p-4 gap-2.5 justify-items-center grid grid-cols-[repeat(auto-fill,minmax(90px,1fr))]",
-              tier === "X" && "pt-8"
-            )}
-          >
+        <div className="flex-1 bg-[#0f1510] relative shadow-[15px_12px_20px_#061b1266] w-full min-h-[132px] rounded-3xl before:content-[''] before:absolute before:-top-[1.5px] before:-left-[1.5px] before:-right-[1.5px] before:bottom-[2px] before:-z-[5] before:pointer-events-none before:[border-radius:inherit] before:bg-[linear-gradient(to_bottom,var(--tier-bg),transparent)]">
+          <div className="p-4 gap-2.5 justify-items-center grid grid-cols-[repeat(auto-fill,minmax(90px,1fr))]">
             {guides.map((guide, id) => (
               <TierItem
                 key={id}

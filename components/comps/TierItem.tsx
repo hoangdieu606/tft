@@ -1,4 +1,3 @@
-import clsx from "clsx";
 import { Link } from "@/i18n/navigation";
 import Hexagon from "@/components/comps/Hexagon";
 import { Guide, Champion, Item, Augment } from "@/lib/types";
@@ -19,40 +18,7 @@ interface TierItemProps {
   page: string;
 }
 
-// Sub-components
-interface TierBadgeProps {
-  sticker: number;
-}
-
-const TierBadge = ({ sticker }: TierBadgeProps) => {
-  let tier;
-  switch (sticker) {
-    case 8:
-      tier = "S";
-      break;
-    case 9:
-      tier = "A";
-      break;
-    case 10:
-      tier = "B";
-      break;
-    case 11:
-      tier = "C";
-      break;
-  }
-
-  return (
-    <div
-      className={clsx(
-        `tier-${tier}`,
-        "absolute w-[24px] h-[24px] z-20 right-[12px]",
-        "flex justify-center items-center bg-[var(--tier-color)] rounded-[50%] text-black text-xs font-extrabold"
-      )}
-    >
-      {tier}
-    </div>
-  );
-};
+// Sub-components - Xóa TierBadge
 
 // Sticker
 interface StickerProps {
@@ -142,12 +108,11 @@ export default async function TierItem({
     mainChampion,
     mainItem,
     mainAugment,
-    tier,
     title,
     metaTitle,
     slug,
     sticker,
-  } = guide;
+  } = guide; // Bỏ destruct tier ra khỏi đây vì không còn dùng tới
 
   const iconChamp = championsMap[mainChampion?.apiName]?.icon;
   const costChamp = championsMap[mainChampion?.apiName]?.cost;
@@ -164,7 +129,6 @@ export default async function TierItem({
       className={`champ-cost-${costChamp} w-[90px] hover:[filter:drop-shadow(0_0_10px_var(--border-color-cost))_drop-shadow(0_0_20px_var(--border-color-cost))] visited:text-purple-600 relative`}
       href={`/${page}/${slug}`}
     >
-      {tier === "X" && <TierBadge sticker={sticker} />}
       <Sticker sticker={sticker} />
       <div className="flex relative w-[90px] h-[90px]">
         <Hexagon
