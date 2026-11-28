@@ -61,7 +61,7 @@ export default async function RootLayout({
           {/* <div className="mt-15 w-full">
             <AdBanner adSlot="5199365442" />
           </div> */}
-          <main className="mt-15 p-2 md:p-4 lg:px-0 grow">{children}</main>
+          <main className="p-2 md:p-4 lg:px-0 grow">{children}</main>
           {/* ADsense 2 */}
           {/* <div className="mt-5 w-full">
             <AdBanner adSlot="1260120431" />

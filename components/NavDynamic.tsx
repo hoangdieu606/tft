@@ -4,6 +4,7 @@ import clsx from "clsx";
 import { getLocale } from "next-intl/server";
 import { getTraits } from "@/lib/getData";
 import LocaleSwitcher from "./Menu/LocaleSwitcher";
+import IqVietBanner from "./IqVietBanner";
 
 
 
@@ -19,6 +20,7 @@ export default async function NavDynamic() {
 ];
 
   return (
+    <>
     <nav className="fixed top-0 md:[max-width:1024px] w-full z-50">
       <div className="flex bg-gradient-to-r from-[#657FFF] to-[#906EFF]">
         {setNumber !== null &&
@@ -36,5 +38,7 @@ export default async function NavDynamic() {
         <Submenu />
       </div>
     </nav>
+    <IqVietBanner />
+    </>
   );
 }
