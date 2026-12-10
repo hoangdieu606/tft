@@ -1,0 +1,502 @@
+D:\Documents\tft
+├── app
+|  ├── api
+|  |  ├── get-puuid
+|  |  |  └── route.ts
+|  |  ├── leaderboard
+|  |  |  └── route.ts
+|  |  ├── matches
+|  |  |  └── route.ts
+|  |  ├── player
+|  |  |  └── route.ts
+|  |  ├── player-details
+|  |  |  └── route.ts
+|  |  ├── player-metadata
+|  |  |  └── route.ts
+|  |  ├── rank-cutoffs
+|  |  |  └── route.ts
+|  |  └── test-player-metadata
+|  |     └── route.ts
+|  └── [locale]
+|     ├── about
+|     |  └── privacy
+|     ├── augments
+|     |  └── [tier]
+|     ├── builder
+|     |  └── page.tsx
+|     ├── cay-thue-tft
+|     |  └── page.tsx
+|     ├── champions
+|     |  └── cost
+|     ├── donate
+|     |  └── page.tsx
+|     ├── globals.css
+|     ├── items
+|     |  └── [type]
+|     ├── layout.tsx
+|     ├── leaderboard
+|     |  └── page.tsx
+|     ├── matches
+|     |  └── [region]
+|     ├── page.tsx
+|     ├── patch-notes
+|     |  ├── page.tsx
+|     |  └── [patchVersion]
+|     ├── tierlist
+|     |  ├── loading.tsx
+|     |  ├── style
+|     |  └── [slug]
+|     ├── tierlist-augments
+|     |  └── [type]
+|     ├── tierlist-items
+|     |  └── [type]
+|     └── traits
+|        └── [type]
+├── components
+|  ├── AdBanner.tsx
+|  ├── augments
+|  |  ├── AugmentCard.tsx
+|  |  ├── AugsList.tsx
+|  |  └── AugsNav.tsx
+|  ├── builder
+|  |  ├── AugmentItem.tsx
+|  |  ├── AugmentList.tsx
+|  |  ├── Builder.tsx
+|  |  ├── BuilderAugments.tsx
+|  |  ├── BuilderChampions.tsx
+|  |  ├── BuilderChessboard.tsx
+|  |  ├── BuilderGuide.tsx
+|  |  ├── BuilderHexagonIcons.tsx
+|  |  ├── BuilderItems.tsx
+|  |  ├── BuilderTabs.tsx
+|  |  ├── Button.tsx
+|  |  ├── DraggableChampion.tsx
+|  |  ├── DraggableItem.tsx
+|  |  ├── FilterAugmentButtons.tsx
+|  |  ├── FilterButtons.tsx
+|  |  ├── FilterItemButtons.tsx
+|  |  └── SelectedAugs.tsx
+|  ├── champions
+|  |  ├── ChampionCard.tsx
+|  |  ├── ChampionList.tsx
+|  |  └── CostNav.tsx
+|  ├── comps
+|  |  ├── Anomalied.tsx
+|  |  ├── ChessBoard.tsx
+|  |  ├── CompHead.tsx
+|  |  ├── CompHeadCoppy.tsx
+|  |  ├── CompHeadTraits.tsx
+|  |  ├── CompPost.tsx
+|  |  ├── Hexagon.tsx
+|  |  ├── HexagonIcons.tsx
+|  |  ├── PowerCard.tsx
+|  |  ├── TeamCode.tsx
+|  |  ├── TierCompNav.tsx
+|  |  ├── TierItem.tsx
+|  |  └── TierSection.tsx
+|  ├── FacebookComments.tsx
+|  ├── Footer.tsx
+|  ├── GoogleAdsense.tsx
+|  ├── HomeCard.tsx
+|  ├── IconTooltip.tsx
+|  ├── IqVietBanner.js
+|  ├── items
+|  |  ├── ItemCard.tsx
+|  |  ├── ItemsList.tsx
+|  |  ├── ItemsNav.tsx
+|  |  └── StatsDisplay.tsx
+|  ├── leaderboard
+|  |  ├── LeaderboardData.tsx
+|  |  ├── LeaderboardTable.tsx
+|  |  ├── ModeSelector.tsx
+|  |  ├── Pagination.tsx
+|  |  ├── PlayerRow.tsx
+|  |  ├── RankCutoff.tsx
+|  |  ├── RegionSelector.tsx
+|  |  ├── SearchBar.tsx
+|  |  └── TierSelector.tsx
+|  ├── Menu
+|  |  ├── LocaleSwitcher.tsx
+|  |  └── LocaleSwitcherSelect.tsx
+|  ├── MenuSet.tsx
+|  ├── MenuTier.tsx
+|  ├── NavDynamic.tsx
+|  ├── NavLink.tsx
+|  ├── player
+|  |  ├── ChibiDataWrapper.tsx
+|  |  ├── DynamicTitleV2.tsx
+|  |  ├── MatchDetails.tsx
+|  |  ├── MatchHistoryTabs.tsx
+|  |  ├── MatchList.tsx
+|  |  ├── PlayerInfo.tsx
+|  |  ├── PlayerProfile.tsx
+|  |  ├── RankedPlacements.tsx
+|  |  └── TestTitleUpdate.tsx
+|  ├── ReplaceDescription.tsx
+|  ├── Submenu.tsx
+|  ├── tier-augments
+|  |  ├── TierAugmentItem.tsx
+|  |  ├── TierAugmentsSection.tsx
+|  |  └── TierAugsNav.tsx
+|  ├── tier-items
+|  |  ├── TierItemItem.tsx
+|  |  ├── TierItemsNav.tsx
+|  |  └── TierItemsSection.tsx
+|  ├── Title.tsx
+|  └── traits
+|     ├── TraitCard.tsx
+|     ├── TraitList.tsx
+|     └── TraitsNav.tsx
+├── data
+|  ├── en
+|  |  ├── 15.2c.json
+|  |  ├── 15.3.json
+|  |  ├── 15.4.json
+|  |  ├── 15.4b.json
+|  |  ├── 15.5.json
+|  |  ├── 15.6.json
+|  |  ├── 15.7.json
+|  |  ├── 15.7b.json
+|  |  ├── 15.8.json
+|  |  ├── 15.9.json
+|  |  ├── 16.1.json
+|  |  ├── 16.1b.json
+|  |  ├── 16.1c.json
+|  |  ├── 16.2.json
+|  |  ├── 16.3.json
+|  |  ├── 16.3b.json
+|  |  ├── 16.4.json
+|  |  ├── 16.5.json
+|  |  ├── 16.6.json
+|  |  ├── 16.7.json
+|  |  ├── 16.7b.json
+|  |  ├── 16.8.json
+|  |  ├── 17.1.json
+|  |  ├── 17.1b.json
+|  |  ├── 17.2.json
+|  |  ├── 17.2b.json
+|  |  ├── 17.3.json
+|  |  ├── 17.3b.json
+|  |  ├── 17.4.json
+|  |  ├── 17.4b.json
+|  |  ├── 17.4c.json
+|  |  ├── 17.5.json
+|  |  ├── 17.5b.json
+|  |  ├── 17.6.json
+|  |  ├── 17.7.json
+|  |  ├── 17.8.json
+|  |  ├── 17.9.json
+|  |  ├── 18.1.json
+|  |  ├── 18.1b.json
+|  |  ├── 18.1d.json
+|  |  ├── 18.2.json
+|  |  ├── 18.2b.json
+|  |  ├── 18.3.json
+|  |  ├── 18.3b.json
+|  |  ├── 18.4.json
+|  |  ├── 18.4b.json
+|  |  ├── 18.5.json
+|  |  ├── 18.5b.json
+|  |  ├── 18.5c.json
+|  |  ├── 18.6.json
+|  |  ├── 18.6b.json
+|  |  ├── 18.7.json
+|  |  ├── 19.1b.json
+|  |  ├── 19.1c.json
+|  |  ├── augments.json
+|  |  ├── champions.json
+|  |  ├── current_version
+|  |  ├── glossary-set-15.json
+|  |  ├── glossary.json
+|  |  ├── guides.json
+|  |  ├── items.json
+|  |  ├── patch-notes.json
+|  |  ├── patch-version
+|  |  ├── powerup-apis.json
+|  |  ├── powerup-champions-api.json
+|  |  ├── powerup-champions.json
+|  |  ├── powerups.json
+|  |  ├── revivalSet
+|  |  ├── set
+|  |  ├── setPBE
+|  |  ├── setVersion
+|  |  ├── tft-chibi.json
+|  |  ├── tft_chibi.json
+|  |  └── traits.json
+|  └── vi
+|     ├── 15.1b.json
+|     ├── 15.2.json
+|     ├── 15.2a.json
+|     ├── 15.2b.json
+|     ├── 15.2c.json
+|     ├── 15.3.json
+|     ├── 15.4.json
+|     ├── 15.4b.json
+|     ├── 15.5.json
+|     ├── 15.6.json
+|     ├── 15.7.json
+|     ├── 15.7b.json
+|     ├── 15.8.json
+|     ├── 15.9.json
+|     ├── 16.1.json
+|     ├── 16.1b.json
+|     ├── 16.1c.json
+|     ├── 16.2.json
+|     ├── 16.3.json
+|     ├── 16.4.json
+|     ├── 16.5.json
+|     ├── 16.6.json
+|     ├── 16.7.json
+|     ├── 16.7b.json
+|     ├── 16.8.json
+|     ├── 17.1.json
+|     ├── 17.1b.json
+|     ├── 17.2.json
+|     ├── 17.3.json
+|     ├── 17.3b.json
+|     ├── 17.4b.json
+|     ├── 17.4c.json
+|     ├── 17.5.json
+|     ├── 17.5b.json
+|     ├── 17.6.json
+|     ├── 17.7.json
+|     ├── 17.8.json
+|     ├── 17.9.json
+|     ├── 18.1.json
+|     ├── 18.1b.json
+|     ├── 18.1d.json
+|     ├── 18.2.json
+|     ├── 18.2b.json
+|     ├── 18.3.json
+|     ├── 18.3b.json
+|     ├── 18.4.json
+|     ├── 18.4b.json
+|     ├── 18.5.json
+|     ├── 18.5b.json
+|     ├── 18.5c.json
+|     ├── 18.6.json
+|     ├── 18.6b.json
+|     ├── 18.7.json
+|     ├── 19.1b.json
+|     ├── 19.1c.json
+|     ├── augments.json
+|     ├── champions.json
+|     ├── current_version
+|     ├── glossary-set-15.json
+|     ├── glossary-set-16.json
+|     ├── glossary-set-17.json
+|     ├── glossary-set-18.json
+|     ├── glossary-set-19.json
+|     ├── glossary-set-null.json
+|     ├── glossary.json
+|     ├── guides.json
+|     ├── items.json
+|     ├── patch-notes.json
+|     ├── patch-version
+|     ├── powerup-apis.json
+|     ├── powerup-champions-api.json
+|     ├── powerup-champions.json
+|     ├── powerups.json
+|     ├── revivalSet
+|     ├── set
+|     ├── setPBE
+|     ├── setVersion
+|     ├── tft-chibi.json
+|     ├── tft_chibi.json
+|     ├── traits-finally.json
+|     ├── traits-pbe.json
+|     ├── traits-revival.json
+|     └── traits.json
+├── eslint.config.mjs
+├── et --hard HEAD
+├── i18n
+|  ├── navigation.ts
+|  ├── request.ts
+|  └── routing.ts
+├── lib
+|  ├── AdsenseRefresher.ts
+|  ├── allCardStyles.ts
+|  ├── dragonVersion.ts
+|  ├── getData.ts
+|  ├── leaderboard.ts
+|  ├── tools.ts
+|  └── types.ts
+├── messages
+|  ├── en.json
+|  └── vi.json
+├── middleware.ts
+├── next-env.d.ts
+├── next.config.ts
+├── package.json
+├── pnpm-lock.yaml
+├── postcss.config.mjs
+├── public
+|  ├── ads.txt
+|  ├── assets
+|  |  ├── images
+|  |  |  ├── A-Tier-Texture.webp
+|  |  |  ├── A-Tier-Wide.webp
+|  |  |  ├── A-Tier.webp
+|  |  |  ├── AD.png
+|  |  |  ├── AD.webp
+|  |  |  ├── add-augs.png
+|  |  |  ├── alune.jpg
+|  |  |  ├── AMP.webp
+|  |  |  ├── AP.png
+|  |  |  ├── AP.webp
+|  |  |  ├── Armor.png
+|  |  |  ├── Armor.webp
+|  |  |  ├── AS.png
+|  |  |  ├── AS.webp
+|  |  |  ├── B-Tier-Texture.webp
+|  |  |  ├── B-Tier-Wide.webp
+|  |  |  ├── B-Tier.webp
+|  |  |  ├── C-Tier-Texture.webp
+|  |  |  ├── C-Tier-Wide.webp
+|  |  |  ├── C-Tier.webp
+|  |  |  ├── challenger_solo.avif
+|  |  |  ├── combat.webp
+|  |  |  ├── Crit.png
+|  |  |  ├── Crit.webp
+|  |  |  ├── CritMult.png
+|  |  |  ├── CritMult.webp
+|  |  |  ├── DA.png
+|  |  |  ├── DA.webp
+|  |  |  ├── DR.png
+|  |  |  ├── DR.webp
+|  |  |  ├── econ.webp
+|  |  |  ├── emblem.webp
+|  |  |  ├── facebook-icon.png
+|  |  |  ├── general
+|  |  |  ├── gold.png
+|  |  |  ├── gold.webp
+|  |  |  ├── grandmaster_solo.avif
+|  |  |  ├── Health.png
+|  |  |  ├── Health.webp
+|  |  |  ├── hero.webp
+|  |  |  ├── hinh-nen-janna.jpg
+|  |  |  ├── hinh-nen-seraphine.jpg
+|  |  |  ├── hinh-nen-yone.jpg
+|  |  |  ├── icon-unknown.png
+|  |  |  ├── img17
+|  |  |  ├── irelia.jpg
+|  |  |  ├── items.webp
+|  |  |  ├── jinx-2.jpg
+|  |  |  ├── jinx.jpg
+|  |  |  ├── Mana.png
+|  |  |  ├── Mana.webp
+|  |  |  ├── ManaRegen.webp
+|  |  |  ├── master_solo.avif
+|  |  |  ├── MR.png
+|  |  |  ├── MR.webp
+|  |  |  ├── placeholder.webp
+|  |  |  ├── powerup-icon-2.png
+|  |  |  ├── powerup-icon.png
+|  |  |  ├── Range.png
+|  |  |  ├── Range.webp
+|  |  |  ├── S-Tier-Texture.webp
+|  |  |  ├── S-Tier-Wide.webp
+|  |  |  ├── S-Tier.webp
+|  |  |  ├── seraphine.jpg
+|  |  |  ├── set16
+|  |  |  ├── set17
+|  |  |  ├── set18
+|  |  |  ├── set19
+|  |  |  ├── setPBE
+|  |  |  ├── SV.png
+|  |  |  ├── SV.webp
+|  |  |  ├── tiktok-logo.svg
+|  |  |  ├── trait-bronze-rect.png
+|  |  |  ├── trait-bronze.png
+|  |  |  ├── trait-gold-rect.png
+|  |  |  ├── trait-gold.png
+|  |  |  ├── trait-not-rect.png
+|  |  |  ├── trait-not.png
+|  |  |  ├── trait-prism.png
+|  |  |  ├── trait-prism_cr.png
+|  |  |  ├── trait-silver-rect.png
+|  |  |  ├── trait-silver.png
+|  |  |  ├── trait-unique-rect.png
+|  |  |  ├── trait-unique.png
+|  |  |  ├── us-flag.png
+|  |  |  ├── vn-flag.png
+|  |  |  ├── wings2_bronze.avif
+|  |  |  ├── wings2_challenger.avif
+|  |  |  ├── wings2_diamond.avif
+|  |  |  ├── wings2_emerald.avif
+|  |  |  ├── wings2_gold.avif
+|  |  |  ├── wings2_grandmaster.avif
+|  |  |  ├── wings2_iron.avif
+|  |  |  ├── wings2_master.avif
+|  |  |  ├── wings2_platinum.avif
+|  |  |  ├── wings2_silver.avif
+|  |  |  ├── X-Tier-Texture.webp
+|  |  |  ├── X-Tier-Wide.webp
+|  |  |  ├── X-Tier.webp
+|  |  |  └── zalo-icon.png
+|  |  └── videos
+|  |     ├── emblem-wings-magic-bronze.webm
+|  |     ├── emblem-wings-magic-challenger.webm
+|  |     ├── emblem-wings-magic-diamond.webm
+|  |     ├── emblem-wings-magic-emerald.webm
+|  |     ├── emblem-wings-magic-gold.webm
+|  |     ├── emblem-wings-magic-grandmaster.webm
+|  |     ├── emblem-wings-magic-master.webm
+|  |     ├── emblem-wings-magic-platinum.webm
+|  |     └── emblem-wings-magic-silver.webm
+|  ├── data
+|  |  ├── auto
+|  |  |  ├── augments.json
+|  |  |  ├── champions.json
+|  |  |  ├── current_version
+|  |  |  ├── glossary-set-15.json
+|  |  |  ├── glossary.json
+|  |  |  ├── guides.json
+|  |  |  ├── items.json
+|  |  |  ├── powerup-apis.json
+|  |  |  ├── powerup-champions-api.json
+|  |  |  ├── powerup-champions.json
+|  |  |  ├── powerups.json
+|  |  |  ├── revivalSet
+|  |  |  ├── setPBE
+|  |  |  ├── setVersion
+|  |  |  ├── tft-chibi.json
+|  |  |  ├── tft_chibi.json
+|  |  |  └── traits.json
+|  |  └── patch-notes
+|  |     ├── 14.1.json
+|  |     ├── 14.1b.json
+|  |     ├── 14.2.json
+|  |     ├── 14.3.json
+|  |     ├── 14.4.json
+|  |     ├── 14.5.json
+|  |     ├── 14.5a.json
+|  |     ├── 14.6.json
+|  |     ├── 14.7.json
+|  |     ├── 14.8.json
+|  |     ├── 15.1.json
+|  |     ├── 15.1b.json
+|  |     ├── 15.2.json
+|  |     ├── 15.2a.json
+|  |     ├── 15.2b.json
+|  |     ├── patch-notes.json
+|  |     └── patch-version
+|  ├── favicon.ico
+|  ├── file.svg
+|  ├── globe.svg
+|  ├── next.svg
+|  ├── riot.txt
+|  ├── vercel.svg
+|  └── window.svg
+├── README.md
+├── set-revival.json
+├── tatus
+├── tree.txt
+├── tsconfig.json
+├── ui
+|  └── TFTKeyword.tsx
+└── version.json
+
+directory: 78 file: 428 symboliclink: 34
+
+ignored: directory (1)

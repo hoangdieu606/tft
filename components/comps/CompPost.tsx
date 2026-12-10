@@ -6,9 +6,7 @@ import ItemCard from "@/components/items/ItemCard";
 import ChessBoard from "@/components/comps/ChessBoard";
 import HexagonIcons from "@/components/comps/HexagonIcons";
 import TeamCode from "./TeamCode";
-// import Anomalied from "./Anomalied";
 import { Champion, Item, Augment, Trait, Guide } from "@/lib/types";
-// import AdBanner from "../AdBanner";
 import { getTranslations } from "next-intl/server";
 import Image from "next/image";
 
@@ -20,8 +18,6 @@ interface CompPostProps {
   augmentsMap: Record<string, Augment>;
   setNumber: number;
   currentSet: number;
-  // powerups?: any;
-  // powerupChampions?: any;
 }
 export default async function CompPost({
   selectedGuide,
@@ -31,8 +27,6 @@ export default async function CompPost({
   augmentsMap,
   setNumber,
   currentSet,
-  // powerups,
-  // powerupChampions,
 }: CompPostProps) {
   const {
     finalComp,

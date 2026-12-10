@@ -1,17 +1,15 @@
 import { notFound } from "next/navigation";
 import keyBy from "lodash/keyBy";
 import CompPost from "@/components/comps/CompPost";
+import Comments from "@/components/Comments";
+
 import {
   getChampions,
   getItems,
   getAugments,
   getTraits,
   getGuides,
-  // getPowerUps,
-  // getPowerUpsChamp,
-  // getPowerUpsChampApi,
 } from "@/lib/getData";
-// import FacebookComments from "@/components/FacebookComments";
 
 interface PageProps {
   params: Promise<{ slug: string; locale: string }>;
@@ -56,18 +54,12 @@ export default async function TierDetailPage({ params }: PageProps) {
     dataTraits,
     dataItems,
     dataAugments,
-    // powerups,
-    // powerupChamp,
-    // powerupChampApi,
   ] = await Promise.all([
     getGuides(locale),
     getChampions(locale),
     getTraits(locale),
     getItems(locale),
     getAugments(locale),
-    // getPowerUps(locale),
-    // getPowerUpsChamp(locale),
-    // getPowerUpsChampApi(locale),
   ]);
 
   if (
@@ -103,13 +95,9 @@ export default async function TierDetailPage({ params }: PageProps) {
         augmentsMap={augmentsMap}
         setNumber={setNumber}
         currentSet={setNumber}
-        // powerups={powerups}
-        // powerupChampions={{ powerupChamp, powerupChampApi }}
       />
-      {/* Thêm phần bình luận Facebook */}
-      {/* <div className="mt-8 bg-white rounded-sm">
-        <FacebookComments />
-      </div> */}
+      {/* Comments */}
+      <Comments pageKey={`tierlist:${slug}`} />
     </>
   );
 }

@@ -5,6 +5,7 @@ import { getTranslations } from "next-intl/server";
 import { getAugments } from "@/lib/getData";
 import MenuTier from "@/components/MenuTier";
 import TierAugsNav from "@/components/tier-augments/TierAugsNav";
+import Comments from "@/components/Comments";
 
 const ALLOWED = ["silver", "gold", "prism"] as const;
 interface PageProps {
@@ -92,6 +93,7 @@ export default async function TierAugments({ params }: PageProps) {
             )
         )}
       </div>
+      <Comments pageKey={`tierlist-augments:${type}`} />
     </>
   );
 }

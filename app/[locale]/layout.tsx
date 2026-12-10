@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
 import { Nunito_Sans, Nunito } from "next/font/google";
 import NavDynamic from "@/components/NavDynamic";
+// @ts-expect-error - Next.js handles global CSS imports at build time.
 import "./globals.css";
 import { ToastContainer } from "react-toastify";
+// @ts-expect-error - Next.js handles react-toastify CSS imports at build time.
 import "react-toastify/dist/ReactToastify.css";
 import { GoogleAnalytics } from "@next/third-parties/google";
 import GoogleAdsense from "@/components/GoogleAdsense";

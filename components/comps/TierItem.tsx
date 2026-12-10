@@ -9,6 +9,9 @@ import {
 import Tooltip from "@mui/material/Tooltip";
 import parse from "html-react-parser";
 import { getLocale } from "next-intl/server";
+import { getCommentCounts } from "@/lib/commentCounts";
+import clsx from "clsx";
+import { ChatBubbleOvalLeftIcon } from "@heroicons/react/24/outline";
 
 interface TierItemProps {
   guide: Guide;
@@ -76,6 +79,31 @@ const Sticker = ({ sticker }: StickerProps) => {
   );
 };
 
+const CommentBadge = ({
+  count,
+  className,
+}: {
+  count: number;
+  className?: string;
+}) => {
+  if (count < 1) return null;
+  return (
+    <div
+      className={clsx("absolute -right-1 bottom-0 z-10 h-7 w-7", className)}
+      title={`${count} bình luận`}
+    >
+      <ChatBubbleOvalLeftIcon
+        className="absolute inset-0 h-full w-full fill-[#0f1510]"
+        strokeWidth={1.75}
+        style={{ color: "var(--border-color-cost, #38bdf8)" }}
+      />
+      <span className="absolute inset-0 flex items-center justify-center pb-[3px] text-[11px] font-bold leading-none text-white">
+        {count > 99 ? "99+" : count}
+      </span>
+    </div>
+  );
+};
+
 interface SubItemProps {
   iconSrc?: string;
   name?: string;
@@ -123,6 +151,8 @@ export default async function TierItem({
 
   const locale = await getLocale();
   const titleLocale = locale === "en" ? metaTitle : title;
+  const counts = await getCommentCounts();
+const commentCount = counts[`${page}:${slug}`] ?? 0;
 
   return (
     <Link
@@ -143,6 +173,7 @@ export default async function TierItem({
         {iconItem && (
           <SubItem iconSrc={iconItem} name={nameItem} isItem={true} />
         )}
+        <CommentBadge count={commentCount} className="-right-1 bottom-0 h-7 w-7" />
       </div>
 
       <div className="text-center text-xs mt-2.5">{parse(titleLocale)}</div>
