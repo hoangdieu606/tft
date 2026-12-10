@@ -199,3 +199,11 @@ button {
   display: none;
 }
 
+@keyframes reaction-pop {
+  0%   { opacity: 0; transform: translateY(14px) scale(0.3); }
+  70%  { opacity: 1; transform: translateY(-3px) scale(1.1); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+.reaction-pop {
+  animation: reaction-pop 0.28s cubic-bezier(0.2, 0.9, 0.3, 1.2) both;
+}
