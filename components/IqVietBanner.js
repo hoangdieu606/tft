@@ -12,7 +12,7 @@ export default function IqVietBanner() {
 
       {/* Link Donate */}
       <a
-        href="/donate"
+        href="https://iqviet.net/topup"
         target="_blank"
         className="rounded-lg bg-gradient-to-r from-violet-500 to-indigo-500 px-3 py-2 text-xs sm:text-sm font-semibold text-white shadow-sm transition hover:brightness-110"
       >
