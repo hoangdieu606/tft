@@ -7,6 +7,7 @@ import TierItemsNav from "@/components/tier-items/TierItemsNav";
 import { getTranslations } from "next-intl/server";
 import { getItems } from "@/lib/getData";
 import Comments from "@/components/Comments";
+import AppPromo from "@/components/matchstick/AppPromo";
 
 const ALLOWED = [
   "craftables",
@@ -102,6 +103,7 @@ export default async function TierItems({ params }: PageProps) {
             )
         )}
       </div>
+      <AppPromo />
       <Comments pageKey={`tierlist-items:${type}`} />
     </>
   );

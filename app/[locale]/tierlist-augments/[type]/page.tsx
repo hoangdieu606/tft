@@ -6,6 +6,7 @@ import { getAugments } from "@/lib/getData";
 import MenuTier from "@/components/MenuTier";
 import TierAugsNav from "@/components/tier-augments/TierAugsNav";
 import Comments from "@/components/Comments";
+import AppPromo from "@/components/matchstick/AppPromo";
 
 const ALLOWED = ["silver", "gold", "prism"] as const;
 interface PageProps {
@@ -93,6 +94,7 @@ export default async function TierAugments({ params }: PageProps) {
             )
         )}
       </div>
+      <AppPromo />
       <Comments pageKey={`tierlist-augments:${type}`} />
     </>
   );

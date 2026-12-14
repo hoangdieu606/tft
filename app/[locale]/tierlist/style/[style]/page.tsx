@@ -6,6 +6,7 @@ import TierCompNav from "@/components/comps/TierCompNav";
 import TierSection from "@/components/comps/TierSection";
 import { getTranslations } from "next-intl/server";
 import Comments from "@/components/Comments";
+import AppPromo from "@/components/matchstick/AppPromo";
 
 const ALLOWED = [
   "all",
@@ -134,6 +135,7 @@ export default async function TierListPage({ params }: PageProps) {
             )
         )}
       </div>
+      <AppPromo />
       <Comments pageKey={`tierlist:${style}`} />
     </>
   );
