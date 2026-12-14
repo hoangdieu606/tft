@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 import keyBy from "lodash/keyBy";
 import CompPost from "@/components/comps/CompPost";
 import Comments from "@/components/Comments";
+import AppPromo from "@/components/matchstick/AppPromo";
 
 import {
   getChampions,
@@ -96,6 +97,8 @@ export default async function TierDetailPage({ params }: PageProps) {
         setNumber={setNumber}
         currentSet={setNumber}
       />
+
+      <AppPromo />
       {/* Comments */}
       <Comments pageKey={`tierlist:${slug}`} />
     </>
