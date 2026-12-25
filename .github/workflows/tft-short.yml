@@ -1,0 +1,55 @@
+name: TFT Short
+on:
+  workflow_dispatch:
+    inputs:
+      post:
+        description: "Đăng lên các kênh (bỏ chọn = chỉ dựng thử)"
+        type: boolean
+        default: false
+permissions:
+  contents: write
+concurrency:
+  group: tft-short
+jobs:
+  short:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: |
+          pip install pillow numpy
+          command -v ffmpeg || (sudo apt-get update && sudo apt-get install -y ffmpeg)
+      - name: Dựng và đăng
+        run: python tools/video/run.py ${{ (github.event_name == 'schedule' || inputs.post) && '--post' || '' }}
+        env:
+          OUT_DIR: ${{ runner.temp }}/out
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN_VI: ${{ secrets.YT_REFRESH_TOKEN_VI }}
+          YT_REFRESH_TOKEN_EN: ${{ secrets.YT_REFRESH_TOKEN_EN }}
+          FB_PAGE_ID_EN: ${{ secrets.FB_PAGE_ID_EN }}
+          FB_PAGE_TOKEN_EN: ${{ secrets.FB_PAGE_TOKEN_EN }}
+          BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+          BUFFER_TIKTOK_CHANNEL_ID: ${{ vars.BUFFER_TIKTOK_CHANNEL_ID }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: short
+          path: ${{ runner.temp }}/out/*.mp4
+          if-no-files-found: ignore
+      - name: Lưu tiến độ
+        if: always()
+        run: |
+          git add tools/video/posted.json
+          git diff --staged --quiet && exit 0
+          git config user.name "GitHub Action"
+          git config user.email "action@github.com"
+          git commit -m "TFT short: cập nhật tiến độ"
+          git pull --rebase && git push
