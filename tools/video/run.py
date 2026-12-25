@@ -51,9 +51,9 @@ def title_for(g, lang, n):
 def description(g, lang):
     head = f"{g['title']} ({g.get('style', '')}) - "
     if lang == "vi":
-        return (head + f"TFT mùa {g['set']}\n\nCopy đội hình tại: https://tftguide.org\n"
+        return (head + f"TFT mùa {g['set']}\n\n"
                 "Follow để xem thêm đội hình!\n\n#tft #dtcl #dautruongchanly #shorts")
-    return (head + f"TFT Set {g['set']}\n\nCopy this comp: https://tftguide.org\n"
+    return (head + f"TFT Set {g['set']}\n\n"
             "Follow for more comps!\n\n#tft #teamfighttactics #tftcomps #shorts")
 
 def queue(lang, done):
