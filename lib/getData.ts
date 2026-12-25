@@ -50,7 +50,10 @@ export async function getPatchNotes(locale: string) {
     );
     return [];
   }
-  return data;
+  // Chỉ giữ các bản cập nhật của mùa mới nhất
+  const setOf = (p: { season?: string }) => Number(p.season?.replace(/\D/g, "") || 0);
+  const latest = Math.max(0, ...data.map(setOf));
+  return data.filter((p) => setOf(p) === latest);
 }
 
 export async function getPatchNotesContent(locale: string, patch: string) {

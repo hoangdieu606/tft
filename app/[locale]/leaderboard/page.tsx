@@ -2,7 +2,6 @@ import { redirect } from "@/i18n/navigation";
 import LeaderboardTable from "@/components/leaderboard/LeaderboardTable";
 import RegionSelector from "@/components/leaderboard/RegionSelector";
 import SearchBar from "@/components/leaderboard/SearchBar";
-import TierSelector from "@/components/leaderboard/TierSelector";
 import ModeSelector from "@/components/leaderboard/ModeSelector";
 import { Suspense } from "react";
 import type { Metadata } from "next";
@@ -103,7 +102,6 @@ export default async function LeaderboardPage({
       <RegionSelector activeRegion={activeRegion} regions={regions} />
       <div className="flex flex-col gap-2 md:flex-row md:justify-between mb-4">
         <ModeSelector />
-        <TierSelector activeTier={activeTier} tiers={tiers} />
       </div>
 
       <Suspense

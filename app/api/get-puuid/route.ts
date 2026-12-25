@@ -43,7 +43,7 @@ export async function GET(request: Request) {
 
     if (!response.ok) {
       return NextResponse.json(
-        { error: `Failed to fetch PUUID: ${response.statusText}` },
+        { error: `Riot API trả mã ${response.status}` },
         { status: response.status }
       );
     }

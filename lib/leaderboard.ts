@@ -134,15 +134,17 @@ interface ActiveGame {
   gameStartTime: number;
 }
 
+import { cachedFetch } from "./riotCache";
+
 // Hàm retry để xử lý rate limit
-async function fetchWithRetry(
+export async function fetchWithRetry(
   url: string,
   options: RequestInit,
   retries = 3,
   delay = 2000
 ): Promise<Response> {
   for (let i = 0; i < retries; i++) {
-    const response = await fetch(url, options);
+    const response = await cachedFetch(url, options);
     if (response.status === 429 && i < retries - 1) {
       console.log(
         `Rate limit hit for ${url}, retrying after ${delay * (i + 1)}ms...`
@@ -160,10 +162,6 @@ async function fetchWithRetry(
   throw new Error("Max retries reached for rate limit");
 }
 
-// Hàm chờ để giới hạn tốc độ yêu cầu
-async function delay(ms: number) {
-  return new Promise((resolve) => setTimeout(resolve, ms));
-}
 
 export async function getTFTLeaderboard(
   region: string,
@@ -203,15 +201,16 @@ export async function getTFTLeaderboard(
 
     if (!leagueResponse.ok) {
       throw new Error(
-        `Failed to fetch league data: ${leagueResponse.statusText}`
+        `Riot API trả mã ${leagueResponse.status} khi lấy danh sách ${tier}`
       );
     }
     const leagueData = await leagueResponse.json();
 
-    const playerDetailsPromises = leagueData.entries
+    // Phải xếp theo LP trước rồi mới cắt trang
+    const playerDetailsPromises = [...leagueData.entries]
+      .sort((a: any, b: any) => b.leaguePoints - a.leaguePoints)
       .slice(start, start + count) // Sử dụng start và count để lấy dữ liệu
       .map(async (player: any) => {
-        await delay(100); // Thêm độ trễ để tránh rate limit
         const summonerUrl = `https://${platform}.api.riotgames.com/tft/summoner/v1/summoners/by-puuid/${player.puuid}`;
         let summonerName = "Unknown Player";
         let profileIconId = 0;
@@ -240,8 +239,7 @@ export async function getTFTLeaderboard(
           tagLine = accountData.tagLine || "";
         }
 
-        const activeGame = await getTFTActiveGame(region, player.puuid);
-        const live = activeGame !== null;
+        const live = false; // bỏ kiểm tra LIVE để giảm 10 lượt gọi mỗi trang
         const iconUrl = `https://ddragon.leagueoflegends.com/cdn/15.15.1/img/profileicon/${profileIconId}.png`;
 
         return {
@@ -287,7 +285,7 @@ export async function getTFTLeaderboard(
     return sortedPlayers;
   } catch (error) {
     console.error("Error in getTFTLeaderboard:", error);
-    throw new Error("Failed to fetch TFT leaderboard data");
+    throw error instanceof Error ? error : new Error("Failed to fetch TFT leaderboard data");
   }
 }
 
@@ -338,25 +336,21 @@ export async function getTFTMatchHistory(
     }
 
     const matches: Match[] = [];
-    for (const matchId of matchIds) {
-      if (matches.length >= count) break; // Dừng nếu đã đủ số trận cần
-
-      const matchUrl = `https://${regionalPlatform}.api.riotgames.com/tft/match/v1/matches/${matchId}`;
-      const matchResponse = await fetchWithRetry(matchUrl, {
-        headers: { "X-Riot-Token": riotApiKey },
-        next: { revalidate: 120 },
-      });
-
-      if (!matchResponse.ok) {
-        console.log(
-          `Failed to fetch match ${matchId}: ${matchResponse.status} ${matchResponse.statusText}`
-        );
-        continue;
-      }
-
-      const matchData = await matchResponse.json();
-      if (matchData && matchData.info && matchData.metadata) {
-        // Thêm trận nếu queueId là null (lấy tất cả) hoặc khớp với queueId được chỉ định
+    // Tải song song 5 trận một lượt
+    for (let i = 0; i < matchIds.length && matches.length < count; i += 5) {
+      const batch = await Promise.all(
+        matchIds.slice(i, i + 5).map(async (matchId) => {
+          const matchResponse = await fetchWithRetry(
+            `https://${regionalPlatform}.api.riotgames.com/tft/match/v1/matches/${matchId}`,
+            { headers: { "X-Riot-Token": riotApiKey } }
+          );
+          return matchResponse.ok ? await matchResponse.json() : null;
+        })
+      );
+      for (const matchData of batch) {
+        if (matches.length >= count) break;
+        if (!matchData?.info || !matchData.metadata) continue;
+        // queueId null = lấy tất cả
         if (queueId === null || matchData.info.queueId === queueId) {
           matches.push(matchData);
         }

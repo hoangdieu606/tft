@@ -41,8 +41,9 @@ export default function LeaderboardTable({
           { next: { revalidate: 240 } } // Cache 4 phút
         );
         if (!response.ok) {
+          const body = await response.json().catch(() => null);
           throw new Error(
-            `Failed to fetch leaderboard: ${response.statusText}`
+            `Không tải được bảng xếp hạng (mã ${response.status}). ${body?.error ?? ""}`
           );
         }
         const result = await response.json();
@@ -90,7 +91,7 @@ export default function LeaderboardTable({
         <div className="flex justify-center mb-4">
           <div className="text-center text-gray-300 bg-slate-950 rounded-lg px-4 pt-2">
             <p className="font-bold">
-              Có {totalEntries} {tier[0].toUpperCase() + tier.slice(1)} ở khu vực {region.toUpperCase()}
+              Top {totalEntries} người chơi khu vực {region.toUpperCase()}
             </p>
             <Suspense
               fallback={

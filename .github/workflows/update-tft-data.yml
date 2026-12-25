@@ -73,6 +73,17 @@ jobs:
           validate_json "data/vi"
           validate_json "data/en"
 
+      - name: Remove old season patch notes
+        run: |
+          for lang in vi en; do
+            season=$(jq -r '.[0].season' "data/$lang/patch-notes.json" | tr -dc '0-9')
+            [ -z "$season" ] && continue
+            for f in data/$lang/[0-9]*.json; do
+              name=$(basename "$f")
+              if [ "${name%%.*}" -lt "$season" ]; then rm -f "$f"; fi
+            done
+          done
+
       - name: Commit Changes
         run: |
           git config --global user.name "GitHub Action"

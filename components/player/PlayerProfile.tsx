@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import PlayerInfo from "@/components/player/PlayerInfo";
 import RankedPlacements from "@/components/player/RankedPlacements";
+import { getMatches } from "@/lib/matchesClient";
 
 interface Match {
   info: {
@@ -53,6 +54,19 @@ export default function PlayerProfile({
   const [isLoading, setIsLoading] = useState<boolean>(true);
   const [error, setError] = useState<string | null>(null);
 
+  const [recent, setRecent] = useState<Match[] | null>(null);
+
+  useEffect(() => {
+    let active = true;
+    setRecent(null);
+    getMatches(region, puuid, queueId)
+      .then((r) => active && setRecent(r.matchGroups.flatMap((g: any) => g.matches.map((m: any) => m.match))))
+      .catch(() => active && setRecent([])); // lỗi đã hiện ở khung lịch sử đấu
+    return () => {
+      active = false;
+    };
+  }, [region, puuid, queueId]);
+
   useEffect(() => {
     async function fetchData() {
       setIsLoading(true);
@@ -95,7 +109,17 @@ export default function PlayerProfile({
     );
   }
 
-  const { summoner, account, rank, isLive, playerRank, matches, stats } = data;
+  const { summoner, account, rank, isLive, playerRank } = data;
+  const matches = recent;
+  const places = (recent ?? []).flatMap((m) => m.info.participants.filter((p) => p.puuid === puuid).map((p) => p.placement));
+  const stats = {
+    ...data.stats!,
+    totalMatches: places.length,
+    top1Count: places.filter((p) => p === 1).length,
+    top4Count: places.filter((p) => p <= 4).length,
+    averagePlacement: places.length ? (places.reduce((s, p) => s + p, 0) / places.length).toFixed(2) : "0.00",
+    queueId,
+  };
   const tftRank = rank.find((r: any) => r.queueType === "RANKED_TFT");
 
   return (

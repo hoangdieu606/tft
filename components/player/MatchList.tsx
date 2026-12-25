@@ -5,6 +5,7 @@ import Image from "next/image";
 import clsx from "clsx";
 import HexagonIcons from "@/components/comps/HexagonIcons";
 import MatchDetails from "@/components/player/MatchDetails";
+import { getMatches } from "@/lib/matchesClient";
 
 interface MatchListProps {
   region: string;
@@ -48,20 +49,13 @@ export default function MatchList({
       setIsLoading(true);
       setError(null);
       try {
-        const response = await fetch(
-          `/api/matches?region=${region}&puuid=${puuid}&queueId=${
-            queueId || ""
-          }&count=20`,
-          { next: { revalidate: 60 } }
+        const result = await getMatches(region, puuid, queueId);
+        setMatchGroups(
+          result.matchGroups.map((group: any) => ({
+            ...group,
+            matches: group.matches.map((m: any) => ({ ...m, staticData: result.staticData })),
+          }))
         );
-        if (!response.ok) {
-          throw new Error(`Failed to fetch match data: ${response.statusText}`);
-        }
-        const result = await response.json();
-        if (result.error) {
-          throw new Error(result.error);
-        }
-        setMatchGroups(result.matchGroups);
       } catch (err: any) {
         setError(err.message);
       } finally {

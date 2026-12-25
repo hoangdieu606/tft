@@ -75,9 +75,11 @@ export default function SearchBar({ region = "vn" }: SearchBarProps) {
     const response = await fetch(url);
 
     if (!response.ok) {
-      throw new Error(
-        `Summoner ${gameName}#${tagLine} in ${region} region was ${response.statusText}.`
-      );
+      if (response.status === 404) {
+        throw new Error(`Không tìm thấy người chơi ${gameName}#${tagLine} ở khu vực ${region.toUpperCase()}.`);
+      }
+      const body = await response.json().catch(() => null);
+      throw new Error(`Không tra cứu được (mã ${response.status}). ${body?.error ?? ""}`);
     }
 
     const data = await response.json();
@@ -105,6 +107,8 @@ export default function SearchBar({ region = "vn" }: SearchBarProps) {
       const message =
         err instanceof Error ? err.message : "Không tìm thấy người chơi";
       setError(message);
+    } finally {
+      setIsLoading(false);
     }
   };
 

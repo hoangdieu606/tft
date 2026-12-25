@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { Link } from "@/i18n/navigation";
+import { useRouter } from "@/i18n/navigation";
 import { Player } from "@/lib/leaderboard";
 import clsx from "clsx";
 
@@ -12,6 +12,15 @@ interface PlayerRowProps {
 export default function PlayerRow({ player }: PlayerRowProps) {
   const tier = player.tier;
   const rank = player.rank;
+  const router = useRouter();
+
+  const openProfile = async () => {
+    const query = new URLSearchParams({ gameName: player.gameName, tagLine: player.tagLine, region: player.region });
+    const response = await fetch(`/api/get-puuid?${query}`);
+    if (!response.ok) return;
+    const { puuid } = await response.json();
+    router.push(`/matches/${player.region}/${puuid}`);
+  };
 
   return (
     <tr className="border-b border-gray-800">
@@ -24,8 +33,9 @@ export default function PlayerRow({ player }: PlayerRowProps) {
           height={40}
           className="rounded-full shadow-md"
         />
-        <Link
-          href={`/matches/${player.region}/${player.puuid}`}
+        <button
+          type="button"
+          onClick={openProfile}
           className={clsx(
             "px-1 text-xs md:text-base text-gray-100 hover:text-purple-600 hover:underline truncate",
             rank === 1 &&
@@ -34,7 +44,7 @@ export default function PlayerRow({ player }: PlayerRowProps) {
         >
           {player.gameName}{" "}
           <span className="text-gray-400 text-xs">#{player.tagLine}</span>
-        </Link>
+        </button>
         {player.live && (
           <span className="flex justify-center items-center w-12 h-5 rounded-4xl bg-gradient-to-r from-[#657FFF] to-[#906EFF] text-[10px] font-extrabold text-white">
             LIVE
