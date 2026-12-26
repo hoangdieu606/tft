@@ -1,43 +1,8 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import PlayerInfo from "@/components/player/PlayerInfo";
-import RankedPlacements from "@/components/player/RankedPlacements";
+import ProfileView from "@/components/player/ProfileView";
 import { getMatches, getPlayer } from "@/lib/matchesClient";
-
-interface Match {
-  info: {
-    game_datetime: number;
-    queueId: number;
-    participants: {
-      puuid: string;
-      placement: number;
-      traits: any[];
-      units: any[];
-    }[];
-  };
-  metadata: {
-    match_id: string;
-  };
-}
-
-interface PlayerData {
-  summoner: any;
-  account: any;
-  rank: any[];
-  isLive: boolean;
-  playerRank: number | null;
-  matches: Match[] | null;
-  stats: {
-    totalMatches: number;
-    top1Count: number;
-    top4Count: number;
-    averagePlacement: string;
-    queueId: number | null;
-    total: number;
-    topRate: string;
-  } | null;
-}
 
 interface PlayerProfileProps {
   region: string;
@@ -45,80 +10,71 @@ interface PlayerProfileProps {
   queueId: number | null;
 }
 
-export default function PlayerProfile({
-  region,
-  puuid,
-  queueId,
-}: PlayerProfileProps) {
-  const [data, setData] = useState<PlayerData | null>(null);
-  const [isLoading, setIsLoading] = useState<boolean>(true);
-  const [error, setError] = useState<string | null>(null);
+const MODE: Record<number, string> = { 1100: "Xếp hạng", 1160: "Đánh đôi", 1090: "Thường" };
 
-  const [recent, setRecent] = useState<Match[] | null>(null);
+export default function PlayerProfile({ region, puuid, queueId }: PlayerProfileProps) {
+  const [data, setData] = useState<any>(null);
+  const [error, setError] = useState<string | null>(null);
+  const [placements, setPlacements] = useState<number[] | null>(null);
 
   useEffect(() => {
     let active = true;
-    setRecent(null);
+    setData(null);
+    setError(null);
+    getPlayer(region, puuid)
+      .then((r) => active && setData(r))
+      .catch((e) => active && setError(e.message));
+    return () => {
+      active = false;
+    };
+  }, [region, puuid]);
+
+  useEffect(() => {
+    let active = true;
+    setPlacements(null);
     getMatches(region, puuid, queueId)
-      .then((r) => active && setRecent(r.matchGroups.flatMap((g: any) => g.matches.map((m: any) => m.match))))
-      .catch(() => active && setRecent([])); // lỗi đã hiện ở khung lịch sử đấu
+      .then((r) => {
+        if (!active) return;
+        const list = r.matchGroups.flatMap((g: any) => g.matches.map((m: any) => m.playerInfo.placement));
+        setPlacements(list.slice(0, 20));
+      })
+      .catch(() => active && setPlacements([])); // lỗi đã hiện ở khung lịch sử đấu
     return () => {
       active = false;
     };
   }, [region, puuid, queueId]);
 
-  useEffect(() => {
-    async function fetchData() {
-      setIsLoading(true);
-      setError(null);
-      try {
-        setData(await getPlayer(region, puuid));
-      } catch (err: any) {
-        setError(err.message);
-      } finally {
-        setIsLoading(false);
-      }
-    }
-    fetchData();
-  }, [region, puuid, queueId]);
+  if (error) return <div className="text-center p-10 text-red-500">Lỗi: {error}</div>;
 
-  if (error) {
-    return <div className="text-center p-10 text-red-500">Lỗi: {error}</div>;
-  }
-
-  if (isLoading || !data) {
+  if (!data) {
     return (
-      <div className="flex items-center gap-2 text-lime-500">
-        <span className="animate-spin">⏳</span> Đây là bản thử nghiệm đang xin cấp phép API Riot nên thời gian xử lý có thể lâu hơn bình thường. Loading...
+      <div className="grid gap-4 lg:grid-cols-[340px_minmax(0,1fr)]" aria-busy="true" aria-label="Đang tải hồ sơ">
+        <div className="h-[520px] rounded-2xl bg-slate-900 animate-pulse" />
+        <div className="h-[520px] rounded-2xl bg-slate-900 animate-pulse" />
       </div>
     );
   }
 
-  const { summoner, account, rank, isLive, playerRank } = data;
-  const matches = recent;
-  const places = (recent ?? []).flatMap((m) => m.info.participants.filter((p) => p.puuid === puuid).map((p) => p.placement));
-  const stats = {
-    ...data.stats!,
-    totalMatches: places.length,
-    top1Count: places.filter((p) => p === 1).length,
-    top4Count: places.filter((p) => p <= 4).length,
-    averagePlacement: places.length ? (places.reduce((s, p) => s + p, 0) / places.length).toFixed(2) : "0.00",
-    queueId,
-  };
-  const tftRank = rank.find((r: any) => r.queueType === "RANKED_TFT");
+  const rank = data.rank[0];
+  // Mọi số liệu lấy từ cùng một nguồn để không lệch nhau
+  const season =
+    data.season ??
+    (rank ? { plays: rank.wins + rank.losses, wins: 0, tops: rank.wins, average: null } : null);
 
   return (
-    <div className="mb-6 flex flex-col md:flex-row gap-4 justify-center items-center">
-      <PlayerInfo
-        account={account}
-        summoner={summoner}
-        tftRank={tftRank}
-        isLive={isLive}
-        playerRank={playerRank}
-        region={region}
-        stats={stats}
-      />
-      <RankedPlacements stats={stats} matches={matches} puuid={puuid} />
-    </div>
+    <ProfileView
+      name={data.account.gameName}
+      tagLine={data.account.tagLine}
+      avatar={data.summoner.iconUrl}
+      tier={rank?.tier}
+      division={rank?.rank}
+      lp={rank?.leaguePoints}
+      playerRank={data.playerRank}
+      season={season}
+      lpHistory={data.lpHistory}
+      cutoff={data.cutoffs.find((c: any) => c.tier === "CHALLENGER")?.leaguePoints}
+      placements={placements}
+      modeLabel={queueId ? MODE[queueId] : "tất cả chế độ"}
+    />
   );
 }

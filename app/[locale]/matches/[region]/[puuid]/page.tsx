@@ -1,7 +1,6 @@
 import { Suspense } from "react";
 import SearchBar from "@/components/leaderboard/SearchBar";
 import MatchHistoryTabs from "@/components/player/MatchHistoryTabs";
-import PlayerStats from "@/components/player/PlayerStats";
 import PlayerProfile from "@/components/player/PlayerProfile";
 import DynamicTitleV2 from "@/components/player/DynamicTitleV2";
 import ChibiDataWrapper from "@/components/player/ChibiDataWrapper";
@@ -62,30 +61,16 @@ export default async function MatchHistoryPage({
       <DynamicTitleV2 region={region} puuid={puuid} />
       <SearchBar region={region} />
       <MatchHistoryTabs region={region} puuid={puuid} />
-      {/* Máy tính: cột phải là thông số; điện thoại: hồ sơ, thông số, rồi lịch sử */}
-      <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_360px] lg:grid-rows-[auto_1fr] items-start">
-        <div className="min-w-0 lg:col-start-1">
-          <PlayerProfile region={region} puuid={puuid} queueId={queueId} />
-        </div>
-        <aside className="min-w-0 lg:col-start-2 lg:row-start-1 lg:row-span-2">
-          <PlayerStats region={region} puuid={puuid} />
-        </aside>
-        <div className="min-w-0 lg:col-start-1">
-          <Suspense
-            fallback={
-              <div className="flex items-center gap-2 text-blue-500">
-                <span className="animate-spin">⏳</span> Loading match data...
-              </div>
-            }
-          >
-            <ChibiDataWrapper
-              region={region}
-              puuid={puuid}
-              queueId={queueId}
-              chibiDataPromise={fetchChibiData()}
-            />
-          </Suspense>
-        </div>
+      <div className="flex flex-col gap-4">
+        <PlayerProfile region={region} puuid={puuid} queueId={queueId} />
+        <Suspense fallback={<div className="h-40 rounded-2xl bg-slate-900 animate-pulse" />}>
+          <ChibiDataWrapper
+            region={region}
+            puuid={puuid}
+            queueId={queueId}
+            chibiDataPromise={fetchChibiData()}
+          />
+        </Suspense>
       </div>
     </div>
   );
