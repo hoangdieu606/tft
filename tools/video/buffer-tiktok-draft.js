@@ -15,17 +15,7 @@ async function jsonRequest(fetchImpl, url, options, label, status) {
   return response.json();
 }
 
-function nextSlot(tier, runCreatedAt) {
-  if (tier !== "easy" && tier !== "medium") throw new Error("Chỉ hỗ trợ Easy/Medium.");
-  if (!runCreatedAt) throw new Error("Thiếu thời điểm tạo GitHub run.");
-  const timestamp = Date.parse(runCreatedAt);
-  if (!Number.isFinite(timestamp)) throw new Error("Thời điểm tạo GitHub run không hợp lệ.");
-  const localTomorrow = new Date(timestamp + (24 + 7) * 3_600_000);
-  localTomorrow.setUTCHours(tier === "easy" ? 1 : 13, 0, 0, 0);
-  return localTomorrow.toISOString(); // 01:00/13:00 UTC = 08:00/20:00 ở Việt Nam
-}
-
-async function sendDraft({ file, token, channelId, dueAt, fetchImpl = fetch }) {
+async function sendTikTokPost({ file, token, channelId, publishNow = false, fetchImpl = fetch }) {
   if (!token) throw new Error("Thiếu GitHub secret BUFFER_API_KEY.");
   const auth = { Authorization: "Bearer " + token };
   async function gql(query, variables) {
@@ -64,23 +54,6 @@ async function sendDraft({ file, token, channelId, dueAt, fetchImpl = fetch }) {
       : "Không tìm thấy kênh TikTok phù hợp trong Buffer. Kiểm tra kết nối và ID kênh.");
   }
   const [{ id, org }] = candidates;
-  if (dueAt) {
-    // Dùng cùng khung giờ khi rerun; dừng trước upload nếu Buffer đã có bài.
-    const date = JSON.stringify(dueAt);
-    const { posts } = await gql("query { posts(first: 10, input: { organizationId: " +
-      JSON.stringify(org) + ", filter: { channelIds: [" + JSON.stringify(id) +
-      "], dueAt: { start: " + date + ", end: " + date +
-      " } } }) { edges { node { id status } } } }");
-    if (!Array.isArray(posts?.edges)) throw new Error("Không kiểm tra được hàng chờ Buffer.");
-    if (posts.edges.length) {
-      const existing = posts.edges[0].node;
-      if (!["scheduled", "sending", "sent"].includes(existing?.status)) {
-        throw new Error("Khung giờ đã có bài cần kiểm tra trong Buffer; không tạo bài mới.");
-      }
-      return existing.id;
-    }
-    if (Date.parse(dueAt) <= Date.now()) throw new Error("Khung giờ đã qua; không đăng bù tự động.");
-  }
   const b64 = (v) => Buffer.from(v).toString("base64");
   const asset = await jsonRequest(fetchImpl, UPLOAD, {
     method: "POST", headers: {
@@ -90,12 +63,13 @@ async function sendDraft({ file, token, channelId, dueAt, fetchImpl = fetch }) {
     }, body: await fs.readFile(file),
   }, "Tải video lên Buffer", 201);
   if (!asset.id || asset.type !== "video" || asset.status !== "ready") {
-    throw new Error("Buffer chưa xác nhận video sẵn sàng; chưa tạo bản nháp.");
+    throw new Error("Buffer chưa xác nhận video sẵn sàng; chưa tạo bài.");
   }
-  const query = `mutation CreateTikTokDraft($input: CreatePostInput!) {
+  const query = `mutation CreateTikTokPost($input: CreatePostInput!) {
     createPost(input: $input) {
       __typename
-      ... on PostActionSuccess { post { id status } }
+      ... on PostActionSuccess { post { id status shareMode } }
+      ... on MutationError { message }
     }
   }`;
   const { createPost } = await gql(query, { input: {
@@ -103,24 +77,31 @@ async function sendDraft({ file, token, channelId, dueAt, fetchImpl = fetch }) {
     assets: [{
       video: { id: asset.id, metadata: { thumbnailOffset: 1000 } },
     }],
-    schedulingType: "automatic", ...(dueAt ? { mode: "customScheduled", dueAt }
-      : { mode: "addToQueue", saveToDraft: true }),
+    schedulingType: "automatic",
+    mode: publishNow ? "shareNow" : "addToQueue",
+    saveToDraft: !publishNow,
     metadata: { tiktok: { isBrandOrganic: true } },
   } });
-  const expectedStatus = dueAt ? "scheduled" : "draft";
-  if (!createPost?.post?.id || createPost.post.status !== expectedStatus) {
-    throw new Error("Buffer chưa xác nhận " + expectedStatus + ". Kiểm tra Buffer trước khi chạy lại.");
+  const post = createPost?.post;
+  const accepted = publishNow
+    ? post?.shareMode === "shareNow" && ["scheduled", "sending", "sent"].includes(post.status)
+    : post?.status === "draft";
+  if (!post?.id || !accepted) {
+    const detail = createPost?.message || "Buffer chưa xác nhận tạo bài.";
+    throw new Error(detail + " Kiểm tra Buffer trước khi chạy lại.");
   }
-  return createPost.post.id;
+  return post.id;
 }
 
-module.exports = { sendDraft, nextSlot };
+module.exports = { sendTikTokPost };
 if (require.main === module) {
   (async () => {
-    const dueAt = process.argv[3] === "--schedule" ? nextSlot(process.argv[4], process.argv[5]) : undefined;
-    const id = await sendDraft({ file: process.argv[2] || "", token: process.env.BUFFER_API_KEY,
-      channelId: process.env.BUFFER_TIKTOK_CHANNEL_ID_EN, dueAt });
-    console.log(dueAt ? "Buffer TikTok: đã có lịch " + dueAt + " (ID " + id + "). Chưa xác nhận đăng."
+    const [, , file, option] = process.argv;
+    if (option && option !== "--publish-now") throw new Error("Tùy chọn không hợp lệ: " + option);
+    const publishNow = option === "--publish-now";
+    const id = await sendTikTokPost({ file: file || "", token: process.env.BUFFER_API_KEY,
+      channelId: process.env.BUFFER_TIKTOK_CHANNEL_ID, publishNow });
+    console.log(publishNow ? "Buffer đã nhận yêu cầu đăng ngay lên TikTok. ID: " + id
       : "Đã lưu bản nháp TikTok trong Buffer. ID: " + id);
   })().catch((error) => { console.error(error.message); process.exitCode = 1; });
 }
