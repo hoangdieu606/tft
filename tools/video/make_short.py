@@ -121,12 +121,20 @@ def traits():
     on = [(k, n) for k, n in count.items() if n >= min(TR[k].get("breakpoints") or [1])]
     return sorted(on, key=lambda x: -x[1])[:6]
 TRAITS = traits()
-carries = sorted([u for u in G["finalComp"] if len(u["items"]) >= 2], key=lambda u: u["apiName"] != G["mainChampion"]["apiName"])[:3]
+main_champion_api = G["mainChampion"]["apiName"]
+main_champion_items = next((
+    unit["items"][:3] for unit in G["finalComp"]
+    if unit["apiName"] == main_champion_api and unit.get("items")
+), [])
+carries = sorted([u for u in G["finalComp"] if len(u["items"]) >= 2], key=lambda u: u["apiName"] != main_champion_api)[:3]
 
 def s_hook(c, d, t):
     txt(d, 210, T("ĐỘI HÌNH TFT MÙA %s") % G["set"], 54, GREY)
     if G.get("tier") == "S": txt(d, 300, "TIER S", 150, (255, 70, 90))
-    put(c, champ(G["mainChampion"]["apiName"], 620), W/2, 860, t/.5)
+    put(c, champ(main_champion_api, 620), W/2, 860, t/.5)
+    for i, api in enumerate(main_champion_items):
+        x = W/2 + (i - (len(main_champion_items) - 1)/2) * 112
+        put(c, icon(IT.get(api, {}).get("icon", ""), 96), x, 1100, (t - .35)/.3)
     txt(d, 1220, G["title"].upper(), 92, GOLD)
     txt(d, 1350, G.get("style", ""), 56)
 

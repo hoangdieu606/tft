@@ -100,7 +100,9 @@ async function sendDraft({ file, token, channelId, dueAt, fetchImpl = fetch }) {
   }`;
   const { createPost } = await gql(query, { input: {
     channelId: id, text: caption,
-    assets: [{ video: { id: asset.id } }],
+    assets: [{
+      video: { id: asset.id, metadata: { thumbnailOffset: 1000 } },
+    }],
     schedulingType: "automatic", ...(dueAt ? { mode: "customScheduled", dueAt }
       : { mode: "addToQueue", saveToDraft: true }),
     metadata: { tiktok: { isBrandOrganic: true } },
