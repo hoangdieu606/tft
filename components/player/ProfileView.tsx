@@ -1,3 +1,7 @@
+"use client";
+
+import { useState } from "react";
+
 // Phần đầu trang người chơi: trái là hồ sơ + 6 ô lục giác, phải là biểu đồ LP + 20 trận gần nhất
 const TIER_COLOR: Record<string, string> = {
   CHALLENGER: "#fb7185", GRANDMASTER: "#fb923c", MASTER: "#c084fc", DIAMOND: "#60a5fa",
@@ -33,51 +37,105 @@ function HexStat({ value, label, color }: { value: string; label: string; color:
   );
 }
 
-function LpChart({ points, cutoff, color }: { points: [number, number][]; cutoff?: number; color: string }) {
+function LpChart({ points, cutoff }: { points: [number, number][]; cutoff?: number }) {
+  const [active, setActive] = useState<number | null>(null);
   if (points.length < 2) return <p className="text-sm text-slate-400 py-10 text-center">Chưa đủ trận để vẽ biểu đồ.</p>;
+
   const values = points.map((p) => p[1]);
   const low = Math.min(...values);
   const high = Math.max(...values);
   const pad = Math.max(30, (high - low) * 0.15);
   const min = Math.max(0, low - pad);
   const max = high + pad;
-  const x = (i: number) => 44 + (i / (points.length - 1)) * 540;
+  const last = points.length - 1;
+  const x = (i: number) => 44 + (i / last) * 540;
   const y = (lp: number) => 12 + (1 - (lp - min) / (max - min)) * 150;
   const line = points.map((p, i) => `${x(i)},${y(p[1])}`).join(" ");
-  const date = (t: number) => new Date(t).toLocaleDateString("vi-VN", { day: "2-digit", month: "2-digit", timeZone: "Asia/Ho_Chi_Minh" });
+  const format = (t: number, options: Intl.DateTimeFormatOptions) =>
+    new Date(t).toLocaleString("vi-VN", { ...options, timeZone: "Asia/Ho_Chi_Minh" });
+  const day = (t: number) => format(t, { day: "2-digit", month: "2-digit" });
+
+  // Rê hoặc chạm vào bất kỳ đâu đều bắt điểm gần nhất theo chiều ngang
+  const pick = (event: React.PointerEvent<SVGSVGElement>) => {
+    const box = event.currentTarget.getBoundingClientRect();
+    const position = ((event.clientX - box.left) / box.width) * 600;
+    setActive(Math.max(0, Math.min(last, Math.round(((position - 44) / 540) * last))));
+  };
+  const onKey = (event: React.KeyboardEvent) => {
+    if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+    event.preventDefault();
+    const step = event.key === "ArrowLeft" ? -1 : 1;
+    setActive((i) => Math.max(0, Math.min(last, (i ?? last) + step)));
+  };
+
+  const point = active === null ? null : points[active];
+  const change = active ? points[active][1] - points[active - 1][1] : 0;
 
   return (
-    <svg viewBox="0 0 600 190" className="w-full" role="img" aria-label="Biểu đồ LP 20 trận gần nhất">
-      <defs>
-        <linearGradient id="lp-fill" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor={color} stopOpacity="0.35" />
-          <stop offset="1" stopColor={color} stopOpacity="0" />
-        </linearGradient>
-      </defs>
-      {[low, Math.round((low + high) / 2), high].map((v, i) => (
-        <g key={i}>
-          <line x1="44" x2="584" y1={y(v)} y2={y(v)} stroke="#1e293b" />
-          <text x="36" y={y(v) + 4} textAnchor="end" fontSize="11" fill="#94a3b8">{v}</text>
-        </g>
-      ))}
-      {cutoff !== undefined && cutoff > min && cutoff < max && (
-        <line x1="44" x2="584" y1={y(cutoff)} y2={y(cutoff)} stroke="#f87171" strokeDasharray="5 4" />
+    <div className="relative">
+      <svg viewBox="0 0 600 190" className="w-full cursor-crosshair touch-pan-y rounded-lg focus-visible:outline-2 focus-visible:outline-teal-400"
+        role="img" aria-label="Biểu đồ LP, dùng phím mũi tên để xem từng trận" tabIndex={0}
+        onPointerMove={pick} onPointerDown={pick} onKeyDown={onKey} onBlur={() => setActive(null)}
+        onPointerLeave={(e) => e.pointerType === "mouse" && setActive(null)}>
+        <defs>
+          <linearGradient id="lp-line" x1="44" y1="0" x2="584" y2="0" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stopColor="#0AC8B9" />
+            <stop offset="0.45" stopColor="#38BDF8" />
+            <stop offset="0.7" stopColor="#C084FC" />
+            <stop offset="1" stopColor="#F43F5E" />
+          </linearGradient>
+          <linearGradient id="lp-fill" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stopColor="#0AC8B9" stopOpacity="0.28" />
+            <stop offset="0.5" stopColor="#C084FC" stopOpacity="0.12" />
+            <stop offset="1" stopColor="#090A12" stopOpacity="0" />
+          </linearGradient>
+        </defs>
+        {[low, Math.round((low + high) / 2), high].map((v, i) => (
+          <g key={i}>
+            <line x1="44" x2="584" y1={y(v)} y2={y(v)} stroke="#ffffff0d" />
+            <text x="36" y={y(v) + 4} textAnchor="end" fontSize="11" fill="#64748B">{v}</text>
+          </g>
+        ))}
+        {cutoff !== undefined && cutoff > min && cutoff < max && (
+          <line x1="44" x2="584" y1={y(cutoff)} y2={y(cutoff)} stroke="#f87171" strokeDasharray="5 4" />
+        )}
+        <polygon points={`44,162 ${line} 584,162`} fill="url(#lp-fill)" />
+        <polyline points={line} fill="none" stroke="url(#lp-line)" strokeWidth="3" strokeLinejoin="round" strokeLinecap="round" />
+        {points.map((p, i) => (
+          <circle key={p[0]} cx={x(i)} cy={y(p[1])} r="4" fill="#090A12" stroke="#0AC8B9" strokeWidth="2" />
+        ))}
+        {point && (
+          <g pointerEvents="none">
+            <line x1={x(active!)} x2={x(active!)} y1="8" y2="162" stroke="#0AC8B9" strokeOpacity="0.45" strokeDasharray="3 3" />
+            <circle cx={x(active!)} cy={y(point[1])} r="12" fill="#E84057" fillOpacity="0.2" />
+            <circle cx={x(active!)} cy={y(point[1])} r="7" fill="#F0E6D2" stroke="#E84057" strokeWidth="2.5" />
+          </g>
+        )}
+        <text x="44" y="184" fontSize="11" fill="#64748B">{day(points[0][0])}</text>
+        <text x="584" y="184" textAnchor="end" fontSize="11" fill="#64748B">{day(points[last][0])}</text>
+      </svg>
+      {point && (
+        <div aria-live="polite" className="pointer-events-none absolute z-10 whitespace-nowrap rounded-lg border border-teal-400 bg-[#101425]/95 px-3 py-2 text-xs shadow-xl"
+          style={{
+            left: `${(x(active!) / 600) * 100}%`,
+            top: `${(y(point[1]) / 190) * 100}%`,
+            // Lật sang trái hoặc xuống dưới để không tràn khỏi khung
+            transform: `translate(${x(active!) > 314 ? "calc(-100% - 14px)" : "14px"}, ${y(point[1]) < 70 ? "0" : "-100%"})`,
+          }}>
+          <div className="font-bold text-teal-400">
+            {format(point[0], { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" })}
+          </div>
+          <div className="text-base font-black">
+            {number(point[1])} LP
+            {active! > 0 && (
+              <span className={`ml-2 text-xs ${change >= 0 ? "text-emerald-400" : "text-rose-400"}`}>
+                {change >= 0 ? "▲" : "▼"} {Math.abs(change)}
+              </span>
+            )}
+          </div>
+        </div>
       )}
-      <polygon points={`44,162 ${line} 584,162`} fill="url(#lp-fill)" />
-      <polyline points={line} fill="none" stroke={color} strokeWidth="2.5" strokeLinejoin="round" />
-      {points.map((p, i) => {
-        const cx = x(i);
-        const cy = y(p[1]);
-        return (
-          <polygon key={p[0]} fill="#0f1b29" stroke={color} strokeWidth="1.5"
-            points={`${cx},${cy - 5} ${cx + 4.3},${cy - 2.5} ${cx + 4.3},${cy + 2.5} ${cx},${cy + 5} ${cx - 4.3},${cy + 2.5} ${cx - 4.3},${cy - 2.5}`}>
-            <title>{`${date(p[0])}: ${p[1]} LP`}</title>
-          </polygon>
-        );
-      })}
-      <text x="44" y="184" fontSize="11" fill="#94a3b8">{date(points[0][0])}</text>
-      <text x="584" y="184" textAnchor="end" fontSize="11" fill="#94a3b8">{date(points[points.length - 1][0])}</text>
-    </svg>
+    </div>
   );
 }
 
@@ -149,7 +207,7 @@ export default function ProfileView(p: ProfileViewProps) {
               </span>
             )}
           </div>
-          <LpChart points={points} cutoff={p.cutoff} color={color} />
+          <LpChart points={points} cutoff={p.cutoff} />
         </div>
 
         <div className="rounded-2xl bg-slate-950/70 p-4">

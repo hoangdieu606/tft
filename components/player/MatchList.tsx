@@ -6,22 +6,13 @@ import clsx from "clsx";
 import HexagonIcons from "@/components/comps/HexagonIcons";
 import MatchDetails from "@/components/player/MatchDetails";
 import { getMatches } from "@/lib/matchesClient";
+import { visibleDays, mergeEntries, type Entry } from "@/lib/matchDays";
 
 interface MatchListProps {
   region: string;
   puuid: string;
   queueId: number | null;
   chibiData: Record<string, string>;
-}
-
-interface MatchGroup {
-  date: string;
-  matches: { match: any; playerInfo: any; staticData: any }[];
-  totalMatches: number;
-  top1Count: number;
-  top4Count: number;
-  averagePlacement: string;
-  iconUrl?: string;
 }
 
 const modeName: Record<number, string> = {
@@ -40,51 +31,64 @@ export default function MatchList({
   queueId,
   chibiData,
 }: MatchListProps) {
-  const [matchGroups, setMatchGroups] = useState<MatchGroup[] | null>(null);
+  const [entries, setEntries] = useState<Entry[] | null>(null);
   const [companions, setCompanions] = useState<Record<string, string>>({});
-  const [isLoading, setIsLoading] = useState<boolean>(true);
-  const [error, setError] = useState<string | null>(null);
-
-  const [page, setPage] = useState(1);
-  const [hasMore, setHasMore] = useState(false);
+  const [isLoading, setIsLoading] = useState(true);
   const [isLoadingMore, setIsLoadingMore] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const [page, setPage] = useState(0);
+  const [hasMore, setHasMore] = useState(false);
+  const [target, setTarget] = useState(20);
 
-  const attach = (result: any): MatchGroup[] =>
-    result.matchGroups.map((group: any) => ({
-      ...group,
-      matches: group.matches.map((m: any) => ({ ...m, staticData: result.staticData })),
-    }));
+  // Tải tiếp cho đến khi các ngày đang hiện đủ trận (tối đa 8 lượt mỗi lần)
+  const fill = async (start: Entry[], from: number, more: boolean, goal: number) => {
+    let list = start;
+    let current = from;
+    let next = more;
+    let extra: Record<string, string> = {};
+    for (let i = 0; i < 8 && !visibleDays(list, next, goal).ready; i++) {
+      const result = await getMatches(region, puuid, queueId, current + 1);
+      const added = result.matchGroups.flatMap((g: any) =>
+        g.matches.map((m: any) => ({ ...m, staticData: result.staticData }))
+      );
+      list = mergeEntries(list, added);
+      extra = { ...extra, ...result.companions };
+      current += 1;
+      next = result.hasMore;
+    }
+    return { list, current, next, extra };
+  };
+
+  useEffect(() => {
+    let active = true;
+    setIsLoading(true);
+    setError(null);
+    setTarget(20);
+    fill([], 0, true, 20)
+      .then((r) => {
+        if (!active) return;
+        setEntries(r.list);
+        setPage(r.current);
+        setHasMore(r.next);
+        setCompanions(r.extra);
+      })
+      .catch((err) => active && setError(err.message))
+      .finally(() => active && setIsLoading(false));
+    return () => {
+      active = false;
+    };
+  }, [region, puuid, queueId]);
 
   const loadMore = async () => {
+    const goal = visibleDays(entries ?? [], hasMore, target).count + 20;
     setIsLoadingMore(true);
     try {
-      const result = await getMatches(region, puuid, queueId, page + 1);
-      setCompanions((old) => ({ ...old, ...result.companions }));
-      setMatchGroups((old) => {
-        const groups = [...(old ?? [])];
-        for (const next of attach(result)) {
-          const i = groups.findIndex((g) => g.date === next.date);
-          if (i < 0) {
-            groups.push(next);
-            continue;
-          }
-          // Cùng một ngày: gộp trận và tính lại thống kê, bỏ trận trùng
-          const seen = new Set(groups[i].matches.map((m) => m.match.metadata.match_id));
-          const matches = [...groups[i].matches, ...next.matches.filter((m) => !seen.has(m.match.metadata.match_id))];
-          const places = matches.map((m) => m.playerInfo.placement as number);
-          groups[i] = {
-            ...groups[i],
-            matches,
-            totalMatches: places.length,
-            top1Count: places.filter((p) => p === 1).length,
-            top4Count: places.filter((p) => p <= 4).length,
-            averagePlacement: (places.reduce((s, p) => s + p, 0) / places.length).toFixed(2),
-          };
-        }
-        return groups;
-      });
-      setPage(page + 1);
-      setHasMore(result.hasMore);
+      const r = await fill(entries ?? [], page, hasMore, goal);
+      setEntries(r.list);
+      setPage(r.current);
+      setHasMore(r.next);
+      setCompanions((old) => ({ ...old, ...r.extra }));
+      setTarget(goal);
     } catch {
       // giữ nguyên danh sách, người dùng bấm thử lại
     } finally {
@@ -92,39 +96,11 @@ export default function MatchList({
     }
   };
 
-  useEffect(() => {
-    async function fetchData() {
-      setIsLoading(true);
-      setError(null);
-      try {
-        const result = await getMatches(region, puuid, queueId);
-        setCompanions(result.companions ?? {});
-        setMatchGroups(attach(result));
-        setPage(1);
-        setHasMore(result.hasMore);
-      } catch (err: any) {
-        setError(err.message);
-      } finally {
-        setIsLoading(false);
-      }
-    }
-    fetchData();
-  }, [region, puuid, queueId]);
-
-  const HistoryTitle = ({ value, text }: { value: any; text?: string }) => {
-    return (
-      <div className="flex gap-1 justify-center items-center bg-slate-800 rounded-lg py-1 px-2">
-        <span className={clsx(text && "text-lime-500 font-black")}>{value}</span>
-        <span className="text-gray-300">{text}</span>
-      </div>
-    );
-  };
-
   if (error) {
     return <div className="text-center p-10 text-red-500">Lỗi: {error}</div>;
   }
 
-  if (isLoading || !matchGroups) {
+  if (isLoading || !entries) {
     return (
       <div className="flex items-center gap-2 text-blue-500">
         <span className="animate-spin">⏳</span> Loading match history...
@@ -132,7 +108,12 @@ export default function MatchList({
     );
   }
 
-  if (matchGroups.length === 0) {
+  const view = visibleDays(entries, hasMore, target);
+  // Trường hợp hiếm: một ngày quá nhiều trận thì vẫn hiện phần đã tải
+  const days = view.shown.length ? view.shown : view.days;
+  const canLoadMore = hasMore || view.shown.length < view.days.length;
+
+  if (days.length === 0) {
     return (
       <div className="text-center p-10">
         Không tìm thấy lịch sử trận đấu cho người chơi này
@@ -142,24 +123,30 @@ export default function MatchList({
 
   return (
     <div className="space-y-6">
-        <div className="font-semibold text-xl">Match History</div>
-      {matchGroups.map(
-        ({
-          date,
-          matches,
-          totalMatches,
-          top1Count,
-          top4Count,
-          averagePlacement,
-          iconUrl,
-        }) => (
-          <div key={date}>
-            <div className="font-semibold mb-2 flex flex-wrap gap-2">
-              <HistoryTitle value={date} />
-              <HistoryTitle value={totalMatches} text="Games" />
-              <HistoryTitle value={top1Count} text="Wins" />
-              <HistoryTitle value={top4Count} text="Top 4" />
-              <HistoryTitle value={averagePlacement} text="Avg" />
+      {days.map(({ date, matches }, dayIndex) => {
+          const places = matches.map((m) => m.playerInfo.placement as number);
+          const iconUrl = companions[matches[0].playerInfo.companion.content_ID];
+          return (
+          <div key={date} className="space-y-3">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 px-1">
+              {dayIndex === 0 ? (
+                <h2 className="text-xl font-bold text-white flex items-center gap-2">
+                  <svg className="w-5 h-5 text-teal-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                    <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
+                    <path d="M3 3v5h5M12 7v5l3 2" />
+                  </svg>
+                  Lịch sử trận đấu
+                </h2>
+              ) : (
+                <span />
+              )}
+              <div className="flex flex-wrap items-center gap-1.5 text-xs font-semibold">
+                <span className="px-2.5 py-1 rounded-lg bg-[#121526] border border-[#262C47] text-slate-300">{date}</span>
+                <span className="px-2.5 py-1 rounded-lg bg-slate-800 text-white">{places.length} Games</span>
+                <span className="px-2.5 py-1 rounded-lg bg-amber-500/15 text-amber-400 border border-amber-500/30">{places.filter((p) => p === 1).length} Wins</span>
+                <span className="px-2.5 py-1 rounded-lg bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">{places.filter((p) => p <= 4).length} Top 4</span>
+                <span className="px-2.5 py-1 rounded-lg bg-cyan-500/15 text-teal-400 border border-cyan-500/30">{(places.reduce((a, b) => a + b, 0) / places.length).toFixed(2)} Avg</span>
+              </div>
             </div>
             <div className="space-y-4">
               {matches.map(({ match, playerInfo, staticData }) => {
@@ -253,14 +240,14 @@ export default function MatchList({
               })}
             </div>
           </div>
-        )
-      )}
-      {hasMore && (
+          );
+        })}
+      {canLoadMore && (
         <button
           type="button"
           onClick={loadMore}
           disabled={isLoadingMore}
-          className="w-full py-2 rounded-lg bg-slate-800 text-white hover:bg-slate-700 disabled:opacity-50"
+          className="w-full py-2.5 rounded-xl border border-teal-500/20 bg-slate-950/70 text-white font-semibold hover:border-teal-400 disabled:opacity-50"
         >
           {isLoadingMore ? "Đang tải..." : "Xem thêm trận"}
         </button>

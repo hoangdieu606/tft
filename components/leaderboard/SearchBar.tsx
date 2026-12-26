@@ -112,52 +112,54 @@ export default function SearchBar({ region = "vn" }: SearchBarProps) {
     }
   };
 
-  const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
-    if (e.key === "Enter") {
-      handleSearch();
-    }
-  };
-
   return (
-    <div className="flex flex-col gap-4 justify-center items-center py-4">
-      <div className="flex w-full max-w-lg space-x-2 relative rounded-md bg-slate-950 text-gray-100 overflow-hidden">
-        <select
-          value={selectedRegion}
-          onChange={(e) => setSelectedRegion(e.target.value as Region)}
-          className="p-2 focus:outline-none w-18 bg-gradient-to-r from-blue-500 to-purple-500 text-transparent bg-clip-text font-black cursor-pointer"
-        >
-          {regions.map((region) => (
-            <option
-              key={region.id}
-              value={region.id}
-              className="bg-slate-950 text-gray-100"
-            >
-              {region.id.toUpperCase()}
-            </option>
-          ))}
-        </select>
+    <div className="w-full sm:w-80">
+      <form
+        role="search"
+        onSubmit={(e) => {
+          e.preventDefault();
+          if (!isLoading) handleSearch();
+        }}
+        className="flex items-center bg-[#0A0D18] border border-[#262C47] focus-within:border-teal-400 rounded-xl overflow-hidden text-white transition-colors"
+      >
+        <div className="relative shrink-0 border-r border-[#262C47]">
+          <select
+            aria-label="Chọn khu vực"
+            value={selectedRegion}
+            onChange={(e) => setSelectedRegion(e.target.value as Region)}
+            className="appearance-none bg-[#121526] hover:bg-[#191D34] text-teal-400 font-bold text-sm pl-3.5 pr-7 py-2.5 outline-none cursor-pointer"
+          >
+            {regions.map((r) => (
+              <option key={r.id} value={r.id} className="bg-slate-950 text-gray-100">
+                {r.id.toUpperCase()}
+              </option>
+            ))}
+          </select>
+          <svg className="absolute right-2 top-1/2 -translate-y-1/2 w-3 h-3 text-teal-400 pointer-events-none" viewBox="0 0 12 12" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden>
+            <path d="M2 4l4 4 4-4" />
+          </svg>
+        </div>
+        <button type="submit" aria-label="Tìm kiếm" className="pl-3 text-slate-400 hover:text-teal-400">
+          {isLoading ? (
+            <span className="block w-4 h-4 rounded-full border-2 border-teal-400 border-t-transparent animate-spin" />
+          ) : (
+            <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" aria-hidden>
+              <circle cx="11" cy="11" r="7" />
+              <path d="M20 20l-4-4" />
+            </svg>
+          )}
+        </button>
         <input
           type="text"
+          enterKeyHint="search"
           value={input}
           onChange={(e) => setInput(e.target.value)}
-          onKeyDown={handleKeyDown}
-          placeholder="Search Player#Tag"
-          className="grow p-2 placeholder-gray-500 focus:outline-none text-center"
+          aria-label="Tên người chơi và tag"
+          placeholder="Tìm người chơi #Tag..."
+          className="min-w-0 flex-1 bg-transparent px-2.5 py-2.5 text-sm placeholder-slate-500 outline-none"
         />
-        <button
-          onClick={handleSearch}
-          className="w-18 p-2 bg-gradient-to-r from-blue-500 to-purple-500 transition-colors"
-          disabled={isLoading} // Vô hiệu hóa button khi loading
-        >
-          {isLoading ? "Đang tải..." : "Search"}
-        </button>
-      </div>
-      {isLoading && (
-        <div className="flex items-center gap-2 text-blue-500">
-          <span className="animate-spin">⏳</span> Đang xử lý vui lòng đợi...
-        </div>
-      )}
-      {error && <p className="mt-2 text-red-500 text-sm">{error}</p>}
+      </form>
+      {error && <p role="alert" className="mt-2 text-rose-400 text-sm">{error}</p>}
     </div>
   );
 }

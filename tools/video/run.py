@@ -130,6 +130,41 @@ def run(lang, state, post):
     save(state)
     return ok
 
+def tiktok_only(state, post):
+    """Gửi lại lên TikTok đội hình mới nhất đã đăng nơi khác mà chưa có TikTok."""
+    done = state.get("vi", {})
+    if post and not ready("tiktok", "vi"):
+        print("LỖI tiktok: thiếu BUFFER_API_KEY hoặc BUFFER_TIKTOK_CHANNEL_ID.")
+        return False
+    with open(os.path.join(REPO, "data", "vi", "guides.json"), encoding="utf-8") as f:
+        guides = {g["id"]: g for g in json.load(f)["guides"]}
+    ids = [k for k, v in done.items() if "tiktok" not in v and k in guides]
+    if not ids:
+        print("Không có đội hình nào đang thiếu TikTok.")
+        return True
+    gid = max(ids, key=lambda k: done[k].get("date", ""))
+    g = guides[gid]
+    base = os.environ.get("OUT_DIR") or os.path.join(HERE, "out")
+    out = os.path.join(base, "short-vi.mp4")
+    os.makedirs(base, exist_ok=True)
+    cmd = [sys.executable, os.path.join(HERE, "make_short.py"), "--repo", REPO, "--lang", "vi",
+           "--comp", gid, "--out", out, "--strict"]
+    if subprocess.run(cmd).returncode:
+        print(f"LỖI: không dựng được '{g['title']}'.")
+        return False
+    title = title_for(g, "vi", list(done).index(gid))
+    print("Tiêu đề:", title)
+    if not post:
+        return True
+    try:
+        done[gid]["tiktok"] = send("tiktok", "vi", g, out, title)
+    except Exception as e:
+        print(f"LỖI tiktok: {e}")
+        return False
+    print("Đã gửi tiktok:", done[gid]["tiktok"])
+    save(state)
+    return True
+
 def main():
     state = {}
     if os.path.exists(STATE):
@@ -139,6 +174,8 @@ def main():
             L = queue(lang, state.get(lang, {}))
             print(f"{lang}: còn {len(L)}; kế tiếp: {[g['title'] for g in L[:3]]}")
         return
+    if "--tiktok-only" in sys.argv:
+        sys.exit(0 if tiktok_only(state, "--post" in sys.argv) else 1)
     results = [run(lang, state, "--post" in sys.argv) for lang in PLATFORMS]
     if not all(results): sys.exit(1)
 

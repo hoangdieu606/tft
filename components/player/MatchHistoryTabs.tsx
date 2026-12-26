@@ -2,52 +2,47 @@
 
 import { useRouter } from "@/i18n/navigation";
 import { useSearchParams } from "next/navigation";
-import { useCallback } from "react";
 
 interface MatchHistoryTabsProps {
   region: string;
   puuid: string;
 }
 
-export default function MatchHistoryTabs({
-  region,
-  puuid,
-}: MatchHistoryTabsProps) {
+const tabs = [
+  { id: "all", label: "All" },
+  { id: "ranked", label: "Ranked" },
+  { id: "doubleUp", label: "Double Up" },
+  { id: "normal", label: "Normal" },
+];
+
+export default function MatchHistoryTabs({ region, puuid }: MatchHistoryTabsProps) {
   const router = useRouter();
   const searchParams = useSearchParams();
   const activeTab = searchParams.get("tab") || "all";
 
-  const handleTabChange = useCallback(
-    (tab: string) => {
-      const newParams = new URLSearchParams(searchParams);
-      newParams.set("tab", tab);
-      router.push(`/matches/${region}/${puuid}?${newParams.toString()}`);
-    },
-    [router, searchParams, region, puuid]
-  );
-
-  const tabs = [
-    { id: "all", label: "All" },
-    { id: "ranked", label: "Ranked" },
-    { id: "doubleUp", label: "Double Up" },
-    { id: "normal", label: "Normal" },
-  ];
+  const open = (tab: string) => {
+    const params = new URLSearchParams(searchParams);
+    params.set("tab", tab);
+    router.push(`/matches/${region}/${puuid}?${params.toString()}`, { scroll: false });
+  };
 
   return (
-    <div className="flex space-x-2 my-2 mb-6">
+    <nav className="flex items-center gap-1.5 overflow-x-auto" aria-label="Chế độ chơi">
       {tabs.map((tab) => (
         <button
           key={tab.id}
-          onClick={() => handleTabChange(tab.id)}
-          className={`px-2 py-1 md:px-4 md:py-2 text-sm md:text-base rounded-md font-semibold transition-colors ${
+          type="button"
+          onClick={() => open(tab.id)}
+          aria-current={activeTab === tab.id}
+          className={`px-4 py-2 rounded-xl text-sm font-semibold whitespace-nowrap transition-colors ${
             activeTab === tab.id
-              ? "bg-gradient-to-r from-blue-500 to-purple-500 text-white"
-              : "bg-gray-800 text-gray-300 hover:bg-gray-700"
+              ? "bg-gradient-to-r from-violet-600 to-teal-500 text-white shadow-[0_0_15px_rgba(10,200,185,0.4)]"
+              : "text-slate-400 hover:text-white hover:bg-white/5"
           }`}
         >
           {tab.label}
         </button>
       ))}
-    </div>
+    </nav>
   );
 }

@@ -59,8 +59,10 @@ export default async function MatchHistoryPage({
   return (
     <div className="container mx-auto p-4">
       <DynamicTitleV2 region={region} puuid={puuid} />
-      <SearchBar region={region} />
-      <MatchHistoryTabs region={region} puuid={puuid} />
+      <header className="mb-4 flex flex-col lg:flex-row lg:items-center justify-between gap-3 rounded-2xl border border-teal-500/15 bg-slate-950/70 p-3">
+        <MatchHistoryTabs region={region} puuid={puuid} />
+        <SearchBar region={region} />
+      </header>
       <div className="flex flex-col gap-4">
         <PlayerProfile region={region} puuid={puuid} queueId={queueId} />
         <Suspense fallback={<div className="h-40 rounded-2xl bg-slate-900 animate-pulse" />}>

@@ -98,7 +98,7 @@ export default async function LeaderboardPage({
       <h1 className="text-xl font-bold text-center">
         TFT Ranked Leaderboard - Beta
       </h1>
-      <SearchBar region={activeRegion} />
+      <div className="flex justify-center py-3"><SearchBar region={activeRegion} /></div>
       <RegionSelector activeRegion={activeRegion} regions={regions} />
       <div className="flex flex-col gap-2 md:flex-row md:justify-between mb-4">
         <ModeSelector />

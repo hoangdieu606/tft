@@ -6,6 +6,10 @@ on:
         description: "Đăng lên các kênh (bỏ chọn = chỉ dựng thử)"
         type: boolean
         default: false
+      tiktok_only:
+        description: "Chỉ TikTok (gửi đội hình đã đăng mà TikTok còn thiếu)"
+        type: boolean
+        default: false
 permissions:
   contents: write
 concurrency:
@@ -27,7 +31,7 @@ jobs:
           pip install pillow numpy
           command -v ffmpeg || (sudo apt-get update && sudo apt-get install -y ffmpeg)
       - name: Dựng và đăng
-        run: python tools/video/run.py ${{ (github.event_name == 'schedule' || inputs.post) && '--post' || '' }}
+        run: python tools/video/run.py ${{ (github.event_name == 'schedule' || inputs.post) && '--post' || '' }} ${{ inputs.tiktok_only && '--tiktok-only' || '' }}
         env:
           OUT_DIR: ${{ runner.temp }}/out
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}

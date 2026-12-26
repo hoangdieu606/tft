@@ -25,7 +25,7 @@ export default async function Home({ params }: PageProps) {
     <>
       <h1 className="font-black text-xl mb-2">{t("title")}</h1>
       <div className="mb-6">
-        <SearchBar />
+        <div className="flex justify-center py-3"><SearchBar /></div>
       </div>
       <div className="flex md:gap-8 gap-4 overflow-x-auto">
         <HomeCard
