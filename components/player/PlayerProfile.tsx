@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import PlayerInfo from "@/components/player/PlayerInfo";
 import RankedPlacements from "@/components/player/RankedPlacements";
-import { getMatches } from "@/lib/matchesClient";
+import { getMatches, getPlayer } from "@/lib/matchesClient";
 
 interface Match {
   info: {
@@ -72,22 +72,7 @@ export default function PlayerProfile({
       setIsLoading(true);
       setError(null);
       try {
-        const response = await fetch(
-          `/api/player?region=${region}&puuid=${puuid}&queueId=${
-            queueId || ""
-          }`,
-          { next: { revalidate: 60 } }
-        );
-        if (!response.ok) {
-          throw new Error(
-            `Failed to fetch player data: ${response.statusText}`
-          );
-        }
-        const result = await response.json();
-        if (result.error) {
-          throw new Error(result.error);
-        }
-        setData(result);
+        setData(await getPlayer(region, puuid));
       } catch (err: any) {
         setError(err.message);
       } finally {

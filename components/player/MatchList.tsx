@@ -21,7 +21,7 @@ interface MatchGroup {
   top1Count: number;
   top4Count: number;
   averagePlacement: string;
-  profileIconId: number;
+  iconUrl?: string;
 }
 
 const modeName: Record<number, string> = {
@@ -41,8 +41,56 @@ export default function MatchList({
   chibiData,
 }: MatchListProps) {
   const [matchGroups, setMatchGroups] = useState<MatchGroup[] | null>(null);
+  const [companions, setCompanions] = useState<Record<string, string>>({});
   const [isLoading, setIsLoading] = useState<boolean>(true);
   const [error, setError] = useState<string | null>(null);
+
+  const [page, setPage] = useState(1);
+  const [hasMore, setHasMore] = useState(false);
+  const [isLoadingMore, setIsLoadingMore] = useState(false);
+
+  const attach = (result: any): MatchGroup[] =>
+    result.matchGroups.map((group: any) => ({
+      ...group,
+      matches: group.matches.map((m: any) => ({ ...m, staticData: result.staticData })),
+    }));
+
+  const loadMore = async () => {
+    setIsLoadingMore(true);
+    try {
+      const result = await getMatches(region, puuid, queueId, page + 1);
+      setCompanions((old) => ({ ...old, ...result.companions }));
+      setMatchGroups((old) => {
+        const groups = [...(old ?? [])];
+        for (const next of attach(result)) {
+          const i = groups.findIndex((g) => g.date === next.date);
+          if (i < 0) {
+            groups.push(next);
+            continue;
+          }
+          // Cùng một ngày: gộp trận và tính lại thống kê, bỏ trận trùng
+          const seen = new Set(groups[i].matches.map((m) => m.match.metadata.match_id));
+          const matches = [...groups[i].matches, ...next.matches.filter((m) => !seen.has(m.match.metadata.match_id))];
+          const places = matches.map((m) => m.playerInfo.placement as number);
+          groups[i] = {
+            ...groups[i],
+            matches,
+            totalMatches: places.length,
+            top1Count: places.filter((p) => p === 1).length,
+            top4Count: places.filter((p) => p <= 4).length,
+            averagePlacement: (places.reduce((s, p) => s + p, 0) / places.length).toFixed(2),
+          };
+        }
+        return groups;
+      });
+      setPage(page + 1);
+      setHasMore(result.hasMore);
+    } catch {
+      // giữ nguyên danh sách, người dùng bấm thử lại
+    } finally {
+      setIsLoadingMore(false);
+    }
+  };
 
   useEffect(() => {
     async function fetchData() {
@@ -50,12 +98,10 @@ export default function MatchList({
       setError(null);
       try {
         const result = await getMatches(region, puuid, queueId);
-        setMatchGroups(
-          result.matchGroups.map((group: any) => ({
-            ...group,
-            matches: group.matches.map((m: any) => ({ ...m, staticData: result.staticData })),
-          }))
-        );
+        setCompanions(result.companions ?? {});
+        setMatchGroups(attach(result));
+        setPage(1);
+        setHasMore(result.hasMore);
       } catch (err: any) {
         setError(err.message);
       } finally {
@@ -105,7 +151,7 @@ export default function MatchList({
           top1Count,
           top4Count,
           averagePlacement,
-          profileIconId,
+          iconUrl,
         }) => (
           <div key={date}>
             <div className="font-semibold mb-2 flex flex-wrap gap-2">
@@ -161,8 +207,8 @@ export default function MatchList({
                             <div className="flex flex-col md:flex-row gap-1 items-center">
                               <div className="w-11 h-11 relative">
                                 <Image
-                                  src={`https://ddragon.leagueoflegends.com/cdn/15.15.1/img/profileicon/${profileIconId}.png`}
-                                  alt="profileIconId"
+                                  src={iconUrl || "/default-chibi.png"}
+                                  alt="avatar"
                                   width={100}
                                   height={100}
                                   className="rounded-full"
@@ -196,10 +242,10 @@ export default function MatchList({
                     </div>
                     <MatchDetails
                       match={match}
-                      summoner={{ profileIconId }} // Truyền profileIconId thay vì toàn bộ summoner
+                      summoner={{ profileIconId: 0 }}
                       playerInfo={playerInfo}
                       staticData={staticData}
-                      chibiData={chibiData}
+                      chibiData={{ ...chibiData, ...companions }}
                       region={region}
                     />
                   </div>
@@ -208,6 +254,16 @@ export default function MatchList({
             </div>
           </div>
         )
+      )}
+      {hasMore && (
+        <button
+          type="button"
+          onClick={loadMore}
+          disabled={isLoadingMore}
+          className="w-full py-2 rounded-lg bg-slate-800 text-white hover:bg-slate-700 disabled:opacity-50"
+        >
+          {isLoadingMore ? "Đang tải..." : "Xem thêm trận"}
+        </button>
       )}
     </div>
   );

@@ -6,6 +6,7 @@ interface Summoner {
   profileIconId: number;
   revisionDate: number;
   summonerLevel: number;
+  iconUrl?: string;
 }
 
 interface Account {
@@ -79,7 +80,7 @@ export default function PlayerInfo({
             className="absolute w-full"
           />
           <Image
-            src={`https://ddragon.leagueoflegends.com/cdn/15.15.1/img/profileicon/${summoner?.profileIconId}.png`}
+            src={summoner?.iconUrl || "/default-chibi.png"}
             alt="Profile Icon"
             width={100}
             height={100}

@@ -162,6 +162,10 @@ export async function fetchWithRetry(
   throw new Error("Max retries reached for rate limit");
 }
 
+// Hàm chờ để giới hạn tốc độ yêu cầu
+async function delay(ms: number) {
+  return new Promise((resolve) => setTimeout(resolve, ms));
+}
 
 export async function getTFTLeaderboard(
   region: string,
