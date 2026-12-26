@@ -133,8 +133,8 @@ def s_hook(c, d, t):
     if G.get("tier") == "S": txt(d, 300, "TIER S", 150, (255, 70, 90))
     put(c, champ(main_champion_api, 620), W/2, 860, t/.5)
     for i, api in enumerate(main_champion_items):
-        x = W/2 + (i - (len(main_champion_items) - 1)/2) * 112
-        put(c, icon(IT.get(api, {}).get("icon", ""), 96), x, 1100, (t - .35)/.3)
+        x = W/2 + (i - (len(main_champion_items) - 1)/2) * 146
+        put(c, icon(IT.get(api, {}).get("icon", ""), 128), x, 1138, (t - .35)/.3)
     txt(d, 1220, G["title"].upper(), 92, GOLD)
     txt(d, 1350, G.get("style", ""), 56)
 
