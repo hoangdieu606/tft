@@ -1,1 +1,2560 @@
-null
+{
+  "baseline": 0.354007,
+  "comps": [
+    {
+      "average": 3.19,
+      "boards": 183,
+      "carry": "DA_Qiyana19",
+      "discovered": false,
+      "items": {
+        "DA_Aurora19": [
+          "DA_RedBuff",
+          "DA_VoidStaff",
+          "DA_Morellonomicon"
+        ],
+        "DA_Ekko19": [
+          "DA_GargoyleStoneplate",
+          "DA_SunfireCape",
+          "DA_Evenshroud"
+        ],
+        "DA_Evelynn19": [
+          "DA_NashorsTooth",
+          "DA_JeweledGauntlet",
+          "DA_SpearOfShojin"
+        ],
+        "DA_Gragas19": [
+          "DA_Evenshroud",
+          "DA_GargoyleStoneplate",
+          "DA_IonicSpark"
+        ],
+        "DA_Graves19": [
+          "DA_LastWhisper",
+          "DA_GiantSlayer",
+          "DA_SteraksGage"
+        ],
+        "DA_Leona19": [
+          "DA_ThiefsGloves",
+          "DA_SunfireCape",
+          "DA_Evenshroud"
+        ],
+        "DA_Qiyana19": [
+          "DA_EdgeOfNight",
+          "DA_HandOfJustice",
+          "DA_Deathblade"
+        ]
+      },
+      "level": 8.0,
+      "lift": 0.04421,
+      "matches": 181,
+      "pick": 0.08037,
+      "shareDelta": 0.00081,
+      "slug": "renegade-qiyana-reroll",
+      "swaps": [
+        [
+          "DA_Leona19",
+          "DA_KSante19",
+          6
+        ],
+        [
+          "DA_Leona19",
+          "DA_Lillia19",
+          4
+        ]
+      ],
+      "tank": "DA_Gragas19",
+      "tier": "A",
+      "top4": 141,
+      "units": [
+        "DA_Qiyana19",
+        "DA_Gragas19",
+        "DA_Evelynn19",
+        "DA_Aurora19",
+        "DA_Graves19",
+        "DA_Ekko19",
+        "DA_Leona19",
+        "DA_Kennen19"
+      ],
+      "wins": 38
+    },
+    {
+      "average": 3.89,
+      "boards": 18,
+      "carry": "DA_Graves19",
+      "discovered": false,
+      "items": {
+        "DA_Graves19": [
+          "DA_SteraksGage",
+          "DA_Bloodthirster",
+          "DA_HandOfJustice"
+        ],
+        "DA_Taliyah19": [
+          "DA_VoidStaff",
+          "DA_Morellonomicon",
+          "DA_SpearOfShojin"
+        ],
+        "DA_Yuumi19": [
+          "DA_Oceansong19_Emblem",
+          "DA_JeweledGauntlet",
+          "DA_VoidStaff"
+        ],
+        "DA_Zac19": [
+          "DA_GargoyleStoneplate",
+          "DA_ProtectorsVow",
+          "DA_WarmogsArmor"
+        ]
+      },
+      "level": 8.8,
+      "lift": 0.03935,
+      "matches": 18,
+      "pick": 0.00791,
+      "shareDelta": 0.00351,
+      "slug": "beach-pop-illbeats-encore-graves",
+      "swaps": [],
+      "tank": "DA_Zac19",
+      "tier": "A",
+      "top4": 12,
+      "units": [
+        "DA_Graves19",
+        "DA_Zac19",
+        "DA_Taliyah19",
+        "DA_Yuumi19",
+        "DA_Pyke19",
+        "DA_Illaoi19",
+        "DA_Renekton19",
+        "DA_Taric19",
+        "DA_Zoe19"
+      ],
+      "wins": 2
+    },
+    {
+      "average": 4.35,
+      "boards": 167,
+      "carry": "DA_Vayne19",
+      "discovered": false,
+      "items": {
+        "DA_Gnar19": [
+          "DA_LastWhisper"
+        ],
+        "DA_Graves19": [
+          "DA_SteraksGage",
+          "DA_HandOfJustice",
+          "DA_StrikersFlail"
+        ],
+        "DA_Pyke19": [
+          "DA_ThiefsGloves",
+          "DA_EdgeOfNight",
+          "DA_HandOfJustice"
+        ],
+        "DA_Vayne19": [
+          "DA_GuinsoosRageblade",
+          "DA_KrakensFury",
+          "DA_LastWhisper"
+        ],
+        "DA_Yorick19": [
+          "DA_Evenshroud",
+          "DA_SpiritVisage",
+          "DA_ThiefsGloves"
+        ],
+        "DA_Zac19": [
+          "DA_GargoyleStoneplate",
+          "DA_SpiritVisage",
+          "DA_ProtectorsVow"
+        ]
+      },
+      "level": 8.8,
+      "lift": 0.03897,
+      "matches": 152,
+      "pick": 0.07334,
+      "shareDelta": 0.01487,
+      "slug": "juggernaut-vayne-graves",
+      "swaps": [
+        [
+          "DA_Gnar19",
+          "DA_TwistedFate19",
+          21
+        ]
+      ],
+      "tank": "DA_Zac19",
+      "tier": "A",
+      "top4": 89,
+      "units": [
+        "DA_Vayne19",
+        "DA_Zac19",
+        "DA_Graves19",
+        "DA_Pyke19",
+        "DA_Yorick19",
+        "DA_Gnar19",
+        "DA_Olaf19",
+        "DA_Taric19"
+      ],
+      "wins": 19
+    },
+    {
+      "average": 3.18,
+      "boards": 17,
+      "carry": "DA_Lulu19",
+      "discovered": false,
+      "items": {
+        "DA_Annie19": [
+          "DA_GargoyleStoneplate",
+          "DA_Crownguard",
+          "DA_SpiritVisage"
+        ],
+        "DA_Ashe19": [
+          "DA_InfinityEdge",
+          "DA_LastWhisper",
+          "DA_Deathblade"
+        ],
+        "DA_Lulu19": [
+          "DA_SpearOfShojin",
+          "DA_ArchangelsStaff",
+          "DA_BlueBuff"
+        ],
+        "DA_Taric19": [
+          "DA_WarmogsArmor"
+        ]
+      },
+      "level": 7.8,
+      "lift": 0.01701,
+      "matches": 17,
+      "pick": 0.00747,
+      "shareDelta": -0.00264,
+      "slug": "lulu-annie-ashe-reroll",
+      "swaps": [],
+      "tank": "DA_Annie19",
+      "tier": "A",
+      "top4": 14,
+      "units": [
+        "DA_Lulu19",
+        "DA_Annie19",
+        "DA_Ashe19",
+        "DA_Taric19",
+        "DA_Syndra19",
+        "DA_Ziggs19"
+      ],
+      "wins": 2
+    },
+    {
+      "average": 4.48,
+      "boards": 244,
+      "carry": "DA_19_Ahri",
+      "discovered": false,
+      "items": {
+        "DA_19_Ahri": [
+          "DA_JeweledGauntlet",
+          "DA_SpearOfShojin",
+          "DA_NashorsTooth"
+        ],
+        "DA_Galio19": [
+          "DA_ThiefsGloves",
+          "DA_IonicSpark",
+          "DA_GargoyleStoneplate"
+        ],
+        "DA_Garen19": [
+          "DA_SteraksGage",
+          "DA_GargoyleStoneplate",
+          "DA_Crownguard"
+        ],
+        "DA_KSante19": [
+          "DA_ThiefsGloves",
+          "DA_IonicSpark",
+          "DA_GargoyleStoneplate"
+        ],
+        "DA_Leona19": [
+          "DA_GargoyleStoneplate",
+          "DA_IonicSpark",
+          "DA_SteadfastHeart"
+        ],
+        "DA_Lucian19": [
+          "DA_RedBuff",
+          "DA_Deathblade",
+          "DA_TacticiansCape"
+        ],
+        "DA_Smeech19": [
+          "DA_Hitmaker19_Emblem",
+          "DA_Bloodthirster",
+          "DA_ThiefsGloves"
+        ],
+        "DA_Yuumi19": [
+          "DA_VoidStaff",
+          "DA_Morellonomicon",
+          "DA_JeweledGauntlet"
+        ]
+      },
+      "level": 8.8,
+      "lift": 0.01361,
+      "matches": 208,
+      "pick": 0.10716,
+      "shareDelta": 0.01572,
+      "slug": "kda-ahri-yuumi",
+      "swaps": [
+        [
+          "DA_Smeech19",
+          "DA_Nidalee19",
+          19
+        ],
+        [
+          "DA_Smeech19",
+          "DA_Rakan19",
+          5
+        ],
+        [
+          "DA_Smeech19",
+          "DA_Mel19",
+          4
+        ]
+      ],
+      "tank": "DA_Garen19",
+      "tier": "A",
+      "top4": 123,
+      "units": [
+        "DA_19_Ahri",
+        "DA_Garen19",
+        "DA_Yuumi19",
+        "DA_Smeech19",
+        "DA_Leona19",
+        "DA_Galio19",
+        "DA_Lucian19",
+        "DA_KSante19",
+        "DA_Illaoi19"
+      ],
+      "wins": 34
+    },
+    {
+      "average": 4.73,
+      "boards": 15,
+      "carry": "DA_Qiyana19",
+      "discovered": true,
+      "items": {
+        "DA_Ekko19": [
+          "DA_Evenshroud"
+        ],
+        "DA_Evelynn19": [
+          "DA_NashorsTooth",
+          "DA_JeweledGauntlet",
+          "DA_RabadonsDeathcap"
+        ],
+        "DA_Gragas19": [
+          "DA_Evenshroud",
+          "DA_SunfireCape",
+          "DA_ProtectorsVow"
+        ],
+        "DA_Qiyana19": [
+          "DA_EdgeOfNight",
+          "DA_HandOfJustice",
+          "DA_Deathblade"
+        ]
+      },
+      "level": 7.3,
+      "lift": 0.0136,
+      "matches": 15,
+      "pick": 0.00659,
+      "shareDelta": -0.00088,
+      "slug": "ai-8b61f04344fa4ee1",
+      "style": "2-Cost Reroll",
+      "swaps": [],
+      "tank": "DA_Gragas19",
+      "tier": "A",
+      "top4": 7,
+      "units": [
+        "DA_Qiyana19",
+        "DA_Gragas19",
+        "DA_Evelynn19",
+        "DA_Ekko19",
+        "DA_Akali_TrueDamage19",
+        "DA_KSante19",
+        "DA_Kennen19"
+      ],
+      "wins": 1
+    },
+    {
+      "average": 4.2,
+      "boards": 177,
+      "carry": "DA_Kayle19",
+      "discovered": false,
+      "items": {
+        "DA_Bard19": [
+          "DA_VoidStaff",
+          "DA_Morellonomicon",
+          "DA_SpearOfShojin"
+        ],
+        "DA_Galio19": [
+          "DA_GargoyleStoneplate",
+          "DA_ProtectorsVow",
+          "DA_SpiritVisage"
+        ],
+        "DA_Kayle19": [
+          "DA_JeweledGauntlet",
+          "DA_GuinsoosRageblade",
+          "DA_StrikersFlail"
+        ],
+        "DA_Locke19": [
+          "DA_ThiefsGloves",
+          "DA_EdgeOfNight",
+          "DA_JeweledGauntlet"
+        ],
+        "DA_Mel19": [
+          "DA_VoidStaff",
+          "DA_SpearOfShojin",
+          "DA_Morellonomicon"
+        ],
+        "DA_Olaf19": [
+          "DA_Swiftstriker19_Emblem"
+        ],
+        "DA_Swain19": [
+          "DA_GargoyleStoneplate",
+          "DA_SpiritVisage",
+          "DA_WarmogsArmor"
+        ],
+        "DA_Yorick19": [
+          "DA_GargoyleStoneplate",
+          "DA_SpiritVisage",
+          "DA_WarmogsArmor"
+        ]
+      },
+      "level": 8.8,
+      "lift": 0.01235,
+      "matches": 161,
+      "pick": 0.07773,
+      "shareDelta": -0.00446,
+      "slug": "swiftstriker-kayle",
+      "swaps": [
+        [
+          "DA_Mel19",
+          "DA_Ziggs19",
+          21
+        ]
+      ],
+      "tank": "DA_Yorick19",
+      "tier": "A",
+      "top4": 104,
+      "units": [
+        "DA_Kayle19",
+        "DA_Yorick19",
+        "DA_Bard19",
+        "DA_Locke19",
+        "DA_Mel19",
+        "DA_Galio19",
+        "DA_Swain19",
+        "DA_Olaf19"
+      ],
+      "wins": 12
+    },
+    {
+      "average": 4.72,
+      "boards": 120,
+      "carry": "DA_Aurora19",
+      "discovered": false,
+      "items": {
+        "DA_Alistar19": [
+          "DA_ProtectorsVow",
+          "DA_GargoyleStoneplate",
+          "DA_SpiritVisage"
+        ],
+        "DA_Aurora19": [
+          "DA_JeweledGauntlet",
+          "DA_NashorsTooth",
+          "DA_SpearOfShojin"
+        ],
+        "DA_Bard19": [
+          "DA_Morellonomicon",
+          "DA_VoidStaff",
+          "DA_RedBuff"
+        ],
+        "DA_Galio19": [
+          "DA_GargoyleStoneplate",
+          "DA_ProtectorsVow",
+          "DA_IonicSpark"
+        ],
+        "DA_Locke19": [
+          "DA_ThiefsGloves",
+          "DA_EdgeOfNight",
+          "DA_JeweledGauntlet"
+        ],
+        "DA_Mel19": [
+          "DA_ThiefsGloves",
+          "DA_Morellonomicon",
+          "DA_VoidStaff"
+        ],
+        "DA_Pyke19": [
+          "DA_EdgeOfNight",
+          "DA_ThiefsGloves",
+          "DA_HandOfJustice"
+        ],
+        "DA_Swain19": [
+          "DA_WarmogsArmor",
+          "DA_ThiefsGloves",
+          "DA_GargoyleStoneplate"
+        ]
+      },
+      "level": 8.5,
+      "lift": 0.00794,
+      "matches": 108,
+      "pick": 0.0527,
+      "shareDelta": 0.00698,
+      "slug": "locke-aurora",
+      "swaps": [],
+      "tank": "DA_Alistar19",
+      "tier": "A",
+      "top4": 56,
+      "units": [
+        "DA_Aurora19",
+        "DA_Alistar19",
+        "DA_Bard19",
+        "DA_Pyke19",
+        "DA_Locke19",
+        "DA_Mel19",
+        "DA_Galio19",
+        "DA_Swain19"
+      ],
+      "wins": 8
+    },
+    {
+      "average": 4.13,
+      "boards": 68,
+      "carry": "DA_Vladimir19",
+      "discovered": false,
+      "items": {
+        "DA_Bard19": [
+          "DA_VoidStaff",
+          "DA_Morellonomicon",
+          "DA_RedBuff"
+        ],
+        "DA_Mel19": [
+          "DA_Morellonomicon"
+        ],
+        "DA_Nunu19": [
+          "DA_Morellonomicon",
+          "DA_Choreographer19_Emblem",
+          "DA_Crownguard"
+        ],
+        "DA_Smeech19": [
+          "DA_Bloodthirster",
+          "DA_SteraksGage",
+          "DA_Juggernaut19_Emblem"
+        ],
+        "DA_Thresh19": [
+          "DA_GargoyleStoneplate",
+          "DA_Crownguard",
+          "DA_SpiritVisage"
+        ],
+        "DA_Vi19": [
+          "DA_Mosher19_Emblem",
+          "DA_SteraksGage",
+          "DA_Bloodthirster"
+        ],
+        "DA_Vladimir19": [
+          "DA_SpearOfShojin",
+          "DA_JeweledGauntlet",
+          "DA_NashorsTooth"
+        ]
+      },
+      "level": 9.1,
+      "lift": 0.00628,
+      "matches": 66,
+      "pick": 0.02986,
+      "shareDelta": -0.00354,
+      "slug": "jazz-vladimir-fast-9",
+      "swaps": [
+        [
+          "DA_Nunu19",
+          "DA_Galio19",
+          5
+        ]
+      ],
+      "tank": "DA_Thresh19",
+      "tier": "A",
+      "top4": 39,
+      "units": [
+        "DA_Vladimir19",
+        "DA_Thresh19",
+        "DA_Smeech19",
+        "DA_Vi19",
+        "DA_Bard19",
+        "DA_Nunu19",
+        "DA_Mel19",
+        "DA_Jax19",
+        "DA_KSante19"
+      ],
+      "wins": 13
+    },
+    {
+      "average": 3.36,
+      "boards": 39,
+      "carry": "DA_Vayne19",
+      "discovered": false,
+      "items": {
+        "DA_Draven19": [
+          "DA_LastWhisper",
+          "DA_InfinityEdge",
+          "DA_RedBuff"
+        ],
+        "DA_Pyke19": [
+          "DA_SteraksGage",
+          "DA_Oceansong19_Emblem",
+          "DA_EdgeOfNight"
+        ],
+        "DA_TwistedFate19": [
+          "DA_GuinsoosRageblade",
+          "DA_GiantSlayer",
+          "DA_JeweledGauntlet"
+        ],
+        "DA_Vayne19": [
+          "DA_GuinsoosRageblade",
+          "DA_KrakensFury",
+          "DA_InfinityEdge"
+        ],
+        "DA_Yorick19": [
+          "DA_SpiritVisage",
+          "DA_ProtectorsVow",
+          "DA_Evenshroud"
+        ],
+        "DA_Zac19": [
+          "DA_GargoyleStoneplate",
+          "DA_ProtectorsVow",
+          "DA_SpiritVisage"
+        ]
+      },
+      "level": 9.1,
+      "lift": 0.00269,
+      "matches": 38,
+      "pick": 0.01713,
+      "shareDelta": -0.02022,
+      "slug": "trickshot-juggernaut-vayne",
+      "swaps": [
+        [
+          "DA_Pyke19",
+          "DA_Rell19",
+          7
+        ]
+      ],
+      "tank": "DA_Zac19",
+      "tier": "A",
+      "top4": 27,
+      "units": [
+        "DA_Vayne19",
+        "DA_Zac19",
+        "DA_TwistedFate19",
+        "DA_Draven19",
+        "DA_Pyke19",
+        "DA_Yorick19",
+        "DA_Braum19",
+        "DA_Gnar19",
+        "DA_Olaf19"
+      ],
+      "wins": 9
+    },
+    {
+      "average": 2.58,
+      "boards": 12,
+      "carry": "DA_19_Ahri",
+      "discovered": false,
+      "items": {
+        "DA_19_Ahri": [
+          "DA_JeweledGauntlet",
+          "DA_SpearOfShojin",
+          "DA_NashorsTooth"
+        ],
+        "DA_Garen19": [
+          "DA_GargoyleStoneplate",
+          "DA_SteraksGage",
+          "DA_Crownguard"
+        ],
+        "DA_Mel19": [
+          "DA_VoidStaff",
+          "DA_SpearOfShojin",
+          "DA_Morellonomicon"
+        ],
+        "DA_Smeech19": [
+          "DA_Bloodthirster"
+        ]
+      },
+      "level": 9.2,
+      "lift": 0.00213,
+      "matches": 12,
+      "pick": 0.00527,
+      "shareDelta": -0.0,
+      "slug": "choreographer-jazz-ahri",
+      "swaps": [],
+      "tank": "DA_Garen19",
+      "tier": "A",
+      "top4": 11,
+      "units": [
+        "DA_19_Ahri",
+        "DA_Garen19",
+        "DA_Mel19",
+        "DA_Smeech19",
+        "DA_Leona19",
+        "DA_Galio19",
+        "DA_Swain19",
+        "DA_KSante19",
+        "DA_Viego19"
+      ],
+      "wins": 5
+    },
+    {
+      "average": 4.51,
+      "boards": 89,
+      "carry": "DA_Aphelios19",
+      "discovered": false,
+      "items": {
+        "DA_Alune19": [
+          "DA_RedBuff",
+          "DA_Morellonomicon",
+          "DA_SpearOfShojin"
+        ],
+        "DA_Aphelios19": [
+          "DA_GuinsoosRageblade",
+          "DA_InfinityEdge",
+          "DA_KrakensFury"
+        ],
+        "DA_KSante19": [
+          "DA_Evenshroud",
+          "DA_GargoyleStoneplate",
+          "DA_ProtectorsVow"
+        ],
+        "DA_Leona19": [
+          "DA_Evenshroud",
+          "DA_Heartsteel19_Emblem",
+          "DA_SpiritVisage"
+        ],
+        "DA_Sett19": [
+          "DA_SunfireCape"
+        ],
+        "DA_Yone19": [
+          "DA_InfinityEdge",
+          "DA_SteraksGage",
+          "DA_ThiefsGloves"
+        ]
+      },
+      "level": 8.9,
+      "lift": 0.00201,
+      "matches": 87,
+      "pick": 0.03909,
+      "shareDelta": -0.00267,
+      "slug": "heartsteel-aphelios",
+      "swaps": [],
+      "tank": "DA_KSante19",
+      "tier": "A",
+      "top4": 41,
+      "units": [
+        "DA_Aphelios19",
+        "DA_KSante19",
+        "DA_Yone19",
+        "DA_Leona19",
+        "DA_Alune19",
+        "DA_Ezreal19",
+        "DA_Kayn19",
+        "DA_Sett19"
+      ],
+      "wins": 6
+    },
+    {
+      "average": 4.42,
+      "boards": 108,
+      "carry": "DA_Jinx19",
+      "discovered": false,
+      "items": {
+        "DA_Braum19": [
+          "DA_Evenshroud",
+          "DA_ProtectorsVow",
+          "DA_WarmogsArmor"
+        ],
+        "DA_Galio19": [
+          "DA_Evenshroud",
+          "DA_AdaptiveHelm",
+          "DA_SpiritVisage"
+        ],
+        "DA_Jinx19": [
+          "DA_GuinsoosRageblade",
+          "DA_InfinityEdge",
+          "DA_KrakensFury"
+        ],
+        "DA_Mel19": [
+          "DA_VoidStaff",
+          "DA_Morellonomicon",
+          "DA_RedBuff"
+        ],
+        "DA_Shyvana19": [
+          "DA_GargoyleStoneplate",
+          "DA_SpiritVisage",
+          "DA_Crownguard"
+        ],
+        "DA_Smeech19": [
+          "DA_TitansResolve",
+          "DA_SteraksGage",
+          "DA_Bloodthirster"
+        ],
+        "DA_Yuumi19": [
+          "DA_JeweledGauntlet",
+          "DA_SpearOfShojin",
+          "DA_VoidStaff"
+        ]
+      },
+      "level": 8.7,
+      "lift": 0.00126,
+      "matches": 103,
+      "pick": 0.04743,
+      "shareDelta": -0.00883,
+      "slug": "jazz-jinx-yuumi-mel",
+      "swaps": [
+        [
+          "DA_Mel19",
+          "DA_Rakan19",
+          3
+        ]
+      ],
+      "tank": "DA_Shyvana19",
+      "tier": "A",
+      "top4": 57,
+      "units": [
+        "DA_Jinx19",
+        "DA_Shyvana19",
+        "DA_Yuumi19",
+        "DA_Smeech19",
+        "DA_Mel19",
+        "DA_Braum19",
+        "DA_Galio19",
+        "DA_Annie19",
+        "DA_Lucian19"
+      ],
+      "wins": 18
+    },
+    {
+      "average": 3.7,
+      "boards": 132,
+      "carry": "DA_Draven19",
+      "discovered": false,
+      "items": {
+        "DA_Braum19": [
+          "DA_GargoyleStoneplate",
+          "DA_SpiritVisage",
+          "DA_Crownguard"
+        ],
+        "DA_Draven19": [
+          "DA_InfinityEdge",
+          "DA_SpearOfShojin",
+          "DA_LastWhisper"
+        ],
+        "DA_Illaoi19": [
+          "DA_SunfireCape",
+          "DA_WarmogsArmor",
+          "DA_SpiritVisage"
+        ],
+        "DA_Kaisa19": [
+          "DA_GuinsoosRageblade",
+          "DA_KrakensFury",
+          "DA_Artifact_GamblersBlade"
+        ],
+        "DA_Swain19": [
+          "DA_GargoyleStoneplate",
+          "DA_SpiritVisage",
+          "DA_Crownguard"
+        ],
+        "DA_TwistedFate19": [
+          "DA_GuinsoosRageblade",
+          "DA_VoidStaff",
+          "DA_RabadonsDeathcap"
+        ],
+        "DA_Vayne19": [
+          "DA_GuinsoosRageblade",
+          "DA_KrakensFury",
+          "DA_LastWhisper"
+        ]
+      },
+      "level": 7.8,
+      "lift": -0.00347,
+      "matches": 131,
+      "pick": 0.05797,
+      "shareDelta": -0.00181,
+      "slug": "trickshot-kda-draven-kaisa-reroll",
+      "swaps": [
+        [
+          "DA_TwistedFate19",
+          "DA_Gnar19",
+          6
+        ]
+      ],
+      "tank": "DA_Braum19",
+      "tier": "B",
+      "top4": 82,
+      "units": [
+        "DA_Draven19",
+        "DA_Braum19",
+        "DA_Kaisa19",
+        "DA_Vayne19",
+        "DA_TwistedFate19",
+        "DA_Swain19",
+        "DA_Illaoi19",
+        "DA_Olaf19"
+      ],
+      "wins": 34
+    },
+    {
+      "average": 5.29,
+      "boards": 68,
+      "carry": "DA_Jhin19",
+      "discovered": false,
+      "items": {
+        "DA_Galio19": [
+          "DA_ThiefsGloves",
+          "DA_DragonsClaw",
+          "DA_Evenshroud"
+        ],
+        "DA_Jhin19": [
+          "DA_InfinityEdge",
+          "DA_LastWhisper",
+          "DA_Deathblade"
+        ],
+        "DA_KSante19": [
+          "DA_ThiefsGloves",
+          "DA_SunfireCape",
+          "DA_GargoyleStoneplate"
+        ],
+        "DA_Mel19": [
+          "DA_Morellonomicon",
+          "DA_RedBuff",
+          "DA_Virtuosos19_Emblem"
+        ],
+        "DA_Thresh19": [
+          "DA_GargoyleStoneplate",
+          "DA_SpiritVisage",
+          "DA_Crownguard"
+        ],
+        "DA_Vladimir19": [
+          "DA_SpearOfShojin",
+          "DA_BlueBuff",
+          "DA_Morellonomicon"
+        ]
+      },
+      "level": 8.7,
+      "lift": -0.00484,
+      "matches": 67,
+      "pick": 0.02986,
+      "shareDelta": -0.01408,
+      "slug": "classical-jazz-jhin",
+      "swaps": [],
+      "tank": "DA_Thresh19",
+      "tier": "B",
+      "top4": 21,
+      "units": [
+        "DA_Jhin19",
+        "DA_Thresh19",
+        "DA_Vladimir19",
+        "DA_Mel19",
+        "DA_Galio19",
+        "DA_KSante19",
+        "DA_Lucian19",
+        "DA_Nasus19"
+      ],
+      "wins": 8
+    },
+    {
+      "average": 4.4,
+      "boards": 15,
+      "carry": "DA_Xayah19",
+      "discovered": false,
+      "items": {
+        "DA_Galio19": [
+          "DA_Evenshroud"
+        ],
+        "DA_Wukong19": [
+          "DA_GargoyleStoneplate",
+          "DA_SpiritVisage",
+          "DA_Crownguard"
+        ],
+        "DA_Xayah19": [
+          "DA_InfinityEdge",
+          "DA_SpearOfShojin",
+          "DA_LastWhisper"
+        ],
+        "DA_Yuumi19": [
+          "DA_SpearOfShojin",
+          "DA_RabadonsDeathcap",
+          "DA_Morellonomicon"
+        ]
+      },
+      "level": 8.7,
+      "lift": -0.00567,
+      "matches": 15,
+      "pick": 0.00659,
+      "shareDelta": 0.00087,
+      "slug": "jazz-xayah-flex",
+      "swaps": [],
+      "tank": "DA_Wukong19",
+      "tier": "B",
+      "top4": 8,
+      "units": [
+        "DA_Xayah19",
+        "DA_Wukong19",
+        "DA_Yuumi19",
+        "DA_Galio19",
+        "DA_Smeech19",
+        "DA_Illaoi19",
+        "DA_Lucian19",
+        "DA_Rell19",
+        "DA_Yone19"
+      ],
+      "wins": 3
+    },
+    {
+      "average": 4.88,
+      "boards": 24,
+      "carry": "DA_Draven19",
+      "discovered": true,
+      "items": {
+        "DA_Amumu19": [
+          "DA_ProtectorsVow",
+          "DA_SpiritVisage",
+          "DA_GargoyleStoneplate"
+        ],
+        "DA_Braum19": [
+          "DA_GargoyleStoneplate",
+          "DA_ProtectorsVow",
+          "DA_SpiritVisage"
+        ],
+        "DA_Draven19": [
+          "DA_InfinityEdge",
+          "DA_SpearOfShojin",
+          "DA_LastWhisper"
+        ],
+        "DA_Kaisa19": [
+          "DA_GuinsoosRageblade",
+          "DA_Artifact_GamblersBlade",
+          "DA_KrakensFury"
+        ],
+        "DA_Vayne19": [
+          "DA_LastWhisper",
+          "DA_GuinsoosRageblade"
+        ]
+      },
+      "level": 7.4,
+      "lift": -0.00747,
+      "matches": 24,
+      "pick": 0.01054,
+      "shareDelta": 0.0035,
+      "slug": "ai-6796b07993a70db7",
+      "style": "3-Cost Reroll",
+      "swaps": [
+        [
+          "DA_Gnar19",
+          "DA_Samira19",
+          3
+        ]
+      ],
+      "tank": "DA_Braum19",
+      "tier": "B",
+      "top4": 8,
+      "units": [
+        "DA_Draven19",
+        "DA_Braum19",
+        "DA_Kaisa19",
+        "DA_Amumu19",
+        "DA_Vayne19",
+        "DA_Gragas19",
+        "DA_Gnar19"
+      ],
+      "wins": 5
+    },
+    {
+      "average": 4.06,
+      "boards": 32,
+      "carry": "DA_Mordekaiser19",
+      "discovered": false,
+      "items": {
+        "DA_Garen19": [
+          "DA_SteraksGage",
+          "DA_GargoyleStoneplate",
+          "DA_ProtectorsVow"
+        ],
+        "DA_Mel19": [
+          "DA_Pentakill19_Emblem",
+          "DA_Morellonomicon",
+          "DA_JeweledGauntlet"
+        ],
+        "DA_Mordekaiser19": [
+          "DA_GuinsoosRageblade",
+          "DA_EdgeOfNight",
+          "DA_Bloodthirster"
+        ],
+        "DA_Nidalee19": [
+          "DA_Pentakill19_Emblem",
+          "DA_SpearOfShojin",
+          "DA_Morellonomicon"
+        ],
+        "DA_Viego19": [
+          "DA_ThiefsGloves"
+        ],
+        "DA_Yorick19": [
+          "DA_SpiritVisage",
+          "DA_WarmogsArmor",
+          "DA_GargoyleStoneplate"
+        ]
+      },
+      "level": 8.8,
+      "lift": -0.01114,
+      "matches": 30,
+      "pick": 0.01405,
+      "shareDelta": 0.00174,
+      "slug": "pentakill-mordekaiser-nidalee",
+      "swaps": [],
+      "tank": "DA_Yorick19",
+      "tier": "B",
+      "top4": 19,
+      "units": [
+        "DA_Mordekaiser19",
+        "DA_Yorick19",
+        "DA_Nidalee19",
+        "DA_Garen19",
+        "DA_Mel19",
+        "DA_Viego19",
+        "DA_Karthus19",
+        "DA_Olaf19"
+      ],
+      "wins": 5
+    },
+    {
+      "average": 4.89,
+      "boards": 19,
+      "carry": "DA_19_Ahri",
+      "discovered": false,
+      "items": {
+        "DA_19_Ahri": [
+          "DA_JeweledGauntlet",
+          "DA_SpearOfShojin",
+          "DA_RabadonsDeathcap"
+        ],
+        "DA_Alune19": [
+          "DA_VoidStaff",
+          "DA_JeweledGauntlet",
+          "DA_Morellonomicon"
+        ],
+        "DA_Garen19": [
+          "DA_GargoyleStoneplate",
+          "DA_SteraksGage",
+          "DA_ProtectorsVow"
+        ],
+        "DA_Leona19": [
+          "DA_SpiritVisage",
+          "DA_TitansResolve",
+          "DA_Choreographer19_Emblem"
+        ],
+        "DA_Malzahar19": [
+          "DA_Morellonomicon"
+        ],
+        "DA_Yone19": [
+          "DA_ThiefsGloves"
+        ]
+      },
+      "level": 8.6,
+      "lift": -0.01869,
+      "matches": 19,
+      "pick": 0.00834,
+      "shareDelta": 0.00087,
+      "slug": "kda-ahri-alune",
+      "swaps": [],
+      "tank": "DA_Garen19",
+      "tier": "B",
+      "top4": 9,
+      "units": [
+        "DA_19_Ahri",
+        "DA_Garen19",
+        "DA_Alune19",
+        "DA_Yone19",
+        "DA_Leona19",
+        "DA_Malzahar19",
+        "DA_Viego19",
+        "DA_KSante19"
+      ],
+      "wins": 1
+    },
+    {
+      "average": 4.82,
+      "boards": 28,
+      "carry": "DA_Yasuo19",
+      "discovered": false,
+      "items": {
+        "DA_Garen19": [
+          "DA_SteraksGage",
+          "DA_GargoyleStoneplate",
+          "DA_SunfireCape"
+        ],
+        "DA_Leona19": [
+          "DA_Evenshroud"
+        ],
+        "DA_Viego19": [
+          "DA_ThiefsGloves"
+        ],
+        "DA_Yasuo19": [
+          "DA_InfinityEdge",
+          "DA_HandOfJustice",
+          "DA_EdgeOfNight"
+        ],
+        "DA_Yone19": [
+          "DA_Bloodthirster",
+          "DA_TitansResolve",
+          "DA_LastWhisper"
+        ]
+      },
+      "level": 8.5,
+      "lift": -0.02524,
+      "matches": 27,
+      "pick": 0.0123,
+      "shareDelta": 0.00702,
+      "slug": "slayer-yasuo-yone",
+      "swaps": [],
+      "tank": "DA_Garen19",
+      "tier": "B",
+      "top4": 11,
+      "units": [
+        "DA_Yasuo19",
+        "DA_Garen19",
+        "DA_Yone19",
+        "DA_Viego19",
+        "DA_Leona19",
+        "DA_KSante19",
+        "DA_Kayn19"
+      ],
+      "wins": 4
+    },
+    {
+      "average": 3.77,
+      "boards": 30,
+      "carry": "DA_Senna19",
+      "discovered": false,
+      "items": {
+        "DA_Akali_TrueDamage19": [
+          "DA_ThiefsGloves",
+          "DA_Morellonomicon",
+          "DA_BlueBuff"
+        ],
+        "DA_Amumu19": [
+          "DA_GargoyleStoneplate",
+          "DA_Crownguard",
+          "DA_SpiritVisage"
+        ],
+        "DA_Ekko19": [
+          "DA_Evenshroud",
+          "DA_Crownguard",
+          "DA_AdaptiveHelm"
+        ],
+        "DA_Senna19": [
+          "DA_SpearOfShojin",
+          "DA_InfinityEdge",
+          "DA_Deathblade"
+        ],
+        "DA_Xayah19": [
+          "DA_LastWhisper",
+          "DA_RedBuff",
+          "DA_SpearOfShojin"
+        ],
+        "DA_Yasuo19": [
+          "DA_InfinityEdge",
+          "DA_HandOfJustice",
+          "DA_TitansResolve"
+        ]
+      },
+      "level": 8.4,
+      "lift": -0.02706,
+      "matches": 30,
+      "pick": 0.01318,
+      "shareDelta": 0.00702,
+      "slug": "true-damage-senna-reroll",
+      "swaps": [],
+      "tank": "DA_Amumu19",
+      "tier": "B",
+      "top4": 19,
+      "units": [
+        "DA_Senna19",
+        "DA_Amumu19",
+        "DA_Yasuo19",
+        "DA_Akali_TrueDamage19",
+        "DA_Xayah19",
+        "DA_Ekko19",
+        "DA_Yone19",
+        "DA_Kennen19"
+      ],
+      "wins": 6
+    },
+    {
+      "average": 3.47,
+      "boards": 17,
+      "carry": "DA_Jinx19",
+      "discovered": true,
+      "items": {
+        "DA_Gwen19": [
+          "DA_JeweledGauntlet",
+          "DA_VoidStaff",
+          "DA_HandOfJustice"
+        ],
+        "DA_Jinx19": [
+          "DA_GuinsoosRageblade",
+          "DA_InfinityEdge",
+          "DA_Deathblade"
+        ],
+        "DA_MissFortune19": [
+          "DA_LastWhisper",
+          "DA_GiantSlayer",
+          "DA_InfinityEdge"
+        ],
+        "DA_Nunu19": [
+          "DA_ThiefsGloves"
+        ],
+        "DA_Rell19": [
+          "DA_ThiefsGloves",
+          "DA_SunfireCape",
+          "DA_BrambleVest"
+        ],
+        "DA_Shyvana19": [
+          "DA_GargoyleStoneplate",
+          "DA_SpiritVisage",
+          "DA_Crownguard"
+        ]
+      },
+      "level": 9.4,
+      "lift": -0.03708,
+      "matches": 17,
+      "pick": 0.00747,
+      "shareDelta": 0.00439,
+      "slug": "ai-168a7904c180ddb3",
+      "style": "Fast 9",
+      "swaps": [],
+      "tank": "DA_Shyvana19",
+      "tier": "B",
+      "top4": 12,
+      "units": [
+        "DA_Jinx19",
+        "DA_Shyvana19",
+        "DA_Gwen19",
+        "DA_MissFortune19",
+        "DA_Nunu19",
+        "DA_Rell19",
+        "DA_Leona19",
+        "DA_DrMundo19",
+        "DA_Tibbers19"
+      ],
+      "wins": 2
+    },
+    {
+      "average": 3.64,
+      "boards": 171,
+      "carry": "DA_Jax19",
+      "discovered": false,
+      "items": {
+        "DA_Jax19": [
+          "DA_TitansResolve",
+          "DA_SpearOfShojin",
+          "DA_Bloodthirster"
+        ],
+        "DA_KSante19": [
+          "DA_ThiefsGloves",
+          "DA_GargoyleStoneplate",
+          "DA_SunfireCape"
+        ],
+        "DA_Kennen19": [
+          "DA_ThiefsGloves",
+          "DA_SteadfastHeart",
+          "DA_SteraksGage"
+        ],
+        "DA_Leona19": [
+          "DA_ThiefsGloves",
+          "DA_SpiritVisage",
+          "DA_ProtectorsVow"
+        ],
+        "DA_Lillia19": [
+          "DA_ThiefsGloves",
+          "DA_SteadfastHeart",
+          "DA_IonicSpark"
+        ],
+        "DA_Nasus19": [
+          "DA_SpiritVisage",
+          "DA_Crownguard",
+          "DA_WarmogsArmor"
+        ],
+        "DA_Seraphine19_Indie": [
+          "DA_Morellonomicon",
+          "DA_VoidStaff",
+          "DA_SpearOfShojin"
+        ],
+        "DA_Vi19": [
+          "DA_ThiefsGloves",
+          "DA_Bodyguard19_Emblem",
+          "DA_SteraksGage"
+        ]
+      },
+      "level": 8.1,
+      "lift": -0.03799,
+      "matches": 170,
+      "pick": 0.0751,
+      "shareDelta": -0.00446,
+      "slug": "bodyguard-jax-edm-reroll",
+      "swaps": [
+        [
+          "DA_Vi19",
+          "DA_Vladimir19",
+          10
+        ],
+        [
+          "DA_Vi19",
+          "DA_Yunara19",
+          4
+        ],
+        [
+          "DA_Lillia19",
+          "DA_Vladimir19",
+          3
+        ]
+      ],
+      "tank": "DA_Nasus19",
+      "tier": "B",
+      "top4": 112,
+      "units": [
+        "DA_Jax19",
+        "DA_Nasus19",
+        "DA_Seraphine19_Indie",
+        "DA_Vi19",
+        "DA_Lillia19",
+        "DA_Leona19",
+        "DA_Kennen19",
+        "DA_KSante19"
+      ],
+      "wins": 44
+    },
+    {
+      "average": 4.09,
+      "boards": 43,
+      "carry": "DA_Xayah19",
+      "discovered": false,
+      "items": {
+        "DA_Alune19": [
+          "DA_Morellonomicon",
+          "DA_VoidStaff"
+        ],
+        "DA_DrMundo19": [
+          "DA_DragonsClaw",
+          "DA_SpiritVisage",
+          "DA_ThiefsGloves"
+        ],
+        "DA_Janna19": [
+          "DA_RabadonsDeathcap",
+          "DA_Morellonomicon",
+          "DA_RedBuff"
+        ],
+        "DA_KSante19": [
+          "DA_ThiefsGloves"
+        ],
+        "DA_LeeSin19": [
+          "DA_Heavenscale19_HeavenlyPrayer",
+          "DA_TitansResolve",
+          "DA_SteraksGage"
+        ],
+        "DA_Leona19": [
+          "DA_ThiefsGloves",
+          "DA_Evenshroud",
+          "DA_SunfireCape"
+        ],
+        "DA_MissFortune19": [
+          "DA_RedBuff",
+          "DA_LastWhisper",
+          "DA_HextechGunblade"
+        ],
+        "DA_Wukong19": [
+          "DA_GargoyleStoneplate",
+          "DA_Crownguard",
+          "DA_SpiritVisage"
+        ],
+        "DA_Xayah19": [
+          "DA_InfinityEdge",
+          "DA_SpearOfShojin",
+          "DA_BlueBuff"
+        ]
+      },
+      "level": 9.0,
+      "lift": -0.03924,
+      "matches": 42,
+      "pick": 0.01888,
+      "shareDelta": 0.01492,
+      "slug": "gu-feng-xayah",
+      "swaps": [],
+      "tank": "DA_Wukong19",
+      "tier": "B",
+      "top4": 26,
+      "units": [
+        "DA_Xayah19",
+        "DA_Wukong19",
+        "DA_LeeSin19",
+        "DA_Janna19",
+        "DA_MissFortune19",
+        "DA_Leona19",
+        "DA_DrMundo19",
+        "DA_Alune19",
+        "DA_KSante19"
+      ],
+      "wins": 5
+    },
+    {
+      "average": 3.95,
+      "boards": 83,
+      "carry": "DA_Gwen19",
+      "discovered": false,
+      "items": {
+        "DA_Annie19": [
+          "DA_Evenshroud",
+          "DA_Heartsteel19_Emblem"
+        ],
+        "DA_Aurora19": [
+          "DA_JeweledGauntlet",
+          "DA_RedBuff",
+          "DA_SpearOfShojin"
+        ],
+        "DA_Gwen19": [
+          "DA_JeweledGauntlet",
+          "DA_AdaptiveHelm",
+          "DA_ThiefsGloves"
+        ],
+        "DA_Jinx19": [
+          "DA_GuinsoosRageblade",
+          "DA_InfinityEdge",
+          "DA_KrakensFury"
+        ],
+        "DA_MissFortune19": [
+          "DA_SpearOfShojin",
+          "DA_IonicSpark19_Emblem",
+          "DA_Deathblade"
+        ],
+        "DA_Shyvana19": [
+          "DA_GargoyleStoneplate",
+          "DA_SpiritVisage",
+          "DA_Crownguard"
+        ],
+        "DA_Tibbers19": [
+          "DA_Evenshroud",
+          "DA_ThiefsGloves",
+          "DA_SunfireCape"
+        ]
+      },
+      "level": 9.1,
+      "lift": -0.06081,
+      "matches": 81,
+      "pick": 0.03645,
+      "shareDelta": -0.02199,
+      "slug": "ionic-spark-jinx-gwen",
+      "swaps": [],
+      "tank": "DA_Shyvana19",
+      "tier": "C",
+      "top4": 48,
+      "units": [
+        "DA_Gwen19",
+        "DA_Shyvana19",
+        "DA_Jinx19",
+        "DA_MissFortune19",
+        "DA_Aurora19",
+        "DA_Tibbers19",
+        "DA_Annie19",
+        "DA_Elise19",
+        "DA_KSante19"
+      ],
+      "wins": 14
+    },
+    {
+      "average": 4.67,
+      "boards": 3,
+      "carry": "DA_Bard19",
+      "discovered": false,
+      "items": {
+        "DA_Amumu19": [
+          "DA_SpiritVisage"
+        ],
+        "DA_Bard19": [
+          "DA_JeweledGauntlet"
+        ]
+      },
+      "level": 7.3,
+      "matches": 3,
+      "pick": 0.00132,
+      "slug": "amumu-bard-reroll",
+      "swaps": [],
+      "tank": "DA_Amumu19",
+      "tier": null,
+      "top4": 1,
+      "units": [
+        "DA_Bard19",
+        "DA_Amumu19",
+        "DA_Mel19",
+        "DA_KSante19",
+        "DA_Galio19",
+        "DA_Swain19",
+        "DA_Jax19"
+      ],
+      "wins": 0
+    },
+    {
+      "average": 6.5,
+      "boards": 2,
+      "carry": "DA_Olaf19",
+      "discovered": false,
+      "items": {},
+      "level": 8.0,
+      "matches": 2,
+      "pick": 0.00088,
+      "slug": "axe-crescendo-olaf-reroll",
+      "swaps": [],
+      "tank": "DA_Zac19",
+      "tier": null,
+      "top4": 0,
+      "units": [
+        "DA_Olaf19",
+        "DA_Zac19",
+        "DA_Taric19",
+        "DA_Yorick19",
+        "DA_Braum19",
+        "DA_Annie19",
+        "DA_Karthus19"
+      ],
+      "wins": 0
+    },
+    {
+      "average": 6.1,
+      "boards": 10,
+      "carry": "DA_Elise19",
+      "discovered": false,
+      "items": {
+        "DA_Aurora19": [
+          "DA_JeweledGauntlet",
+          "DA_SpearOfShojin"
+        ],
+        "DA_Jinx19": [
+          "DA_GuinsoosRageblade",
+          "DA_InfinityEdge",
+          "DA_Deathblade"
+        ],
+        "DA_Shyvana19": [
+          "DA_GargoyleStoneplate",
+          "DA_ProtectorsVow",
+          "DA_SpiritVisage"
+        ]
+      },
+      "level": 8.3,
+      "matches": 10,
+      "pick": 0.00439,
+      "slug": "bite-marks-elise-reroll",
+      "swaps": [],
+      "tank": "DA_Shyvana19",
+      "tier": null,
+      "top4": 2,
+      "units": [
+        "DA_Elise19",
+        "DA_Shyvana19",
+        "DA_Jinx19",
+        "DA_Aurora19",
+        "DA_Gwen19",
+        "DA_Tibbers19",
+        "DA_Swain19",
+        "DA_Annie19"
+      ],
+      "wins": 0
+    },
+    {
+      "average": 1.0,
+      "boards": 3,
+      "carry": "DA_Sona19",
+      "discovered": false,
+      "items": {},
+      "level": 10.0,
+      "matches": 3,
+      "pick": 0.00132,
+      "slug": "collab-sona",
+      "swaps": [],
+      "tank": "DA_Garen19",
+      "tier": null,
+      "top4": 3,
+      "units": [
+        "DA_Sona19",
+        "DA_Garen19",
+        "DA_Smeech19",
+        "DA_Rakan19",
+        "DA_Leona19",
+        "DA_DrMundo19",
+        "DA_Mel19",
+        "DA_Galio19",
+        "DA_KSante19",
+        "DA_Swain19"
+      ],
+      "wins": 3
+    },
+    {
+      "average": 2.33,
+      "boards": 3,
+      "carry": "DA_Lillia19",
+      "discovered": false,
+      "items": {
+        "DA_Gragas19": [
+          "DA_Evenshroud"
+        ]
+      },
+      "level": 8.0,
+      "matches": 3,
+      "pick": 0.00132,
+      "slug": "dancin-n-prancin-lillia-reroll",
+      "swaps": [],
+      "tank": "DA_Gragas19",
+      "tier": null,
+      "top4": 3,
+      "units": [
+        "DA_Lillia19",
+        "DA_Gragas19",
+        "DA_Evelynn19",
+        "DA_19_Ahri",
+        "DA_Neeko19",
+        "DA_Ekko19",
+        "DA_Leona19",
+        "DA_Seraphine19_Indie"
+      ],
+      "wins": 0
+    },
+    {
+      "average": 4.88,
+      "boards": 8,
+      "carry": "DA_Galio19",
+      "discovered": false,
+      "items": {
+        "DA_Bard19": [
+          "DA_SpearOfShojin",
+          "DA_Morellonomicon",
+          "DA_VoidStaff"
+        ],
+        "DA_Galio19": [
+          "DA_GargoyleStoneplate",
+          "DA_WarmogsArmor",
+          "DA_BrambleVest"
+        ],
+        "DA_Lucian19": [
+          "DA_InfinityEdge",
+          "DA_SpearOfShojin",
+          "DA_HextechGunblade"
+        ]
+      },
+      "level": 7.4,
+      "matches": 8,
+      "pick": 0.00351,
+      "slug": "dig-on-this-jazz-reroll",
+      "swaps": [],
+      "tank": "DA_Swain19",
+      "tier": null,
+      "top4": 4,
+      "units": [
+        "DA_Galio19",
+        "DA_Swain19",
+        "DA_Lucian19",
+        "DA_Bard19",
+        "DA_Ziggs19",
+        "DA_Ezreal19",
+        "DA_Tristana19"
+      ],
+      "wins": 0
+    },
+    {
+      "average": 2.9,
+      "boards": 10,
+      "carry": "DA_Zeri19",
+      "discovered": false,
+      "items": {
+        "DA_DrMundo19": [
+          "DA_Evenshroud"
+        ],
+        "DA_Smeech19": [
+          "DA_TitansResolve",
+          "DA_Bloodthirster"
+        ],
+        "DA_Vi19": [
+          "DA_Bloodthirster",
+          "DA_GiantSlayer",
+          "DA_SteraksGage"
+        ],
+        "DA_Zeri19": [
+          "DA_SpearOfShojin",
+          "DA_LastWhisper",
+          "DA_InfinityEdge"
+        ]
+      },
+      "level": 9.4,
+      "matches": 10,
+      "pick": 0.00439,
+      "slug": "edm-zeri-vi-jazz",
+      "swaps": [],
+      "tank": "DA_DrMundo19",
+      "tier": null,
+      "top4": 7,
+      "units": [
+        "DA_Zeri19",
+        "DA_DrMundo19",
+        "DA_Smeech19",
+        "DA_Vi19",
+        "DA_Nunu19",
+        "DA_Bard19",
+        "DA_Leona19",
+        "DA_Jax19",
+        "DA_Galio19"
+      ],
+      "wins": 5
+    },
+    {
+      "average": 3.0,
+      "boards": 1,
+      "carry": "DA_Ezreal19",
+      "discovered": false,
+      "items": {},
+      "level": 8.0,
+      "matches": 1,
+      "pick": 0.00044,
+      "slug": "encore-ezreal-reroll",
+      "swaps": [],
+      "tank": null,
+      "tier": null,
+      "top4": 1,
+      "units": [
+        "DA_Ezreal19",
+        "DA_Lucian19",
+        "DA_Nasus19",
+        "DA_Jhin19",
+        "DA_Yuumi19",
+        "DA_Galio19",
+        "DA_KSante19",
+        "DA_Sett19"
+      ],
+      "wins": 0
+    },
+    {
+      "average": 3.83,
+      "boards": 6,
+      "carry": "DA_Aphelios19",
+      "discovered": false,
+      "items": {
+        "DA_Aphelios19": [
+          "DA_GuinsoosRageblade"
+        ],
+        "DA_Garen19": [
+          "DA_GargoyleStoneplate"
+        ]
+      },
+      "level": 9.2,
+      "matches": 6,
+      "pick": 0.00264,
+      "slug": "fast-9-aphelios",
+      "swaps": [],
+      "tank": "DA_Garen19",
+      "tier": null,
+      "top4": 3,
+      "units": [
+        "DA_Aphelios19",
+        "DA_Garen19",
+        "DA_Nidalee19",
+        "DA_Alune19",
+        "DA_Rell19",
+        "DA_DrMundo19",
+        "DA_TwistedFate19",
+        "DA_Leona19",
+        "DA_KSante19"
+      ],
+      "wins": 2
+    },
+    {
+      "boards": 0,
+      "carry": "DA_Kennen19",
+      "discovered": false,
+      "items": {},
+      "matches": 0,
+      "slug": "hes-electric-kennen-reroll",
+      "swaps": [],
+      "tank": null,
+      "tier": null,
+      "units": [
+        "DA_Kennen19",
+        "DA_Akali_TrueDamage19",
+        "DA_Leona19",
+        "DA_Ekko19",
+        "DA_KSante19",
+        "DA_Jax19",
+        "DA_Nasus19",
+        "DA_Lillia19"
+      ]
+    },
+    {
+      "average": 3.17,
+      "boards": 6,
+      "carry": "DA_Ziggs19",
+      "discovered": false,
+      "items": {
+        "DA_Kobuko19": [
+          "DA_GargoyleStoneplate",
+          "DA_Crownguard",
+          "DA_SpiritVisage"
+        ],
+        "DA_Lulu19": [
+          "DA_ThiefsGloves"
+        ],
+        "DA_Seraphine19_Indie": [
+          "DA_VoidStaff",
+          "DA_Morellonomicon"
+        ],
+        "DA_Teemo19": [
+          "DA_JeweledGauntlet",
+          "DA_StrikersFlail"
+        ]
+      },
+      "level": 8.7,
+      "matches": 6,
+      "pick": 0.00264,
+      "slug": "hyperpop-ziggs-reroll",
+      "swaps": [],
+      "tank": "DA_Kobuko19",
+      "tier": null,
+      "top4": 5,
+      "units": [
+        "DA_Ziggs19",
+        "DA_Kobuko19",
+        "DA_Teemo19",
+        "DA_Seraphine19_Indie",
+        "DA_Lulu19",
+        "DA_Tristana19",
+        "DA_Swain19"
+      ],
+      "wins": 2
+    },
+    {
+      "average": 5.0,
+      "boards": 6,
+      "carry": "DA_Vayne19",
+      "discovered": false,
+      "items": {
+        "DA_Vayne19": [
+          "DA_GuinsoosRageblade",
+          "DA_InfinityEdge"
+        ]
+      },
+      "level": 9.2,
+      "matches": 6,
+      "pick": 0.00264,
+      "slug": "jazz-vayne-smeech",
+      "swaps": [],
+      "tank": "DA_Swain19",
+      "tier": null,
+      "top4": 2,
+      "units": [
+        "DA_Vayne19",
+        "DA_Swain19",
+        "DA_Pyke19",
+        "DA_Vladimir19",
+        "DA_Smeech19",
+        "DA_Rell19",
+        "DA_Samira19",
+        "DA_Yone19",
+        "DA_Galio19"
+      ],
+      "wins": 0
+    },
+    {
+      "average": 4.0,
+      "boards": 6,
+      "carry": "DA_Zeri19",
+      "discovered": false,
+      "items": {
+        "DA_Smeech19": [
+          "DA_SteraksGage"
+        ],
+        "DA_Vladimir19": [
+          "DA_JeweledGauntlet",
+          "DA_AdaptiveHelm"
+        ]
+      },
+      "level": 9.0,
+      "matches": 6,
+      "pick": 0.00264,
+      "slug": "jazz-zeri-vlad",
+      "swaps": [],
+      "tank": "DA_Rell19",
+      "tier": null,
+      "top4": 4,
+      "units": [
+        "DA_Zeri19",
+        "DA_Rell19",
+        "DA_Vladimir19",
+        "DA_Smeech19",
+        "DA_Galio19",
+        "DA_KSante19",
+        "DA_Bard19",
+        "DA_Swain19",
+        "DA_Nasus19"
+      ],
+      "wins": 0
+    },
+    {
+      "boards": 0,
+      "carry": "DA_Karthus19",
+      "discovered": false,
+      "items": {},
+      "matches": 0,
+      "slug": "juggernaut-karthus-reroll",
+      "swaps": [],
+      "tank": null,
+      "tier": null,
+      "units": [
+        "DA_Karthus19",
+        "DA_Yorick19",
+        "DA_Zac19",
+        "DA_Braum19",
+        "DA_Annie19",
+        "DA_Seraphine19_Indie",
+        "DA_Olaf19",
+        "DA_Taric19"
+      ]
+    },
+    {
+      "average": 6.0,
+      "boards": 6,
+      "carry": "DA_Yuumi19",
+      "discovered": false,
+      "items": {
+        "DA_Taliyah19": [
+          "DA_VoidStaff"
+        ],
+        "DA_Yuumi19": [
+          "DA_HextechGunblade",
+          "DA_SpearOfShojin"
+        ]
+      },
+      "level": 8.5,
+      "matches": 6,
+      "pick": 0.00264,
+      "slug": "juggernaut-yuumi",
+      "swaps": [],
+      "tank": "DA_Zac19",
+      "tier": null,
+      "top4": 1,
+      "units": [
+        "DA_Yuumi19",
+        "DA_Zac19",
+        "DA_Taliyah19",
+        "DA_Yorick19",
+        "DA_Ekko19",
+        "DA_Braum19",
+        "DA_Annie19",
+        "DA_Taric19"
+      ],
+      "wins": 0
+    },
+    {
+      "average": 3.5,
+      "boards": 8,
+      "carry": "DA_Draven19",
+      "discovered": false,
+      "items": {
+        "DA_Draven19": [
+          "DA_InfinityEdge",
+          "DA_SpearOfShojin",
+          "DA_Deathblade"
+        ],
+        "DA_Kaisa19": [
+          "DA_KrakensFury",
+          "DA_GuinsoosRageblade",
+          "DA_IllBeats19_Emblem"
+        ]
+      },
+      "level": 7.9,
+      "matches": 8,
+      "pick": 0.00351,
+      "slug": "kaisa-draven-swiftstriker",
+      "swaps": [],
+      "tank": "DA_Braum19",
+      "tier": null,
+      "top4": 5,
+      "units": [
+        "DA_Draven19",
+        "DA_Braum19",
+        "DA_Kaisa19",
+        "DA_TwistedFate19",
+        "DA_Illaoi19",
+        "DA_Gragas19",
+        "DA_Galio19",
+        "DA_Bard19"
+      ],
+      "wins": 1
+    },
+    {
+      "average": 2.2,
+      "boards": 5,
+      "carry": "DA_Kaisa19",
+      "discovered": false,
+      "items": {
+        "DA_AkaliKDA19": [
+          "DA_Renegade19_Emblem"
+        ],
+        "DA_Evelynn19": [
+          "DA_RabadonsDeathcap"
+        ]
+      },
+      "level": 8.6,
+      "matches": 5,
+      "pick": 0.0022,
+      "slug": "kaisa-evelynn-100-chance-of-slay",
+      "swaps": [],
+      "tank": "DA_Gragas19",
+      "tier": null,
+      "top4": 5,
+      "units": [
+        "DA_Kaisa19",
+        "DA_Gragas19",
+        "DA_Evelynn19",
+        "DA_AkaliKDA19",
+        "DA_Leona19",
+        "DA_Ekko19",
+        "DA_Samira19",
+        "DA_Lillia19",
+        "DA_Neeko19"
+      ],
+      "wins": 1
+    },
+    {
+      "average": 5.33,
+      "boards": 3,
+      "carry": "DA_AkaliKDA19",
+      "discovered": false,
+      "items": {},
+      "level": 7.7,
+      "matches": 3,
+      "pick": 0.00132,
+      "slug": "kda-ahri-akali-kaisa",
+      "swaps": [],
+      "tank": "DA_Gragas19",
+      "tier": null,
+      "top4": 1,
+      "units": [
+        "DA_AkaliKDA19",
+        "DA_Gragas19",
+        "DA_Evelynn19",
+        "DA_19_Ahri",
+        "DA_Garen19",
+        "DA_Lillia19",
+        "DA_Leona19",
+        "DA_Kaisa19",
+        "DA_Neeko19"
+      ],
+      "wins": 0
+    },
+    {
+      "average": 4.0,
+      "boards": 1,
+      "carry": "DA_Evelynn19",
+      "discovered": false,
+      "items": {},
+      "level": 7.0,
+      "matches": 1,
+      "pick": 0.00044,
+      "slug": "kda-reroll",
+      "swaps": [],
+      "tank": null,
+      "tier": null,
+      "top4": 1,
+      "units": [
+        "DA_Evelynn19",
+        "DA_Seraphine19_Indie",
+        "DA_Lillia19",
+        "DA_Neeko19",
+        "DA_Gragas19",
+        "DA_Leona19",
+        "DA_Ekko19",
+        "DA_Kaisa19"
+      ],
+      "wins": 0
+    },
+    {
+      "average": 4.0,
+      "boards": 2,
+      "carry": "DA_Renekton19",
+      "discovered": false,
+      "items": {},
+      "level": 8.5,
+      "matches": 2,
+      "pick": 0.00088,
+      "slug": "lifeguard-on-duty-renekton-reroll",
+      "swaps": [],
+      "tank": null,
+      "tier": null,
+      "top4": 2,
+      "units": [
+        "DA_Renekton19",
+        "DA_Ashe19",
+        "DA_Jax19",
+        "DA_KSante19",
+        "DA_Bard19",
+        "DA_Vi19",
+        "DA_Galio19",
+        "DA_Taric19"
+      ],
+      "wins": 0
+    },
+    {
+      "average": 6.25,
+      "boards": 8,
+      "carry": "DA_Kayle19",
+      "discovered": false,
+      "items": {
+        "DA_Kayle19": [
+          "DA_VoidStaff",
+          "DA_JeweledGauntlet"
+        ],
+        "DA_Locke19": [
+          "DA_Pentakill19_Emblem"
+        ],
+        "DA_Mordekaiser19": [
+          "DA_GuinsoosRageblade",
+          "DA_EdgeOfNight"
+        ],
+        "DA_Yorick19": [
+          "DA_GargoyleStoneplate"
+        ]
+      },
+      "level": 8.8,
+      "matches": 8,
+      "pick": 0.00351,
+      "slug": "pentakill-kayle-yorick-mordekaiser",
+      "swaps": [],
+      "tank": "DA_Yorick19",
+      "tier": null,
+      "top4": 1,
+      "units": [
+        "DA_Kayle19",
+        "DA_Yorick19",
+        "DA_Mordekaiser19",
+        "DA_Locke19",
+        "DA_Viego19",
+        "DA_Karthus19",
+        "DA_Swain19",
+        "DA_Olaf19"
+      ],
+      "wins": 0
+    },
+    {
+      "average": 4.0,
+      "boards": 8,
+      "carry": "DA_Malzahar19",
+      "discovered": false,
+      "items": {
+        "DA_Amumu19": [
+          "TFT_Emblem_CHANGEME",
+          "DA_GargoyleStoneplate",
+          "DA_SpiritVisage"
+        ],
+        "DA_Ekko19": [
+          "DA_SunfireCape"
+        ],
+        "DA_Malzahar19": [
+          "DA_GiantSlayer",
+          "DA_JeweledGauntlet",
+          "DA_RabadonsDeathcap"
+        ]
+      },
+      "level": 8.0,
+      "matches": 8,
+      "pick": 0.00351,
+      "slug": "prodigy-malzahar-reroll",
+      "swaps": [],
+      "tank": "DA_Amumu19",
+      "tier": null,
+      "top4": 5,
+      "units": [
+        "DA_Malzahar19",
+        "DA_Amumu19",
+        "DA_Alune19",
+        "DA_Ekko19",
+        "DA_Braum19",
+        "DA_DrMundo19",
+        "DA_Neeko19",
+        "DA_Lux19"
+      ],
+      "wins": 2
+    },
+    {
+      "average": 6.83,
+      "boards": 6,
+      "carry": "DA_Sett19",
+      "discovered": false,
+      "items": {
+        "DA_Yone19": [
+          "DA_InfinityEdge"
+        ]
+      },
+      "level": 8.0,
+      "matches": 6,
+      "pick": 0.00264,
+      "slug": "punch-line-sett-reroll",
+      "swaps": [],
+      "tank": "DA_KSante19",
+      "tier": null,
+      "top4": 1,
+      "units": [
+        "DA_Sett19",
+        "DA_KSante19",
+        "DA_Yone19",
+        "DA_Alune19",
+        "DA_Ezreal19",
+        "DA_Aphelios19",
+        "DA_Kayn19",
+        "DA_Leona19"
+      ],
+      "wins": 0
+    },
+    {
+      "average": 4.33,
+      "boards": 3,
+      "carry": "DA_Graves19",
+      "discovered": false,
+      "items": {
+        "DA_Graves19": [
+          "DA_HandOfJustice",
+          "DA_SteraksGage"
+        ]
+      },
+      "level": 9.0,
+      "matches": 3,
+      "pick": 0.00132,
+      "slug": "renegade-juggernaut-graves",
+      "swaps": [],
+      "tank": "DA_Zac19",
+      "tier": null,
+      "top4": 1,
+      "units": [
+        "DA_Graves19",
+        "DA_Zac19",
+        "DA_Aurora19",
+        "DA_Pyke19",
+        "DA_Yorick19",
+        "DA_Vi19",
+        "DA_Evelynn19",
+        "DA_Samira19",
+        "DA_Taric19"
+      ],
+      "wins": 0
+    },
+    {
+      "average": 7.0,
+      "boards": 5,
+      "carry": "DA_Vayne19",
+      "discovered": false,
+      "items": {
+        "DA_Vayne19": [
+          "DA_Deathblade",
+          "DA_GuinsoosRageblade"
+        ]
+      },
+      "level": 8.4,
+      "matches": 5,
+      "pick": 0.0022,
+      "slug": "rock-vayne-locke",
+      "swaps": [],
+      "tank": "DA_Swain19",
+      "tier": null,
+      "top4": 0,
+      "units": [
+        "DA_Vayne19",
+        "DA_Swain19",
+        "DA_Pyke19",
+        "DA_Locke19",
+        "DA_Camille19",
+        "DA_Yorick19",
+        "DA_TwistedFate19",
+        "DA_Olaf19",
+        "DA_Varus19"
+      ],
+      "wins": 0
+    },
+    {
+      "boards": 0,
+      "carry": "DA_Kayn19",
+      "discovered": false,
+      "items": {},
+      "matches": 0,
+      "slug": "slayer-kayn-katarina-reroll",
+      "swaps": [],
+      "tank": null,
+      "tier": null,
+      "units": [
+        "DA_Kayn19",
+        "DA_Briar19",
+        "DA_KSante19",
+        "DA_Camille19",
+        "DA_Nasus19",
+        "DA_Elise19",
+        "DA_Katarina19",
+        "DA_Sett19"
+      ]
+    },
+    {
+      "average": 4.11,
+      "boards": 9,
+      "carry": "DA_Viego19",
+      "discovered": false,
+      "items": {
+        "DA_Amumu19": [
+          "DA_GargoyleStoneplate",
+          "DA_Crownguard",
+          "DA_SpiritVisage"
+        ],
+        "DA_Briar19": [
+          "DA_SteraksGage",
+          "DA_TitansResolve",
+          "DA_InfinityEdge"
+        ],
+        "DA_Viego19": [
+          "DA_InfinityEdge",
+          "DA_LastWhisper",
+          "DA_EdgeOfNight"
+        ],
+        "DA_Yasuo19": [
+          "DA_SteraksGage"
+        ]
+      },
+      "level": 7.7,
+      "matches": 9,
+      "pick": 0.00395,
+      "slug": "slayer-viego-briar-reroll",
+      "swaps": [],
+      "tank": "DA_Amumu19",
+      "tier": null,
+      "top4": 4,
+      "units": [
+        "DA_Viego19",
+        "DA_Amumu19",
+        "DA_Briar19",
+        "DA_Yasuo19",
+        "DA_Yone19",
+        "DA_Garen19",
+        "DA_Camille19",
+        "DA_Kayn19"
+      ],
+      "wins": 2
+    },
+    {
+      "average": 5.67,
+      "boards": 3,
+      "carry": "DA_Graves19",
+      "discovered": false,
+      "items": {},
+      "level": 8.7,
+      "matches": 3,
+      "pick": 0.00132,
+      "slug": "swifstriker-graves",
+      "swaps": [],
+      "tank": "DA_Zac19",
+      "tier": null,
+      "top4": 1,
+      "units": [
+        "DA_Graves19",
+        "DA_Zac19",
+        "DA_Pyke19",
+        "DA_Kayle19",
+        "DA_Yorick19",
+        "DA_Locke19",
+        "DA_Olaf19",
+        "DA_Taric19"
+      ],
+      "wins": 0
+    },
+    {
+      "average": 8.0,
+      "boards": 1,
+      "carry": "DA_Annie19",
+      "discovered": false,
+      "items": {},
+      "level": 8.0,
+      "matches": 1,
+      "pick": 0.00044,
+      "slug": "tibbers-i-cant-see-the-stage-annie-hero-augment",
+      "swaps": [],
+      "tank": null,
+      "tier": null,
+      "top4": 0,
+      "units": [
+        "DA_Annie19",
+        "DA_Aurora19",
+        "DA_Shyvana19",
+        "DA_Gwen19",
+        "DA_KSante19",
+        "DA_Swain19",
+        "DA_Tibbers19",
+        "DA_Lux19",
+        "DA_Elise19"
+      ],
+      "wins": 0
+    },
+    {
+      "average": 3.0,
+      "boards": 2,
+      "carry": "DA_Draven19",
+      "discovered": false,
+      "items": {},
+      "level": 8.5,
+      "matches": 2,
+      "pick": 0.00088,
+      "slug": "trickshot-draven-viego-reroll",
+      "swaps": [],
+      "tank": "DA_Braum19",
+      "tier": null,
+      "top4": 2,
+      "units": [
+        "DA_Draven19",
+        "DA_Braum19",
+        "DA_TwistedFate19",
+        "DA_Kaisa19",
+        "DA_Yone19",
+        "DA_Yorick19",
+        "DA_Viego19",
+        "DA_Gnar19"
+      ],
+      "wins": 0
+    },
+    {
+      "average": 3.5,
+      "boards": 2,
+      "carry": "DA_Akali_TrueDamage19",
+      "discovered": false,
+      "items": {},
+      "level": 9.0,
+      "matches": 2,
+      "pick": 0.00088,
+      "slug": "true-damage-akali-yasuo",
+      "swaps": [],
+      "tank": null,
+      "tier": null,
+      "top4": 2,
+      "units": [
+        "DA_Akali_TrueDamage19",
+        "DA_Yasuo19",
+        "DA_Pyke19",
+        "DA_Yone19",
+        "DA_Ekko19",
+        "DA_Yorick19",
+        "DA_Qiyana19",
+        "DA_Kennen19"
+      ],
+      "wins": 0
+    }
+  ],
+  "latest": 1798904346000,
+  "loss": 0.34141,
+  "matches": 525,
+  "matchesByRegion": {
+    "JP1": 148,
+    "KR": 64,
+    "NA1": 141,
+    "TW2": 116,
+    "VN2": 56
+  },
+  "minMatches": 12,
+  "minimumTier": "challenger",
+  "patch": "19.2b-hotfix",
+  "schema": 1,
+  "season": "19",
+  "trainingRows": 1808,
+  "validationRows": 469
+}

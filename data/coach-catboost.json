@@ -1,161 +1,165 @@
 {
-  "baseline": 0.598161,
+  "baseline": 0.602703,
   "boards": {
     "DA_19_Ahri|DA_Alune19|DA_Garen19|DA_KSante19|DA_Leona19|DA_Malzahar19|DA_Viego19|DA_Yone19": {
-      "signal": -0.434,
-      "support": 27
+      "signal": -0.406,
+      "support": 18
+    },
+    "DA_19_Ahri|DA_Ekko19|DA_Evelynn19|DA_Gragas19|DA_Leona19|DA_Lillia19|DA_Neeko19|DA_Seraphine19_Indie": {
+      "signal": 0.088,
+      "support": 6
     },
     "DA_19_Ahri|DA_Galio19|DA_Garen19|DA_Illaoi19|DA_KSante19|DA_Leona19|DA_Lucian19|DA_Smeech19|DA_Yuumi19": {
-      "signal": -0.406,
-      "support": 173
+      "signal": -0.014,
+      "support": 155
     },
     "DA_19_Ahri|DA_Galio19|DA_Garen19|DA_KSante19|DA_Leona19|DA_Mel19|DA_Smeech19|DA_Swain19|DA_Viego19": {
-      "signal": -0.227,
-      "support": 11
-    },
-    "DA_Akali_TrueDamage19|DA_Amumu19|DA_Ekko19|DA_Kennen19|DA_Senna19|DA_Xayah19|DA_Yasuo19|DA_Yone19": {
-      "signal": 0.563,
-      "support": 20
-    },
-    "DA_Akali_TrueDamage19|DA_Ekko19|DA_Jax19|DA_KSante19|DA_Kennen19|DA_Leona19|DA_Lillia19|DA_Nasus19": {
-      "signal": 0.531,
-      "support": 40
-    },
-    "DA_Alistar19|DA_Aurora19|DA_Bard19|DA_Galio19|DA_Locke19|DA_Mel19|DA_Pyke19|DA_Swain19": {
-      "signal": -0.373,
-      "support": 112
-    },
-    "DA_Alune19|DA_Amumu19|DA_Braum19|DA_DrMundo19|DA_Ekko19|DA_Lux19|DA_Malzahar19|DA_Neeko19": {
-      "signal": 0.141,
-      "support": 8
-    },
-    "DA_Alune19|DA_Aphelios19|DA_Ezreal19|DA_KSante19|DA_Kayn19|DA_Leona19|DA_Sett19|DA_Yone19": {
-      "signal": -0.382,
-      "support": 59
-    },
-    "DA_Alune19|DA_DrMundo19|DA_Janna19|DA_KSante19|DA_LeeSin19|DA_Leona19|DA_MissFortune19|DA_Wukong19|DA_Xayah19": {
-      "signal": -0.337,
-      "support": 31
-    },
-    "DA_Amumu19|DA_Bard19|DA_Galio19|DA_Jax19|DA_KSante19|DA_Mel19|DA_Swain19": {
-      "signal": -0.073,
-      "support": 8
-    },
-    "DA_Amumu19|DA_Briar19|DA_Camille19|DA_Garen19|DA_Kayn19|DA_Viego19|DA_Yasuo19|DA_Yone19": {
-      "signal": -0.09,
-      "support": 7
-    },
-    "DA_Annie19|DA_Ashe19|DA_Lulu19|DA_Syndra19|DA_Taric19|DA_Ziggs19": {
-      "signal": 0.133,
+      "signal": -0.104,
       "support": 10
     },
-    "DA_Annie19|DA_Aurora19|DA_Elise19|DA_Gwen19|DA_Jinx19|DA_KSante19|DA_MissFortune19|DA_Shyvana19|DA_Tibbers19": {
-      "signal": -0.529,
+    "DA_Akali_TrueDamage19|DA_Amumu19|DA_Ekko19|DA_Kennen19|DA_Senna19|DA_Xayah19|DA_Yasuo19|DA_Yone19": {
+      "signal": 0.235,
+      "support": 22
+    },
+    "DA_Akali_TrueDamage19|DA_Ekko19|DA_Jax19|DA_KSante19|DA_Kennen19|DA_Leona19|DA_Lillia19|DA_Nasus19": {
+      "signal": 0.311,
       "support": 42
     },
+    "DA_Alistar19|DA_Aurora19|DA_Bard19|DA_Galio19|DA_Locke19|DA_Mel19|DA_Pyke19|DA_Swain19": {
+      "signal": -0.259,
+      "support": 92
+    },
+    "DA_Alune19|DA_Amumu19|DA_Braum19|DA_DrMundo19|DA_Ekko19|DA_Lux19|DA_Malzahar19|DA_Neeko19": {
+      "signal": 0.037,
+      "support": 6
+    },
+    "DA_Alune19|DA_Aphelios19|DA_Ezreal19|DA_KSante19|DA_Kayn19|DA_Leona19|DA_Sett19|DA_Yone19": {
+      "signal": -0.65,
+      "support": 69
+    },
+    "DA_Alune19|DA_DrMundo19|DA_Janna19|DA_KSante19|DA_LeeSin19|DA_Leona19|DA_MissFortune19|DA_Wukong19|DA_Xayah19": {
+      "signal": -0.234,
+      "support": 26
+    },
+    "DA_Amumu19|DA_Briar19|DA_Camille19|DA_Garen19|DA_Kayn19|DA_Viego19|DA_Yasuo19|DA_Yone19": {
+      "signal": -0.213,
+      "support": 8
+    },
+    "DA_Annie19|DA_Ashe19|DA_Lulu19|DA_Syndra19|DA_Taric19|DA_Ziggs19": {
+      "signal": 0.466,
+      "support": 12
+    },
+    "DA_Annie19|DA_Aurora19|DA_Elise19|DA_Gwen19|DA_Jinx19|DA_KSante19|DA_MissFortune19|DA_Shyvana19|DA_Tibbers19": {
+      "signal": -0.507,
+      "support": 54
+    },
     "DA_Annie19|DA_Aurora19|DA_Elise19|DA_Gwen19|DA_Jinx19|DA_Shyvana19|DA_Swain19|DA_Tibbers19": {
-      "signal": -0.353,
+      "signal": -0.398,
       "support": 20
     },
+    "DA_Annie19|DA_Aurora19|DA_Elise19|DA_Gwen19|DA_KSante19|DA_Lux19|DA_Shyvana19|DA_Swain19|DA_Tibbers19": {
+      "signal": -0.182,
+      "support": 5
+    },
     "DA_Annie19|DA_Braum19|DA_Ekko19|DA_Taliyah19|DA_Taric19|DA_Yorick19|DA_Yuumi19|DA_Zac19": {
-      "signal": -0.085,
+      "signal": -0.203,
       "support": 5
     },
     "DA_Annie19|DA_Braum19|DA_Galio19|DA_Jinx19|DA_Lucian19|DA_Mel19|DA_Shyvana19|DA_Smeech19|DA_Yuumi19": {
-      "signal": -0.075,
-      "support": 94
+      "signal": -0.009,
+      "support": 85
     },
     "DA_Aurora19|DA_Ekko19|DA_Evelynn19|DA_Gragas19|DA_Graves19|DA_Kennen19|DA_Leona19|DA_Qiyana19": {
-      "signal": 1.451,
-      "support": 155
+      "signal": 1.286,
+      "support": 143
+    },
+    "DA_Bard19|DA_Braum19|DA_Draven19|DA_Galio19|DA_Gragas19|DA_Illaoi19|DA_Kaisa19|DA_TwistedFate19": {
+      "signal": 0.318,
+      "support": 9
     },
     "DA_Bard19|DA_DrMundo19|DA_Galio19|DA_Jax19|DA_Leona19|DA_Nunu19|DA_Smeech19|DA_Vi19|DA_Zeri19": {
-      "signal": 0.005,
-      "support": 7
+      "signal": -0.085,
+      "support": 6
+    },
+    "DA_Bard19|DA_Ezreal19|DA_Galio19|DA_Lucian19|DA_Swain19|DA_Tristana19|DA_Ziggs19": {
+      "signal": -0.146,
+      "support": 5
     },
     "DA_Bard19|DA_Galio19|DA_Kayle19|DA_Locke19|DA_Mel19|DA_Olaf19|DA_Swain19|DA_Yorick19": {
-      "signal": -0.39,
-      "support": 133
+      "signal": -0.401,
+      "support": 127
     },
     "DA_Bard19|DA_Jax19|DA_KSante19|DA_Mel19|DA_Nunu19|DA_Smeech19|DA_Thresh19|DA_Vi19|DA_Vladimir19": {
-      "signal": -0.354,
+      "signal": -0.307,
       "support": 47
     },
     "DA_Braum19|DA_Draven19|DA_Gnar19|DA_Olaf19|DA_Pyke19|DA_TwistedFate19|DA_Vayne19|DA_Yorick19|DA_Zac19": {
-      "signal": -0.075,
-      "support": 71
+      "signal": -0.029,
+      "support": 72
     },
     "DA_Braum19|DA_Draven19|DA_Illaoi19|DA_Kaisa19|DA_Olaf19|DA_Swain19|DA_TwistedFate19|DA_Vayne19": {
-      "signal": 1.228,
-      "support": 112
+      "signal": 0.883,
+      "support": 106
     },
     "DA_DrMundo19|DA_Galio19|DA_Garen19|DA_KSante19|DA_Leona19|DA_Mel19|DA_Rakan19|DA_Smeech19|DA_Sona19|DA_Swain19": {
-      "signal": 0.607,
-      "support": 10
-    },
-    "DA_Ekko19|DA_Evelynn19|DA_Gragas19|DA_Kaisa19|DA_Leona19|DA_Lillia19|DA_Neeko19|DA_Seraphine19_Indie": {
-      "signal": 0.344,
-      "support": 5
+      "signal": 0.818,
+      "support": 7
     },
     "DA_Galio19|DA_Illaoi19|DA_Lucian19|DA_Rell19|DA_Smeech19|DA_Wukong19|DA_Xayah19|DA_Yone19|DA_Yuumi19": {
-      "signal": -0.149,
-      "support": 9
+      "signal": -0.192,
+      "support": 8
     },
     "DA_Galio19|DA_Jhin19|DA_KSante19|DA_Lucian19|DA_Mel19|DA_Nasus19|DA_Thresh19|DA_Vladimir19": {
-      "signal": -0.851,
-      "support": 42
+      "signal": -1.321,
+      "support": 51
     },
     "DA_Garen19|DA_KSante19|DA_Kayn19|DA_Leona19|DA_Viego19|DA_Yasuo19|DA_Yone19": {
-      "signal": -0.329,
-      "support": 22
+      "signal": -0.455,
+      "support": 20
     },
     "DA_Garen19|DA_Karthus19|DA_Mel19|DA_Mordekaiser19|DA_Nidalee19|DA_Olaf19|DA_Viego19|DA_Yorick19": {
-      "signal": -0.262,
-      "support": 27
+      "signal": -0.341,
+      "support": 18
     },
     "DA_Gnar19|DA_Graves19|DA_Olaf19|DA_Pyke19|DA_Taric19|DA_Vayne19|DA_Yorick19|DA_Zac19": {
-      "signal": -0.469,
-      "support": 123
+      "signal": -0.25,
+      "support": 118
     },
     "DA_Graves19|DA_Illaoi19|DA_Pyke19|DA_Renekton19|DA_Taliyah19|DA_Taric19|DA_Yuumi19|DA_Zac19|DA_Zoe19": {
-      "signal": -0.224,
-      "support": 11
+      "signal": -0.234,
+      "support": 10
     },
     "DA_Graves19|DA_Kayle19|DA_Locke19|DA_Olaf19|DA_Pyke19|DA_Taric19|DA_Yorick19|DA_Zac19": {
-      "signal": -0.371,
-      "support": 53
+      "signal": -0.305,
+      "support": 45
     },
     "DA_Jax19|DA_KSante19|DA_Kennen19|DA_Leona19|DA_Lillia19|DA_Nasus19|DA_Seraphine19_Indie|DA_Vi19": {
-      "signal": 0.364,
-      "support": 137
+      "signal": 0.869,
+      "support": 134
     },
     "DA_Karthus19|DA_Kayle19|DA_Locke19|DA_Mordekaiser19|DA_Olaf19|DA_Swain19|DA_Viego19|DA_Yorick19": {
-      "signal": -0.247,
-      "support": 15
-    },
-    "DA_Kobuko19|DA_Lulu19|DA_Seraphine19_Indie|DA_Swain19|DA_Teemo19|DA_Tristana19|DA_Ziggs19": {
-      "signal": 0.011,
-      "support": 7
+      "signal": -0.267,
+      "support": 9
     }
   },
   "boardsByTier": {
-    "challenger": 2404
+    "challenger": 2277
   },
-  "latest": 1798904311000,
-  "loss": 0.526863,
-  "matches": 537,
+  "latest": 1798904346000,
+  "loss": 0.539687,
+  "matches": 525,
   "matchesByRegion": {
-    "JP1": 115,
-    "KR": 69,
-    "NA1": 146,
-    "TW2": 142,
-    "VN2": 65
+    "JP1": 148,
+    "KR": 64,
+    "NA1": 141,
+    "TW2": 116,
+    "VN2": 56
   },
   "minimumTier": "challenger",
   "patch": "19.2b-hotfix",
   "schema": 1,
   "season": "19",
   "source": "dakgg",
-  "trainingRows": 1887,
-  "validationRows": 517
+  "trainingRows": 1808,
+  "validationRows": 469
 }
