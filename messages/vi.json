@@ -83,7 +83,7 @@
   "tierlist": {
     "title": "Đội hình {type} ĐTCL mùa {set} – {patch} | TFT Guide",
     "heading": "Top đội hình {type} ĐTCL mùa {set}",
-    "intro": "Khám phá {count} đội hình theo bậc sức mạnh. Chọn một đội hình để xem cách ghép đồ, chọn lõi và xếp tướng.",
+    "intro": "Tuyển thủ Dishsoap và HLV Frodan xếp hạng {count} đội hình dựa trên trải nghiệm thi đấu. Chọn một bài để xem cách ghép đồ, chọn lõi và xếp tướng.",
     "description": "Xem đội hình {type} ĐTCL mùa {set} bản {patch}. Tìm đội hình theo tướng, tộc hệ, lõi nâng cấp và tạo tác, từ đầu trận đến khi hoàn thiện.",
     "type": {
       "all": "meta",

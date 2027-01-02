@@ -82,7 +82,7 @@
   "tierlist": {
     "title": "TFT {type} Comps & Builds – Set {set}, {patch}",
     "heading": "TFT {type} Comps & Builds – Set {set}",
-    "intro": "Explore {count} comps by tier. Open a build for item choices, augments and positioning from early game to the final board.",
+    "intro": "Dishsoap and coach Frodan rank these {count} comps based on their experience. Open a build for items, augments and positioning.",
     "description": "Compare {type} comps for patch {patch}. Choose a TFT build and check core items, augments and positioning.",
     "type": {
       "all": "Meta",

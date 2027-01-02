@@ -13,7 +13,7 @@ export function MainLinks({ set }: { set: number }) {
     { href: "/", label: "Tier List", Icon: FireIcon, active: path === "/" || path.startsWith("/tierlist") },
     { href: "/champions/cost/1", label: t("set", { set }), Icon: BookOpenIcon, active: /^\/(champions|items|traits|augments)\//.test(path) },
     { href: "/builder", label: t("subMenu.builder"), Icon: SquaresPlusIcon, active: path === "/builder" },
-    { href: "/ai-tft", label: vi ? "AI & ĐTCL" : "AI & TFT", Icon: SparklesIcon, active: path === "/ai-tft" },
+    { href: "/ai-tft", label: vi ? "AI xếp bài" : "AI Coach", Icon: SparklesIcon, active: path === "/ai-tft" },
   ];
   return (
     <nav aria-label={vi ? "Điều hướng chính" : "Main navigation"}

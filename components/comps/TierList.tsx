@@ -131,10 +131,10 @@ export default async function TierList({ locale, style }: TierListProps) {
         <Link href="/ai-tft" className="my-8 flex items-center gap-4 rounded-2xl border border-indigo-400/25 bg-gradient-to-r from-indigo-500/15 to-sky-500/5 p-5 hover:border-indigo-400">
           <SparklesIcon className="hidden size-8 shrink-0 text-indigo-300 sm:block" />
           <div>
-            <h2 className="text-lg text-white">{vi ? "AI Coach TFT: chọn đội hình và xếp bài" : "TFT AI coaching: comps and positioning"}</h2>
+            <h2 className="text-lg text-white">{vi ? "AI gợi ý đội hình TFT miễn phí" : "Free TFT AI comp recommender"}</h2>
             <p className="mt-1 text-sm text-slate-300">
-              {vi ? "Giữ bài hay xoay khi có tạo tác? Xem ví dụ vòng 3-2 và sao chép mẫu câu hỏi phân tích trận đấu."
-                : "Stay or pivot after finding an artifact? Review a Stage 3-2 example and copy a match analysis prompt."}
+              {vi ? "Chọn tướng, lõi, tạo tác và trang bị để xem ba đội hình phù hợp nhất cùng lý do nên chơi."
+                : "Pick your champions, augments, artifacts and items to see the top three matches and why they work."}
             </p>
           </div>
           <ArrowRightIcon className="ml-auto size-5 shrink-0 text-indigo-300" />

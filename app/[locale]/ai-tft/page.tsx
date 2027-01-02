@@ -1,13 +1,18 @@
 import { Link } from "@/i18n/navigation";
 import { alternates } from "@/lib/seo";
-import { getGuides } from "@/lib/getData";
+import { getGuides, getAugments, getItems, getChampions, getTraits } from "@/lib/getData";
 import type { Guide } from "@/lib/types";
+import { buildGame } from "@/lib/boardAnalysis";
+import { buildModel } from "@/lib/compRecommender";
+import CompCoach from "./CompCoach";
 import CopyPrompt from "./CopyPrompt";
 
 type Props = { params: Promise<{ locale: string }> };
 
 const articles = {
   vi: {
+    heading: "AI gợi ý đội hình TFT",
+    description: "Chọn tướng, lõi, tạo tác và trang bị đang có. So sánh điểm phù hợp, xem tướng cầm đồ và cách hoàn thiện đội hình ĐTCL miễn phí.",
     title: "AI chơi TFT: cách hỏi AI Coach để chọn đội hình và xếp bài",
     summary: "Bạn vừa nhận một tạo tác nhưng chưa có tướng cầm đồ. Nên đổi đội hình hay giữ bài? Dùng ví dụ ở vòng 3-2 để kiểm tra gợi ý của AI và xem lại quyết định sau trận.",
     intro: "Nếu bạn muốn dùng AI chơi Đấu Trường Chân Lý tốt hơn, hãy bắt đầu bằng một quyết định cụ thể trong trận vừa rồi. Một tấm ảnh đội hình cuối trận không cho biết lúc nào bạn phải tiêu vàng, ai đang tranh bài hay bạn còn bao nhiêu máu khi chọn lõi.",
@@ -28,10 +33,12 @@ So sánh giữ bài với xoay bài. Mỗi hướng cần nêu tướng cầm đ
     faq: [
       ["AI gợi ý đội hình TFT có biết bản cập nhật mới nhất không?", "Tùy nguồn dữ liệu của công cụ. Hãy kiểm tra số mùa, phiên bản và tên lõi trong gợi ý. Nếu công cụ đề xuất một tướng không có ở mùa hiện tại, hãy cung cấp lại danh sách tướng và trang bị trước khi hỏi tiếp."],
       ["Tìm “AlphaJCC TFT” hay “tool AI TFT” thì nên kiểm tra gì?", "Xác minh trang phát hành, quyền truy cập và phiên bản được hỗ trợ. Nếu mục tiêu là học cách ra quyết định, hãy ưu tiên công cụ giải thích được phương án sau trận. Không cung cấp mật khẩu Riot. Kiểm tra quy định của Riot trước khi dùng phần mềm tương tác với trận đấu."],
-      ["TFT Guide có AI tự chơi không?", "Không. Ô tìm kiếm lọc các hướng dẫn có sẵn theo tên tướng, tộc hệ, đồ và lõi. Bạn có thể dùng Team Builder để tự thử vị trí và sao chép mẫu câu hỏi trên sang công cụ AI bạn chọn."],
+      ["TFT Guide có AI tự chơi không?", "Không. Công cụ chỉ gợi ý và giải thích đội hình từ dữ liệu hướng dẫn có sẵn. Bạn có thể dùng Team Builder để tự thử vị trí và sao chép mẫu câu hỏi trên sang công cụ AI bạn chọn."],
     ],
   },
   en: {
+    heading: "TFT AI Comp Recommender",
+    description: "Select your units, augments, artifacts and items. Compare fit scores, find item holders and plan your next move with this free TFT comp finder.",
     title: "TFT AI coach guide: how to review comps and positioning",
     summary: "You found an artifact but have no obvious holder. Should you pivot? Use this Stage 3-2 example to test an AI comp suggestion and review your decision after the game.",
     intro: "Start with a decision from a game you just played. A screenshot of your final board leaves out how much gold you had when you rolled, who contested your carry and how much health you had when you picked an augment.",
@@ -52,7 +59,7 @@ Compare staying on this line with pivoting. For each option give an item holder,
     faq: [
       ["Does a TFT AI coach know the current patch?", "Check the source, set, patch and augment names. If a suggested champion is out of rotation, provide the current roster and item list before asking again."],
       ["What should I check when looking for AlphaJCC TFT or another AI tool?", "Verify the publisher, permissions and supported patch. For practice, look for explanations of post-game decisions. Never share your Riot password. Check Riot’s rules before using software that interacts with a live match."],
-      ["Does TFT Guide play automatically?", "No. Search filters existing guides by champion, trait, item and augment. Use Team Builder to try positions yourself and copy the prompt into your preferred AI tool."],
+      ["Does TFT Guide play automatically?", "No. The recommender compares your picks with existing guides and explains the results. Use Team Builder to try positions yourself and copy the prompt into your preferred AI tool."],
     ],
   },
 };
@@ -60,45 +67,70 @@ Compare staying on this line with pivoting. For each option give an item holder,
 export async function generateMetadata({ params }: Props) {
   const { locale } = await params;
   const article = articles[locale === "vi" ? "vi" : "en"];
-  return { title: article.title, description: article.summary, alternates: alternates(locale, "/ai-tft") };
+  return {
+    title: locale === "vi" ? "AI gợi ý đội hình TFT theo tướng, lõi và trang bị | TFT Guide" : "TFT AI Comp Recommender by Units, Augments & Items | TFT Guide",
+    description: article.description,
+    alternates: alternates(locale, "/ai-tft"),
+  };
 }
 
 export default async function AiGuide({ params }: Props) {
   const { locale } = await params;
   const vi = locale === "vi";
   const article = articles[vi ? "vi" : "en"];
-  const { guides } = await getGuides(locale);
+  const other = vi ? "en" : "vi";
+  const [{ guides }, champions, items, augments, otherChampions, otherItems, otherAugments, traits, otherTraits] = await Promise.all([
+    getGuides(locale), getChampions(locale), getItems(locale), getAugments(locale),
+    getChampions(other), getItems(other), getAugments(other), getTraits(locale), getTraits(other),
+  ]);
+  const local = { champions: champions.data, items: items.data, augments: augments.data, traits: traits.data };
+  const alternate = { champions: otherChampions.data, items: otherItems.data, augments: otherAugments.data, traits: otherTraits.data };
+  const game = buildGame(local, vi ? alternate : local);
+  const model = buildModel(guides, local, alternate, vi, game);
   const example = guides.find((g: Guide) => g.slug === "renegade-qiyana-reroll");
   return (
-    <article className="mx-auto max-w-3xl space-y-5 py-8 leading-7 text-slate-300 [&_a]:font-bold [&_a]:text-indigo-300 hover:[&_a]:underline [&_h2]:mt-9 [&_h2]:text-2xl [&_h2]:leading-tight [&_h2]:text-white">
-      <Link href="/">← Tier List</Link>
-      <h1 className="mt-6 text-3xl leading-tight font-black text-white sm:text-4xl">{article.title}</h1>
-      <p className="text-lg text-indigo-200">{article.summary}</p>
-      <p>{article.intro}</p>
-      <h2>{article.question}</h2>
-      <p>{article.scenario}</p>
-      <ol className="list-decimal space-y-3 pl-6 marker:font-bold marker:text-indigo-300">
-        {article.steps.map(step => <li key={step}>{step}</li>)}
-      </ol>
-      <div className="flex flex-wrap gap-5">
-        <Link href="/tierlist-items/ornns">{vi ? "Xếp hạng tạo tác" : "Artifact tier list"} →</Link>
-        {example && <Link href={`/tierlist/${example.slug}`}>{vi ? example.title : example.metaTitle} →</Link>}
+    <>
+      <div className="my-6 flex flex-wrap items-end justify-between gap-3">
+        <div>
+          <p className="mb-2 text-xs font-bold tracking-wide text-emerald-300">
+            SET {champions.set} · Patch {champions.version} · {model.profiles.length} {vi ? "đội hình" : "comps"}
+          </p>
+          <h1 className="text-3xl font-black tracking-tight text-white sm:text-4xl">{article.heading}</h1>
+          <p className="mt-2 max-w-2xl text-sm leading-6 text-slate-300">{article.description}</p>
+        </div>
+        <a href="#guide" className="text-sm font-bold text-indigo-300 hover:underline">{vi ? "Hướng dẫn AI Coach" : "AI coach guide"} ↓</a>
       </div>
-      <h2>{article.positioning}</h2>
-      <p>{article.board}</p>
-      <Link href="/builder">{vi ? "Thử xếp đội hình" : "Open Team Builder"} →</Link>
-      <h2>{article.promptTitle}</h2>
-      <CopyPrompt prompt={article.prompt} vi={vi} />
-      <h2>{article.review}</h2>
-      <p>{article.analysis}</p>
-      <h2>{vi ? "Câu hỏi thường gặp" : "Frequently asked questions"}</h2>
-      {article.faq.map(([question, answer]) => (
-        <section key={question}>
-          <h3 className="mb-1 text-lg text-white">{question}</h3>
-          <p>{answer}</p>
-        </section>
-      ))}
-      <Link href="/patch-notes">{vi ? "Kiểm tra bản cập nhật" : "Check patch notes"} →</Link>
-    </article>
+      <CompCoach game={game} model={model} vi={vi} />
+      <article id="guide" className="mx-auto mt-10 max-w-3xl scroll-mt-16 space-y-5 border-t border-white/10 py-8 leading-7 text-slate-300 [&_a]:font-bold [&_a]:text-indigo-300 hover:[&_a]:underline [&_h2]:mt-9 [&_h2]:text-2xl [&_h2]:leading-tight [&_h2]:text-white">
+        <Link href="/">← Tier List</Link>
+        <h2>{article.title}</h2>
+        <p className="text-lg text-indigo-200">{article.summary}</p>
+        <p>{article.intro}</p>
+        <h2>{article.question}</h2>
+        <p>{article.scenario}</p>
+        <ol className="list-decimal space-y-3 pl-6 marker:font-bold marker:text-indigo-300">
+          {article.steps.map(step => <li key={step}>{step}</li>)}
+        </ol>
+        <div className="flex flex-wrap gap-5">
+          <Link href="/tierlist-items/ornns">{vi ? "Xếp hạng tạo tác" : "Artifact tier list"} →</Link>
+          {example && <Link href={`/tierlist/${example.slug}`}>{vi ? example.title : example.metaTitle} →</Link>}
+        </div>
+        <h2>{article.positioning}</h2>
+        <p>{article.board}</p>
+        <Link href="/builder">{vi ? "Thử xếp đội hình" : "Open Team Builder"} →</Link>
+        <h2>{article.promptTitle}</h2>
+        <CopyPrompt prompt={article.prompt} vi={vi} />
+        <h2>{article.review}</h2>
+        <p>{article.analysis}</p>
+        <h2>{vi ? "Câu hỏi thường gặp" : "Frequently asked questions"}</h2>
+        {article.faq.map(([question, answer]) => (
+          <section key={question}>
+            <h3 className="mb-1 text-lg text-white">{question}</h3>
+            <p>{answer}</p>
+          </section>
+        ))}
+        <Link href="/patch-notes">{vi ? "Kiểm tra bản cập nhật" : "Check patch notes"} →</Link>
+      </article>
+    </>
   );
 }

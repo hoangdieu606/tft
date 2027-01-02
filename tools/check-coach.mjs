@@ -1,0 +1,82 @@
+// Node 24: node tools/check-coach.mjs
+import assert from "node:assert/strict";
+import { createRequire } from "node:module";
+import { buildGame, analyzeBoard } from "../lib/boardAnalysis.ts";
+import { buildModel, recommend } from "../lib/compRecommender.ts";
+
+const require = createRequire(import.meta.url);
+const patch = locale => Object.fromEntries(["champions", "augments", "items", "traits"]
+  .map(key => [key, require(`../data/${locale}/${key}.json`).data]));
+
+const en = patch("en");
+const vi = patch("vi");
+for (const locale of ["vi", "en"]) {
+  const local = locale === "vi" ? vi : en;
+  const other = locale === "vi" ? en : vi;
+  const { guides } = require(`../data/${locale}/guides.json`);
+  const game = buildGame(local, en);
+  const build = rows => buildModel(rows, local, other, locale === "vi", game);
+  const model = build(guides);
+  assert.ok(model.profiles.length);
+  assert.deepEqual(recommend(model, []).results, []);
+
+  // All supported single selections must return a real, grounded explanation.
+  let checked = 0;
+  for (const { id, weight } of Object.values(model.choices)) {
+    const { results, unknown } = recommend(model, [id]);
+    if (!weight) {
+      assert.deepEqual(unknown, [id]);
+      assert.equal(results.length, 0);
+      continue;
+    }
+    checked++;
+    assert.ok(results.length && results.length <= 3);
+    for (const row of results) {
+      assert.ok(row.score > 0 && row.score < 100);
+      const { holder, target, role } = row.profile.signals[id];
+      if (holder) assert.ok(model.choices[holder]);
+      if (target) assert.ok(role === "trait" ? game.traits[target] : model.choices[target]);
+    }
+  }
+
+  const [seed] = guides.filter(g => g.isPublic !== false);
+  const carry = seed.mainChampion.apiName;
+  const alternatives = ["C", "S"].map(tier => ({ ...seed, tier, slug: "equal-" + tier }));
+  const tie = recommend(build(alternatives), [carry]).results;
+  assert.equal(tie[0].score, tie[1].score);
+  assert.equal(tie[0].profile.tier, "S");
+  assert.deepEqual(recommend(model, [carry]), recommend(model, [carry, carry]));
+
+  // Swapping the source order and all ratings must not change any fit score.
+  const rerated = build([...guides].reverse().map(g => ({ ...g, tier: g.tier === "S" ? "C" : "S" })));
+  for (const p of model.profiles) {
+    const inputs = [p.carry, ...Object.keys(p.signals).slice(0, 5)];
+    const score = (m) => recommend({ ...m, profiles: m.profiles.filter(x => x.slug === p.slug) }, inputs).results[0].score;
+    assert.equal(score(model), score(rerated), p.slug);
+  }
+  console.log(locale, checked, "supported choices,", model.profiles.length, "tier-independent profiles");
+
+  // This scenario is specific to Set 19. General checks above run every set.
+  if (seed.set === 19 && model.profiles.some(p => p.slug === "renegade-qiyana-reroll")) {
+    const picks = ["DA_Qiyana19", "DA_Renegade19_HighRolling", "DA_Artifact_GoldCollector", "DA_HandOfJustice"];
+    const first = recommend(model, picks).results[0];
+    assert.equal(first.profile.slug, "renegade-qiyana-reroll");
+    assert.equal(first.matched.length, 4);
+    assert.ok(first.score > recommend(model, [picks[0]]).results[0].score);
+    assert.equal(first.profile.signals[picks[2]].holder, picks[0]);
+    const current = analyzeBoard(game, picks);
+    const grave = current.additions.find(x => x.id === "DA_Graves19");
+    assert.ok(grave.thresholds.some(t => t.id === "DA_Renegade19" && t.count === 1 && t.next === 2));
+    assert.deepEqual(current.existing[0].critItems, picks.slice(2));
+    const added = analyzeBoard(game, [...picks, grave.id, grave.id]);
+    assert.equal(added.traits.find(t => t.id === "DA_Renegade19").active, 2);
+    assert.ok(!added.additions.some(x => x.id === grave.id));
+    const emblem = analyzeBoard(game, ["DA_Qiyana19", "DA_Jazz19_Emblem"]);
+    assert.equal(emblem.emblems[0].holder, "DA_Qiyana19");
+    const parts = local.items.find(x => x.apiName === picks[3]).composition;
+    assert.ok(analyzeBoard(game, parts).craftable.includes(picks[3]));
+    const hero = analyzeBoard(game, ["DA_Kennen19_HeroAugment"]);
+    assert.equal(hero.additions[0].id, "DA_Kennen19");
+    console.log(locale, first.profile.title, first.score, "board changes, items, augments OK");
+  }
+}
