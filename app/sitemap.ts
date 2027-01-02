@@ -1,14 +1,19 @@
 import type { MetadataRoute } from "next";
 import { routing } from "@/i18n/routing";
-import { getGuides, getPatchNotes } from "@/lib/getData";
-import { alternates, augmentTiers, costs, itemTypes, traitTypes, styles } from "@/lib/seo";
+import snapshot from "@/data/ai-tier-list.json";
+import { readRanking } from "@/lib/aiTierList";
+import { getChampions, getGuides, getPatchNotes } from "@/lib/getData";
+import { articleAlternates, articleRoutes } from "@/lib/aiArticles";
+import { site, alternates, augmentTiers, costs, itemTypes, traitTypes, styles } from "@/lib/seo";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const entries: MetadataRoute.Sitemap = [];
   for (const locale of routing.locales) {
     const { guides } = await getGuides(locale);
     const patches = await getPatchNotes(locale);
-    const paths = new Set<string>(["", "/builder", "/leaderboard", "/patch-notes"]);
+    const paths = new Set<string>(["", "/ai-tft", "/builder", "/leaderboard", "/patch-notes"]);
+    const { set, version } = await getChampions(locale);
+    if (readRanking(snapshot, String(set), version)) paths.add("/ai-tier-list");
     for (const cost of costs) paths.add(`/champions/cost/${cost}`);
     for (const type of traitTypes) paths.add(`/traits/${type}`);
     for (const type of itemTypes) {
@@ -29,6 +34,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       const { canonical, languages } = alternates(locale, path);
       entries.push({ url: canonical, alternates: { languages } });
     }
+  }
+  for (const article of articleRoutes) {
+    const { canonical, languages } = articleAlternates(article, site);
+    entries.push({ url: canonical, alternates: languages ? { languages } : undefined });
   }
   return entries;
 }

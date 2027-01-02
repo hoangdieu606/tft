@@ -1,3 +1,4 @@
+import { MatchingComp } from "./CompSearch";
 import Image from "next/image";
 import TierItem from "@/components/comps/TierItem";
 import { Champion, Item, Augment, Guide } from "@/lib/types";
@@ -19,6 +20,24 @@ export default function TierSection({
   augmentsMap,
   page,
 }: TierSectionProps) {
+  return (
+    <TierFrame tier={tier}>
+      {guides.map(guide => (
+        <MatchingComp key={guide.slug} slug={guide.slug}>
+          <TierItem
+            guide={guide}
+            championsMap={championsMap}
+            itemsMap={itemsMap}
+            augmentsMap={augmentsMap}
+            page={page}
+          />
+        </MatchingComp>
+      ))}
+    </TierFrame>
+  );
+}
+
+export function TierFrame({ tier, children }: { tier: string; children: React.ReactNode }) {
   return (
     <div className={`tier-${tier} flex flex-col gap-2.5 mt-5`}>
       <div className="flex flex-col items-center gap-3 lg:flex-row">
@@ -49,16 +68,7 @@ export default function TierSection({
         </div>
         <div className="flex-1 bg-[#0f1510] relative shadow-[15px_12px_20px_#061b1266] w-full min-h-[132px] rounded-3xl before:content-[''] before:absolute before:-top-[1.5px] before:-left-[1.5px] before:-right-[1.5px] before:bottom-[2px] before:-z-[5] before:pointer-events-none before:[border-radius:inherit] before:bg-[linear-gradient(to_bottom,var(--tier-bg),transparent)]">
           <div className="p-4 gap-2.5 justify-items-center grid grid-cols-[repeat(auto-fill,minmax(90px,1fr))]">
-            {guides.map((guide, id) => (
-              <TierItem
-                key={id}
-                guide={guide}
-                championsMap={championsMap}
-                itemsMap={itemsMap}
-                augmentsMap={augmentsMap}
-                page={page}
-              />
-            ))}
+            {children}
           </div>
         </div>
       </div>

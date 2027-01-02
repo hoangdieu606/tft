@@ -34,11 +34,12 @@ export async function generateMetadata({ params }: PageProps) {
 
   const set = data.set;
   const patch = data.version;
+  const type = t(`type.${cost}`);
 
   return {
     alternates: alternates(locale, `/champions/cost/${cost}`),
-    title: t("title", { type: cost, set, patch: `Patch ${patch}` }),
-    description: t("description", { type: cost, set, patch }),
+    title: t("title", { type, set, patch: `Patch ${patch}` }),
+    description: t("description", { type, set, patch }),
   };
 }
 

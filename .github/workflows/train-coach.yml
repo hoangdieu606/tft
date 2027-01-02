@@ -1,0 +1,78 @@
+name: Train TFT Coach
+
+on:
+  schedule:
+    - cron: "37 3,9,15 * * *"
+    - cron: "37 21 * * *"
+  workflow_dispatch:
+  # Exercise the full pipeline on the test branch before merging to main.
+  push:
+    branches: [seo-search-console]
+    paths:
+      - ".github/workflows/train-coach.yml"
+      - "tools/coach_ml/**.py"
+
+concurrency:
+  group: coach-training-${{ github.ref }}
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  train:
+    if: github.ref_type == 'branch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: tools/coach_ml/requirements.txt
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+      - name: Install CPU trainer and run offline tests
+        run: |
+          python -m pip install -r tools/coach_ml/requirements.txt
+          python -m unittest discover -s tools/coach_ml -v
+      - name: Restore recent anonymized boards
+        uses: actions/cache/restore@v5
+        with:
+          path: .coach/history
+          key: tft-history-v1-${{ github.ref_name }}-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: tft-history-v1-${{ github.ref_name }}-
+      - name: Collect every six hours and train daily or on demand
+        env:
+          COLLECT_ONLY: ${{ github.event_name == 'schedule' && github.event.schedule != '37 21 * * *' }}
+        run: |
+          if [ "$COLLECT_ONLY" = true ]; then
+            python -u tools/coach_ml/train.py --collect-only
+          else
+            python -u tools/coach_ml/train.py
+          fi
+      - name: Save rolling history for the next run
+        uses: actions/cache/save@v5
+        with:
+          path: .coach/history
+          key: tft-history-v1-${{ github.ref_name }}-${{ github.run_id }}-${{ github.run_attempt }}
+      - name: Verify bilingual recommendations
+        run: node tools/check-coach.mjs
+      - name: Publish validated board signals on this branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if git diff --quiet -- data/coach-catboost.json data/ai-tier-list.json; then
+            echo "No new validated export."
+            exit 0
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- data/coach-catboost.json data/ai-tier-list.json
+          git commit -m "[CF-Pages-Skip] Refresh CatBoost coach and AI tier list"
+          gh auth setup-git
+          git push origin "HEAD:refs/heads/$GITHUB_REF_NAME"

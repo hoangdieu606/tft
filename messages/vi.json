@@ -41,14 +41,14 @@
     "error": "Có lỗi xảy ra"
   },
   "champions": {
-    "title": "Tướng {type} Vàng trong ĐTCL Mùa {set} - {patch}",
-    "description": "Danh sách tướng {type} Vàng trong Đấu Trường Chân Lý Mùa {set} - Patch {patch} với thông tin chi tiết về chỉ số, kỹ năng, tộc hệ mới nhất!.",
+    "title": "Tướng {type} trong ĐTCL Mùa {set} - {patch}",
+    "description": "Danh sách tướng {type} trong Đấu Trường Chân Lý Mùa {set} - Patch {patch} với thông tin chi tiết về chỉ số, kỹ năng, tộc hệ mới nhất.",
     "type": {
-      "1": "1 🪙",
-      "2": "2 🪙",
-      "3": "3 🪙",
-      "4": "4 🪙",
-      "5": "5 🪙",
+      "1": "1 vàng",
+      "2": "2 vàng",
+      "3": "3 vàng",
+      "4": "4 vàng",
+      "5": "5 vàng",
       "other": "Khác"
     }
   },
@@ -81,13 +81,15 @@
     }
   },
   "tierlist": {
-    "title": "TOP Đội Hình {type} ĐTCL Mùa {set} - {patch}",
-    "description": "TOP đội hình {type} mạnh nhất ĐTCL - TFT tier S, được tuyển chọn kỹ lưỡng bởi nhà vô địch thế giới 2 lần Dishsoap và HLV Thách Đấu Frodan.",
+    "title": "Đội hình {type} ĐTCL mùa {set} – {patch} | TFT Guide",
+    "heading": "Top đội hình {type} ĐTCL mùa {set}",
+    "intro": "Tuyển thủ Dishsoap và HLV Frodan xếp hạng {count} đội hình dựa trên trải nghiệm thi đấu. Chọn một bài để xem cách ghép đồ, chọn lõi và xếp tướng.",
+    "description": "Xem đội hình {type} ĐTCL mùa {set} bản {patch}. Tìm đội hình theo tướng, tộc hệ, lõi nâng cấp và tạo tác, từ đầu trận đến khi hoàn thiện.",
     "type": {
-      "all": "",
-      "1-Cost-Reroll": "1🪙",
-      "2-Cost-Reroll": "2🪙",
-      "3-Cost-Reroll": "3🪙",
+      "all": "meta",
+      "1-Cost-Reroll": "Reroll 1 vàng",
+      "2-Cost-Reroll": "Reroll 2 vàng",
+      "3-Cost-Reroll": "Reroll 3 vàng",
       "4-Cost-Fast-8": "Fast 8",
       "Fast-9": "Fast 9",
       "Lose-Streak": "Chuỗi Thua"

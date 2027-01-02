@@ -1,11 +1,11 @@
 "use client";
 
-import clsx from "clsx";
 import { useParams } from "next/navigation";
+import { articleFor, translationOf } from "@/lib/aiArticles";
 import { Locale } from "next-intl";
 import { ChangeEvent, ReactNode, useTransition } from "react";
 import { usePathname, useRouter } from "@/i18n/navigation";
-import { GlobeAltIcon } from "@heroicons/react/24/outline";
+import { ChevronDownIcon, GlobeAltIcon } from "@heroicons/react/24/outline";
 
 type Props = {
   children: ReactNode;
@@ -24,6 +24,12 @@ export default function LocaleSwitcherSelect({
   function onSelectChange(event: ChangeEvent<HTMLSelectElement>) {
     const nextLocale = event.target.value as Locale;
     startTransition(() => {
+      const article = typeof params.article === "string" && articleFor(defaultValue, params.article);
+      if (article) {
+        const translation = translationOf(article);
+        router.replace(translation ? `/${translation.slug}` : "/ai-tft#reading", { locale: nextLocale });
+        return;
+      }
       router.replace(
         // @ts-expect-error -- TypeScript will validate that only known `params`
         // are used in combination with a given `pathname`. Since the two will
@@ -35,15 +41,14 @@ export default function LocaleSwitcherSelect({
   }
 
   return (
-    <label
-      className={clsx(
-        "flex flex-col w-full h-[50px] justify-center items-center gap-1 text-xs sm:text-sm md:text-lg md:flex-row md:gap-2 text-white relative",
-        isPending && "transition-opacity [&:disabled]:opacity-30"
-      )}
-    >
-      <GlobeAltIcon className="size-5 md:size-6 absolute top-1 left-1/2 transform -translate-x-1/2 md:top-1/2 md:left-2 lg:left-6 md:translate-x-0 md:-translate-y-1/2 pointer-events-none" />
+    <label className="relative flex h-8 items-center gap-2 rounded-xl border border-white/10 bg-white/[.04] px-2 max-[360px]:px-1 text-xs font-bold text-slate-200 focus-within:ring-2 focus-within:ring-indigo-400 sm:px-3">
+      <GlobeAltIcon className="size-4 text-indigo-400 max-[380px]:hidden" />
+      <span className="md:hidden">{defaultValue.toUpperCase()}</span>
+      <span className="hidden md:block">{defaultValue === "vi" ? "Tiếng Việt" : "English"}</span>
+      <ChevronDownIcon className="hidden size-3 md:block" />
       <select
-        className="flex text-center items-end md:items-center bg-transparent w-full h-full py-1 md:px-2 text-white rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 cursor-pointer"
+        aria-label={defaultValue === "vi" ? "Ngôn ngữ" : "Language"}
+        className="absolute inset-0 h-full w-full cursor-pointer opacity-0"
         defaultValue={defaultValue}
         disabled={isPending}
         onChange={onSelectChange}

@@ -1,73 +1,32 @@
 "use client";
 
-// Link, redirect, usePathname, useRouter, getPathname from "@/i18n/navigation"
+import { BookOpenIcon, FireIcon, SquaresPlusIcon, SparklesIcon } from "@heroicons/react/24/outline";
+import { useLocale, useTranslations } from "next-intl";
 import { Link, usePathname } from "@/i18n/navigation";
-import { useState } from "react";
-import {
-  HomeIcon,
-  BookOpenIcon,
-  FireIcon,
-  WrenchScrewdriverIcon,
-} from "@heroicons/react/24/solid";
 import clsx from "clsx";
 
-interface NavLinkProps {
-  href: string;
-  text: string;
-  icon?: string;
-  iconSize?: string;
-  className?: string;
-  onClick?: () => void;
-  setNumber?: number;
-}
-
-const iconMap = {
-  home: HomeIcon,
-  book: BookOpenIcon,
-  fire: FireIcon,
-  wrench: WrenchScrewdriverIcon,
-};
-
-const getPrefix = (href: string) => {
-  const segments = href.split("/").filter(Boolean);
-  return `/${segments[0]}${segments.length === 1 ? "" : "/"}`;
-};
-
-export const NavLink = ({
-  href,
-  text,
-  icon,
-  iconSize = "h-5 w-5",
-  className = "",
-  onClick,
-}: NavLinkProps) => {
-  const [active, setActive] = useState(false);
-  const pathname = usePathname();
-  const prefix = getPrefix(href);
-  // Active nếu pathname bắt đầu bằng prefix
-  const isActive =
-    href === "/"
-      ? icon !== "home" && (pathname === "/" || pathname.startsWith("/tierlist/"))
-      : pathname.startsWith(prefix);
-  const Icon = icon ? iconMap[icon as keyof typeof iconMap] : null;
-
+export function MainLinks({ set }: { set: number }) {
+  const path = usePathname();
+  const t = useTranslations("Nav");
+  const vi = useLocale() === "vi";
+  const links = [
+    { href: "/", label: "Tier List", Icon: FireIcon, active: path === "/" || path === "/ai-tier-list" || path.startsWith("/tierlist") },
+    { href: "/champions/cost/1", label: t("set", { set }), Icon: BookOpenIcon, active: /^\/(champions|items|traits|augments)\//.test(path) },
+    { href: "/builder", label: t("subMenu.builder"), Icon: SquaresPlusIcon, active: path === "/builder" },
+    { href: "/ai-tft", label: vi ? "AI xếp bài" : "AI Coach", Icon: SparklesIcon, active: path === "/ai-tft" },
+  ];
   return (
-    <Link
-      href={href}
-      prefetch={href === "/" ? (active ? null : false) : undefined}
-      onMouseEnter={() => setActive(true)}
-      className={clsx(
-        "flex flex-col w-full h-[50px] justify-center items-center gap-1 text-xs sm:text-sm md:text-lg md:flex-row md:gap-2 text-white",
-        {
-          "bg-white/10 drop-shadow-[0_0_10px_#ffffff]": isActive,
-        },
-        className
-      )}
-      aria-current={isActive ? "page" : undefined}
-      onClick={onClick}
-    >
-      {Icon && <Icon className={iconSize} />}
-      <span>{text}</span>
-    </Link>
+    <nav aria-label={vi ? "Điều hướng chính" : "Main navigation"}
+      className="flex rounded-full border border-white/10 bg-white/[.035] p-1">
+      {links.map(({ href, label, Icon, active }) => (
+        <Link key={href} href={href} aria-current={active ? "page" : undefined}
+          className={clsx("flex items-center gap-1.5 rounded-full px-2 max-[360px]:px-1 py-1.5 text-xs font-bold whitespace-nowrap sm:px-2 sm:text-sm lg:px-3",
+            href === "/builder" && "hidden md:flex",
+            active ? "bg-indigo-400/15 text-indigo-200 ring-1 ring-indigo-400/50" : "text-slate-300 hover:bg-white/5 hover:text-white")}>
+          <Icon className={clsx("hidden size-4 sm:block", active && "text-indigo-400")} />
+          {label}
+        </Link>
+      ))}
+    </nav>
   );
-};
+}

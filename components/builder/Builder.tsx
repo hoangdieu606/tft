@@ -131,7 +131,7 @@ export default function Builder({
     stars?: number;
   } | null>(null);
   const [activeItem, setActiveItem] = useState<string | null>(null);
-  const [filterCost, setFilterCost] = useState("1 🪙");
+  const [filterCost, setFilterCost] = useState("1");
   const [filterTypeItem, setFilterTypeItem] = useState("craftables");
   const [filterTierAugment, setFilterTierAugment] = useState("silver");
 

@@ -1,82 +1,59 @@
 "use client";
 
-import { useState } from "react";
-import { Bars3Icon } from "@heroicons/react/24/solid";
-import { NavLink } from "./NavLink";
-import { useTranslations } from "next-intl";
+import { useEffect, useRef, useState } from "react";
+import { Bars3Icon, XMarkIcon } from "@heroicons/react/24/outline";
+import { useLocale, useTranslations } from "next-intl";
+import { Link } from "@/i18n/navigation";
 
-const submenuLinks = [
-  {
-    group: "Tierlist",
-    items: [
-      { href: "/", text: "tierComp" },
-      { href: "/tierlist-augments/silver", text: "tierAugments" },
-      { href: "/tierlist-items/craftables", text: "tierItems" },
-    ],
-  },
-  {
-    group: "Champions",
-    items: [
-      { href: "/champions/cost/1", text: "champions" },
-      { href: "/traits/origin", text: "traits" },
-      { href: "/items/craftables", text: "items" },
-      { href: "/augments/silver", text: "augments" },
-    ],
-  },
-  {
-    group: "Khác",
-    items: [
-      { href: "/builder", icon: "wrench", text: "builder" },
-      { href: "/leaderboard", text: "leaderboard" },
-      { href: "/patch-notes", text: "patchNotes" },
-    ],
-  },
-];
+const links = [
+  ["/tierlist-items/craftables", "tierItems"],
+  ["/tierlist-augments/silver", "tierAugments"],
+  ["/champions/cost/1", "champions"],
+  ["/traits/origin", "traits"],
+  ["/items/craftables", "items"],
+  ["/augments/silver", "augments"],
+  ["/builder", "builder"],
+  ["/leaderboard", "leaderboard"],
+  ["/patch-notes", "patchNotes"],
+] as const;
 
-const Submenu = () => {
+export default function Submenu() {
   const t = useTranslations("Nav.subMenu");
-  const [isMenuOpen, setIsMenuOpen] = useState(false);
-
-  const toggleMenu = () => {
-    setIsMenuOpen(!isMenuOpen);
-  };
-
-  const handleSubmenuClick = () => {
-    setIsMenuOpen(false);
-  };
-
+  const vi = useLocale() === "vi";
+  const [open, setOpen] = useState(false);
+  const menu = useRef<HTMLDivElement>(null);
+  const trigger = useRef<HTMLButtonElement>(null);
+  useEffect(() => {
+    if (!open) return;
+    const outside = (event: PointerEvent) => {
+      if (!menu.current?.contains(event.target as Node)) setOpen(false);
+    };
+    document.addEventListener("pointerdown", outside);
+    return () => document.removeEventListener("pointerdown", outside);
+  }, [open]);
+  const Icon = open ? XMarkIcon : Bars3Icon;
   return (
-    <>
-      <button
-        className="flex flex-col w-full h-[50px] gap-1 justify-center items-center text-white text-xs sm:text-sm md:text-lg md:flex-row md:gap-2 cursor-pointer hover:text-blue-300"
-        onClick={toggleMenu}
-        aria-expanded={isMenuOpen}
-        aria-controls="submenu"
-      >
-        <Bars3Icon className="h-5 w-5" />
-        <span>Menu</span>
+    <div ref={menu} className="relative" onKeyDown={event => {
+      if (event.key === "Escape") {
+        setOpen(false);
+        trigger.current?.focus();
+      }
+    }} onBlur={event => {
+      if (!event.currentTarget.contains(event.relatedTarget)) setOpen(false);
+    }}>
+      <button ref={trigger} aria-label="Menu" aria-expanded={open} aria-controls="submenu"
+        onClick={() => setOpen(!open)} className="grid size-8 place-items-center rounded-xl border border-white/10 bg-white/5 hover:bg-white/10">
+        <Icon className="size-4" />
       </button>
-      <div
-        className={`absolute w-full left-0 top-[50px] bg-gradient-to-r from-blue-500 to-purple-500 transition-all duration-500 ease-in-out ${
-          isMenuOpen
-            ? "max-h-[1000px] opacity-100"
-            : "max-h-0 opacity-0 overflow-hidden"
-        }`}
-        id="submenu"
-        onClick={handleSubmenuClick}
-      >
-        <div className="grid grid-cols-2 md:grid-cols-3 gap-4 py-2 px-3">
-          {submenuLinks.map((group) => (
-            <div key={group.group} className="space-y-2">
-              {group.items.map((item, index) => (
-                <NavLink key={index} href={item.href} text={t(item.text)} />
-              ))}
-            </div>
-          ))}
-        </div>
-      </div>
-    </>
+      <nav hidden={!open} id="submenu" aria-label={vi ? "Công cụ và dữ liệu" : "Tools and data"}
+        className="absolute top-11 right-0 max-h-[75vh] w-56 overflow-auto rounded-2xl border border-white/10 bg-[#141926] p-2 shadow-2xl">
+        {links.map(([href, key]) => (
+          <Link key={href} href={href} onClick={() => setOpen(false)}
+            className="block rounded-lg px-4 py-2 text-sm font-semibold text-slate-200 hover:bg-indigo-400/15 hover:text-indigo-200">
+            {t(key)}
+          </Link>
+        ))}
+      </nav>
+    </div>
   );
-};
-
-export default Submenu;
+}
