@@ -12,7 +12,7 @@ import { alternates } from "@/lib/seo";
 import type { Trait } from "@/lib/types";
 import snapshot from "@/data/ai-tier-list.json";
 
-export const dynamicParams = false;
+export const runtime = "edge";
 type Props = { params: Promise<{ locale: string }> };
 
 export async function generateMetadata({ params }: Props) {

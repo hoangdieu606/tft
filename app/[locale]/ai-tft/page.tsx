@@ -9,6 +9,8 @@ import { buildModel, readCatBoost } from "@/lib/compRecommender";
 import CompCoach from "./CompCoach";
 import CopyPrompt from "./CopyPrompt";
 
+export const runtime = "edge";
+
 type Props = { params: Promise<{ locale: string }> };
 
 const articles = {
