@@ -1,3 +1,4 @@
+import { alternates } from "@/lib/seo";
 import keyBy from "lodash/keyBy";
 import Builder from "@/components/builder/Builder";
 import { metadata } from "../layout";
@@ -24,6 +25,7 @@ export async function generateMetadata({ params }: PageProps) {
   const patch = data.version;
 
   return {
+    alternates: alternates(locale, `/builder`),
     title: t("title", { set, patch: `Patch ${patch}` }),
     description: t("description", { set, patch }),
   };
@@ -72,6 +74,7 @@ export default async function BuilderPage({ params }: PageProps) {
         itemsMap={itemsMap}
         traitsMap={traitsMap}
         setNumber={setNumber}
+        patch={dataChampions.version}
       />
     </Suspense>
   );

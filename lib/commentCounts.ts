@@ -3,6 +3,7 @@ import { unstable_cache } from "next/cache";
 
 export const getCommentCounts = unstable_cache(
   async (): Promise<Record<string, number>> => {
+    if (!process.env.NEXT_PUBLIC_SUPABASE_URL || !process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY) return {};
     const supabase = createClient(
       process.env.NEXT_PUBLIC_SUPABASE_URL!,
       process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!

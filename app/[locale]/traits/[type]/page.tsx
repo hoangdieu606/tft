@@ -1,3 +1,4 @@
+import { alternates, traitTypes } from "@/lib/seo";
 import Title from "@/components/Title";
 import { metadata } from "../../layout";
 import keyBy from "lodash/keyBy";
@@ -7,7 +8,7 @@ import MenuSet from "@/components/MenuSet";
 import TraitsNav from "@/components/traits/TraitsNav";
 import { getTranslations } from "next-intl/server";
 
-const ALLOWED = ["origin", "class"] as const;
+const ALLOWED = traitTypes;
 
 interface PageProps {
   params: Promise<{ locale: string; type: string }>;
@@ -35,6 +36,7 @@ export async function generateMetadata({ params }: PageProps) {
   const typeTrans = t(`type.${type}`);
 
   return {
+    alternates: alternates(locale, `/traits/${type}`),
     title: t("title", { type: typeTrans, set, patch: `Patch ${patch}` }),
     description: t("description", { type: typeTrans, set, patch }),
   };

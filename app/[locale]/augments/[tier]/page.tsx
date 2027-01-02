@@ -1,3 +1,4 @@
+import { alternates, augmentTiers } from "@/lib/seo";
 import Title from "@/components/Title";
 import { metadata } from "../../layout";
 import { getAugments } from "@/lib/getData";
@@ -6,7 +7,7 @@ import MenuSet from "@/components/MenuSet";
 import AugsNav from "@/components/augments/AugsNav";
 import { getTranslations } from "next-intl/server";
 
-const ALLOWED = ["silver", "gold", "prism"] as const;
+const ALLOWED = augmentTiers;
 export const dynamicParams = false; 
 
 interface PageProps {
@@ -33,8 +34,9 @@ export async function generateMetadata({ params }: PageProps) {
   const typeTrans = t(`type.${tier}`);
 
   return {
+    alternates: alternates(locale, `/augments/${tier}`),
     title: t("title", { type: typeTrans, set, patch: `Patch ${patch}` }),
-    description: t("description", { type: typeTrans }),
+    description: t("description", { type: typeTrans, set, patch }),
   };
 }
 

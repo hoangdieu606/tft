@@ -1,7 +1,7 @@
 {
   "HomePage": {
-    "title": "Teamfight Tactics - TFT Guide",
-    "description": "A collection of team compositions built by world champions like Dishoap, Title, and more, along with many tips to help you achieve a high rank in Teamfight Tactics.",
+    "title": "TFT Guide – TFT Builds, Meta Comps & Item Tier Lists",
+    "description": "Find TFT builds by playstyle, compare items and augments, and try your own lineup in the team builder.",
     "card1": {
       "title": "Comps Tier List",
       "description": "The strongest meta compositions built by world champions."
@@ -11,8 +11,8 @@
       "description": "View details on champions, traits, augments, and items in the latest TFT patch."
     },
     "card3": {
-      "title": "And much more...",
-      "description": "Many more exciting features are coming soon."
+      "title": "TFT Team Builder",
+      "description": "Position champions, equip items and copy your team code."
     }
   },
   "Footer": {
@@ -53,7 +53,7 @@
   },
   "items": {
     "title": "{type} Items in TFT Set {set} - {patch}",
-    "description": "List of {type} items in Teamfight Tactics ranked S-tier by world champions. Continuously updated with the latest Meta!",
+    "description": "Look up {type} item stats and effects for TFT Set {set}, patch {patch}.",
     "type": {
       "craftables": "Craftable",
       "radiants": "Radiant",
@@ -80,13 +80,13 @@
     }
   },
   "tierlist": {
-    "title": "TOP {type} Comps in TFT Set {set} - {patch}",
-    "description": "TOP strongest {type} S-tier comps in TFT, carefully selected by 2-time world champion Dishsoap and Challenger coach Frodan.",
+    "title": "TFT {type} Comps & Builds – Set {set}, {patch}",
+    "description": "Compare {type} comps for patch {patch}. Choose a TFT build and check core items, augments and positioning.",
     "type": {
-      "all": "",
-      "1-Cost-Reroll": "1🪙",
-      "2-Cost-Reroll": "2🪙",
-      "3-Cost-Reroll": "3🪙",
+      "all": "Meta",
+      "1-Cost-Reroll": "1-Cost Reroll",
+      "2-Cost-Reroll": "2-Cost Reroll",
+      "3-Cost-Reroll": "3-Cost Reroll",
       "4-Cost-Fast-8": "Fast 8",
       "Fast-9": "Fast 9",
       "Lose-Streak": "Lose Streak"
@@ -109,7 +109,7 @@
     }
   },
   "tierlist-augments": {
-    "title": "TOP {type} Augments in TFT Set {set} - {patch}",
+    "title": "TFT {type} Augment Tier List – Set {set}, {patch}",
     "description": "TOP strongest {type} Augments in TFT, ranked S-tier by world champions: Dishsoap, Frodan, and many other TOP Challenger players.",
     "type": {
       "silver": "Silver",
@@ -118,13 +118,13 @@
     }
   },
   "tierlist-items": {
-    "title": "TOP {type} Items in TFT Set {set} - {patch}",
-    "description": "TOP strongest {type} Items in TFT, ranked S-tier by world champions: Dishsoap (2-time) and Frodan, along with many other TOP Challenger players.",
+    "title": "TFT {type} Item Tier List – Set {set}, {patch}",
+    "description": "Compare the best {type} items for TFT Set {set}, patch {patch}. Browse rankings by tier and check item stats and effects.",
     "type": {
       "craftables": "Craftable",
       "radiants": "Radiant",
-      "ornns": "Ornn",
-      "emblems": "Emblems",
+      "ornns": "Artifact",
+      "emblems": "Emblem",
       "other": "Other"
     }
   },
@@ -161,8 +161,8 @@
     }
   },
   "patchNotes": {
-    "title": "List of TFT patch updates across all sets",
-    "description": "The latest TFT patches from each set.",
+    "title": "TFT Patch Notes – Latest Updates & Balance Changes",
+    "description": "Browse Teamfight Tactics patch notes for the current set, including champion buffs, nerfs and item changes.",
     "set": "Set",
     "newPatch": "Latest Patch",
     "updateDate": "Update date",

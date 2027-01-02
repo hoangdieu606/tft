@@ -168,6 +168,14 @@ function Composer({
 
 /* ---------- Component chính ---------- */
 export default function Comments({ pageKey }: { pageKey: string }) {
+  if (!supabase) return null;
+  return <CommentThread pageKey={pageKey} supabase={supabase} />;
+}
+
+function CommentThread({ pageKey, supabase }: {
+  pageKey: string;
+  supabase: NonNullable<typeof import("@/lib/supabase").supabase>;
+}) {
   const [user, setUser] = useState<User | null>(null);
   const [rows, setRows] = useState<Row[]>([]);
   const [replyTo, setReplyTo] = useState<string | null>(null);
@@ -220,7 +228,7 @@ export default function Comments({ pageKey }: { pageKey: string }) {
         ),
       })) as Row[],
     );
-  }, [pageKey]);
+  }, [pageKey, supabase]);
 
   useEffect(() => {
     supabase.auth.getUser().then(({ data }) => setUser(data.user));
@@ -229,7 +237,7 @@ export default function Comments({ pageKey }: { pageKey: string }) {
     );
     load();
     return () => sub.subscription.unsubscribe();
-  }, [load]);
+  }, [load, supabase]);
 
   // Chạm ra ngoài thì đóng bảng chọn cảm xúc
   useEffect(() => {

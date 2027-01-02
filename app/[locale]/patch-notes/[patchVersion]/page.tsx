@@ -1,3 +1,4 @@
+import { alternates } from "@/lib/seo";
 import { notFound } from "next/navigation";
 import { Link } from "@/i18n/navigation";
 import { getPatchNotes, getPatchNotesContent } from "@/lib/getData";
@@ -27,7 +28,7 @@ export async function generateStaticParams({ params }: PageProps) {
       console.error("Failed to fetch guides data for generateStaticParams");
       return [];
     }
-    return patchNotes.slice(0, 5).map((patch: PatchNoteMeta) => ({
+    return patchNotes.map((patch: PatchNoteMeta) => ({
       patchVersion: patch.patchVersion,
     }));
   } catch (error) {
@@ -51,7 +52,7 @@ export async function generateMetadata({ params }: PageProps) {
   const patchContent = await getPatchNotesContent(locale, patchVersion);
   if (!patchContent) return {};
 
-  const t = await getTranslations("patchNotes");
+  const t = await getTranslations({ locale, namespace: "patchNotes" });
 
   const isLatest =
     sortedPatchNotes.length > 0 &&
@@ -73,6 +74,7 @@ export async function generateMetadata({ params }: PageProps) {
     description = description.trim();
   }
   return {
+    alternates: alternates(locale, `/patch-notes/${patchVersion}`),
     title,
     description,
   };

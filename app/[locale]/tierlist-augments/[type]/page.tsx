@@ -1,3 +1,4 @@
+import { alternates, augmentTiers } from "@/lib/seo";
 import Title from "@/components/Title";
 import { metadata } from "../../layout";
 import TierAugmentsSection from "@/components/tier-augments/TierAugmentsSection";
@@ -8,7 +9,7 @@ import TierAugsNav from "@/components/tier-augments/TierAugsNav";
 import Comments from "@/components/Comments";
 import AppPromo from "@/components/matchstick/AppPromo";
 
-const ALLOWED = ["silver", "gold", "prism"] as const;
+const ALLOWED = augmentTiers;
 interface PageProps {
   params: Promise<{ locale: string; type: string }>;
 }
@@ -35,8 +36,9 @@ export async function generateMetadata({ params }: PageProps) {
   const typeTrans = t(`type.${type}`);
 
   return {
+    alternates: alternates(locale, `/tierlist-augments/${type}`),
     title: t("title", { type: typeTrans, set, patch: `Patch ${patch}` }),
-    description: t("description", { type: typeTrans }),
+    description: t("description", { type: typeTrans, set, patch }),
   };
 }
 

@@ -1,3 +1,5 @@
+import { alternates, itemTypes } from "@/lib/seo";
+import { Link } from "@/i18n/navigation";
 import keyBy from "lodash/keyBy";
 import Title from "@/components/Title";
 import { metadata } from "../../layout";
@@ -9,13 +11,7 @@ import { getItems } from "@/lib/getData";
 import Comments from "@/components/Comments";
 import AppPromo from "@/components/matchstick/AppPromo";
 
-const ALLOWED = [
-  "craftables",
-  "radiants",
-  "ornns",
-  "emblems",
-  "other",
-] as const;
+const ALLOWED = itemTypes;
 
 interface PageProps {
   params: Promise<{ locale: string; type: string }>;
@@ -43,8 +39,9 @@ export async function generateMetadata({ params }: PageProps) {
   const typeTrans = t(`type.${type}`);
 
   return {
+    alternates: alternates(locale, `/tierlist-items/${type}`),
     title: t("title", { type: typeTrans, set, patch: `Patch ${patch}` }),
-    description: t("description", { type: typeTrans }),
+    description: t("description", { type: typeTrans, set, patch }),
   };
 }
 
@@ -103,6 +100,18 @@ export default async function TierItems({ params }: PageProps) {
             )
         )}
       </div>
+      <section className="my-6">
+        <h2 className="font-bold text-lg">{locale === "vi" ? "Trang bị theo bậc" : "Items by tier"}</h2>
+        {(["S", "A", "B", "C"] as const).map((tier) => tierGroups[tier].length > 0 && (
+          <p key={tier} className="my-2">
+            <strong>{tier}: </strong>
+            {tierGroups[tier].map((item: { name: string }) => item.name).join(", ")}
+          </p>
+        ))}
+        <Link className="text-cyan-300 underline" href={`/items/${type}`}>
+          {locale === "vi" ? "Xem chỉ số và hiệu ứng trang bị" : "View item stats and effects"}
+        </Link>
+      </section>
       <AppPromo />
       <Comments pageKey={`tierlist-items:${type}`} />
     </>

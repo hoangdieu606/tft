@@ -43,6 +43,7 @@ interface BuilderProps {
   traitsMap: Record<string, Trait>;
   itemsMap: Record<string, Item>;
   setNumber: number;
+  patch: string;
 }
 
 export default function Builder({
@@ -53,6 +54,7 @@ export default function Builder({
   traitsMap,
   itemsMap,
   setNumber,
+  patch,
 }: BuilderProps) {
   const router = useRouter();
   const pathname = usePathname();
@@ -511,7 +513,7 @@ export default function Builder({
               isBuilder={true}
             />
           ) : (
-            <BuilderGuide />
+            <BuilderGuide set={setNumber} patch={patch} />
           )}
           <BuilderChessboard
             finalComps={finalComps}

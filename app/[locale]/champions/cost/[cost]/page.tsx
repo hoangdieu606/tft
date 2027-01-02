@@ -1,3 +1,4 @@
+import { alternates, costs } from "@/lib/seo";
 import Title from "@/components/Title";
 import { metadata } from "../../../layout";
 import keyBy from "lodash/keyBy";
@@ -7,7 +8,7 @@ import MenuSet from "@/components/MenuSet";
 import CostNav from "@/components/champions/CostNav";
 import { getTranslations } from "next-intl/server";
 
-const ALLOWED = ["1", "2", "3", "4", "5", "other"] as const;
+const ALLOWED = costs;
 // type AllowedCost = (typeof ALLOWED)[number];
 
 export const dynamicParams = false; // chặn các cost lạ -> 404
@@ -35,6 +36,7 @@ export async function generateMetadata({ params }: PageProps) {
   const patch = data.version;
 
   return {
+    alternates: alternates(locale, `/champions/cost/${cost}`),
     title: t("title", { type: cost, set, patch: `Patch ${patch}` }),
     description: t("description", { type: cost, set, patch }),
   };

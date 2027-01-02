@@ -1,3 +1,4 @@
+import { alternates, itemTypes } from "@/lib/seo";
 import Title from "@/components/Title";
 import { metadata } from "../../layout";
 import { getItems } from "@/lib/getData";
@@ -7,13 +8,7 @@ import MenuSet from "@/components/MenuSet";
 import ItemsNav from "@/components/items/ItemsNav";
 import { getTranslations } from "next-intl/server";
 
-const ALLOWED = [
-  "craftables",
-  "radiants",
-  "ornns",
-  "emblems",
-  "other",
-] as const;
+const ALLOWED = itemTypes;
 
 interface PageProps {
   params: Promise<{ locale: string; type: string }>;
@@ -40,8 +35,9 @@ export async function generateMetadata({ params }: PageProps) {
   const typeTrans = t(`type.${type}`);
 
   return {
+    alternates: alternates(locale, `/items/${type}`),
     title: t("title", { type: typeTrans, set, patch: `Patch ${patch}` }),
-    description: t("description", { type: typeTrans }),
+    description: t("description", { type: typeTrans, set, patch }),
   };
 }
 

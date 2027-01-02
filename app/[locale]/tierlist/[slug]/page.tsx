@@ -1,3 +1,4 @@
+import { alternates } from "@/lib/seo";
 import { notFound } from "next/navigation";
 import keyBy from "lodash/keyBy";
 import CompPost from "@/components/comps/CompPost";
@@ -21,11 +22,17 @@ export async function generateMetadata({ params }: PageProps) {
   const guidesData = await getGuides(locale);
   const guide = guidesData?.guides.find((g: any) => g.slug === slug);
   
-  const titleLocale = locale === "en" ? guide.metaTitle : guide.title;
+  if (!guide) notFound();
+  const { set, version } = await getChampions(locale);
+  const name = locale === "en" ? guide.metaTitle || guide.title : guide.title;
+  const vi = locale === "vi";
 
   return {
-    title: titleLocale,
-    description: guide?.augmentsTip,
+    alternates: alternates(locale, `/tierlist/${slug}`),
+    title: vi ? `${name} ĐTCL mùa ${set} – Đội hình và trang bị` : `${name} TFT Build – Set ${set} Comp Guide`,
+    description: vi
+      ? `Cách chơi đội hình ${name} bản ${version}: chọn nâng cấp, ghép trang bị và sắp xếp đội hình từ đầu đến cuối trận.`
+      : `Build ${name} on TFT patch ${version}. See early and final boards, item choices, positioning and recommended augments.`,
   };
 }
 

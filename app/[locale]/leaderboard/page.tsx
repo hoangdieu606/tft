@@ -1,3 +1,4 @@
+import { alternates } from "@/lib/seo";
 import { redirect } from "@/i18n/navigation";
 import LeaderboardTable from "@/components/leaderboard/LeaderboardTable";
 import RegionSelector from "@/components/leaderboard/RegionSelector";
@@ -8,10 +9,17 @@ import type { Metadata } from "next";
 
 export const runtime = "edge";
 
-export const metadata: Metadata = {
-  title: "LeaderBoard | TFT Guide",
-  description: "Bảng xếp hạng người chơi trong TFT.",
-};
+export async function generateMetadata({ params }: LeaderboardPageProps): Promise<Metadata> {
+  const { locale } = await params;
+  const vi = locale === "vi";
+  return {
+    alternates: alternates(locale, "/leaderboard"),
+    title: vi ? "Bảng xếp hạng ĐTCL theo khu vực | TFT Guide" : "TFT Leaderboard by Region – Challenger, Grandmaster & Master",
+    description: vi
+      ? "Tra cứu người chơi và xem bảng xếp hạng ĐTCL từ Cao Thủ đến Thách Đấu tại Việt Nam và các khu vực khác."
+      : "Search for TFT players and compare ranked standings across NA, EUW, Korea, Vietnam and other regions.",
+  };
+}
 
 type Region =
   | "vn"
@@ -31,16 +39,17 @@ type Region =
   | "tw";
 
 interface LeaderboardPageProps {
+  params: Promise<{ locale: string }>;
   searchParams: Promise<{
     region?: string;
     page?: string;
     tier?: string;
     mode?: string;
-    locale: string;
   }>;
 }
 
 export default async function LeaderboardPage({
+  params: routeParams,
   searchParams,
 }: LeaderboardPageProps) {
   const regions: { id: Region; name: string }[] = [
@@ -72,7 +81,7 @@ export default async function LeaderboardPage({
   const activeTier = (params.tier || "challenger").toLowerCase();
   const activeMode = (params.mode || "RANKED_TFT").toUpperCase();
   const page = parseInt(params.page || "1", 10);
-  const locale = params.locale;
+  const { locale } = await routeParams;
 
   if (!regions.some((r) => r.id === activeRegion)) {
     redirect({ href: "/leaderboard?region=vn&tier=challenger", locale });
@@ -96,7 +105,7 @@ export default async function LeaderboardPage({
   return (
     <div className="text-sm md:text-base">
       <h1 className="text-xl font-bold text-center">
-        TFT Ranked Leaderboard - Beta
+        {locale === "vi" ? "Bảng xếp hạng ĐTCL" : "TFT Ranked Leaderboard"}
       </h1>
       <div className="flex justify-center py-3"><SearchBar region={activeRegion} /></div>
       <RegionSelector activeRegion={activeRegion} regions={regions} />

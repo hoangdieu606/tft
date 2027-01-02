@@ -1,3 +1,4 @@
+import { alternates, styles } from "@/lib/seo";
 import keyBy from "lodash/keyBy";
 import Title from "@/components/Title";
 import { getChampions, getItems, getAugments, getGuides } from "@/lib/getData";
@@ -8,15 +9,7 @@ import { getTranslations } from "next-intl/server";
 import Comments from "@/components/Comments";
 import AppPromo from "@/components/matchstick/AppPromo";
 
-const ALLOWED = [
-  "all",
-  "1-Cost-Reroll",
-  "2-Cost-Reroll",
-  "3-Cost-Reroll",
-  "4-Cost-Fast-8",
-  "Fast-9",
-  "Lose-Streak",
-] as const;
+const ALLOWED = styles;
 
 export const dynamicParams = false;
 
@@ -45,8 +38,9 @@ export async function generateMetadata({ params }: PageProps) {
   const typeTrans = t(`type.${style}`);
 
   return {
+    alternates: alternates(locale, `/tierlist/style/${style}`),
     title: t("title", { type: typeTrans, set, patch: `Patch ${patch}` }),
-    description: t("description", { type: typeTrans }),
+    description: t("description", { type: typeTrans, set, patch }),
   };
 }
 

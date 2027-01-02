@@ -1,0 +1,34 @@
+import type { MetadataRoute } from "next";
+import { routing } from "@/i18n/routing";
+import { getGuides, getPatchNotes } from "@/lib/getData";
+import { alternates, augmentTiers, costs, itemTypes, traitTypes, styles } from "@/lib/seo";
+
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const entries: MetadataRoute.Sitemap = [];
+  for (const locale of routing.locales) {
+    const { guides } = await getGuides(locale);
+    const patches = await getPatchNotes(locale);
+    const paths = new Set<string>(["", "/builder", "/leaderboard", "/patch-notes", "/tierlist/style/all"]);
+    for (const cost of costs) paths.add(`/champions/cost/${cost}`);
+    for (const type of traitTypes) paths.add(`/traits/${type}`);
+    for (const type of itemTypes) {
+      paths.add(`/items/${type}`);
+      paths.add(`/tierlist-items/${type}`);
+    }
+    for (const tier of augmentTiers) {
+      paths.add(`/augments/${tier}`);
+      paths.add(`/tierlist-augments/${tier}`);
+    }
+    for (const guide of guides) {
+      paths.add(`/tierlist/${guide.slug}`);
+      const style = guide.style.replaceAll(" ", "-");
+      if (styles.includes(style)) paths.add(`/tierlist/style/${style}`);
+    }
+    for (const patch of patches) paths.add(`/patch-notes/${patch.patchVersion}`);
+    for (const path of paths) {
+      const { canonical, languages } = alternates(locale, path);
+      entries.push({ url: canonical, alternates: { languages } });
+    }
+  }
+  return entries;
+}

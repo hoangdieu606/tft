@@ -1,7 +1,7 @@
 {
   "HomePage": {
-    "title": "Đấu trường chân lý - TFT Guide",
-    "description": "Nơi đây là Tổng hợp những đội hình được build bởi các nhà vô địch thế giới như Dishoap, Title,... cùng với nhiều mẹo chơi giúp bạn đạt được thứ hạng cao trong game Đấu Trường Chân Lý.",
+    "title": "TFT Guide – Đội hình ĐTCL, trang bị và hướng dẫn chơi",
+    "description": "Tìm đội hình ĐTCL theo lối chơi, so sánh trang bị và nâng cấp, rồi thử sắp xếp tướng trên bàn cờ.",
     "card1": {
       "title": "TierList Đội Hình",
       "description": "Những đội hình mạnh nhất meta được build bởi các nhà vô địch thế giới."
@@ -11,8 +11,8 @@
       "description": "Xem chi tiết tướng, tộc hệ, nâng cấp, trang bị trong bản TFT mới nhất."
     },
     "card3": {
-      "title": "Và còn nhiều thứ khác...",
-      "description": "Và còn nhiều tính năng vô cùng hấp dẫn sắp ra mắt."
+      "title": "Xây dựng đội hình",
+      "description": "Xếp tướng, chọn trang bị và sao chép mã đội hình."
     }
   },
   "Footer": {
@@ -54,7 +54,7 @@
   },
   "items": {
     "title": "Trang bị {type} trong ĐTCL Mùa {set} - {patch}",
-    "description": "Danh sách trang bị {type} trong Đấu Trường Chân Lý được xếp theo tier S bởi các nhà vô địch thế giới. Cập nhật liên tục theo Meta mới nhất!",
+    "description": "Tra cứu chỉ số và hiệu ứng của trang bị {type} trong ĐTCL mùa {set}.",
     "type": {
       "craftables": "Thường",
       "radiants": "Ánh Sáng",
@@ -120,7 +120,7 @@
   },
   "tierlist-items": {
     "title": "TOP Trang Bị {type} ĐTCL Mùa {set} - {patch}",
-    "description": "TOP Trang Bị {type} mạnh nhất TFT, được xếp theo tier S bởi nhà vô địch thế giới: Dishsoap(2 lần) và Frodan cùng nhiều TOP Thách Đấu khác.",
+    "description": "So sánh trang bị {type} theo bậc S, A, B và C để chọn đồ cho đội hình ĐTCL mùa {set}, bản {patch}.",
     "type": {
       "craftables": "Thường",
       "radiants": "Ánh Sáng",
@@ -162,8 +162,8 @@
     }
   },
   "patchNotes": {
-    "title": "Danh sách các bản cập nhật DTCL các mùa",
-    "description": "Các bản cập nhật TFT mới nhất qua từng mùa.",
+    "title": "Chi tiết các bản cập nhật ĐTCL mùa hiện tại",
+    "description": "Xem thay đổi về tướng, tộc hệ và trang bị ĐTCL theo từng phiên bản của mùa hiện tại.",
     "set":"Mùa",
     "newPatch": "Patch mới nhất",
     "updateDate": "Ngày cập nhật",

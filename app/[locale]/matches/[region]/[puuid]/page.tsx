@@ -10,6 +10,7 @@ import type { Metadata } from "next";
 export const runtime = "edge";
 
 export const metadata: Metadata = {
+  robots: { index: false, follow: true },
   title: "Profile Player | TFT Guide",
   description:
     "Xem thông tin người chơi, lịch sử đấu và thống kê trong TFT.",

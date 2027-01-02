@@ -1,17 +1,7 @@
-import { NextRequest, NextResponse } from 'next/server';
 import createMiddleware from 'next-intl/middleware';
 import { routing } from './i18n/routing';
 
-export default function middleware(request: NextRequest) {
-  // Kiểm tra nếu đường dẫn là '/' (gốc)
-  if (request.nextUrl.pathname === '/') {
-    // Chuyển hướng đến '/tierlist/style/all'
-    return NextResponse.redirect(new URL('/tierlist/style/all', request.url));
-  }
-
-  // Áp dụng middleware next-intl cho các đường dẫn khác
-  return createMiddleware(routing)(request);
-}
+export default createMiddleware(routing);
 
 export const config = {
   matcher: [

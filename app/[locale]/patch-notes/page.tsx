@@ -1,3 +1,4 @@
+import { alternates } from "@/lib/seo";
 import { Link } from "@/i18n/navigation";
 import clsx from "clsx";
 import { getPatchNotes } from "@/lib/getData";
@@ -16,6 +17,7 @@ export async function generateMetadata({ params }: PageProps) {
   try {
     const t = await getTranslations({locale, namespace: "patchNotes"});
     return {
+      alternates: alternates(locale, `/patch-notes`),
       title: t("title"),
       description: t("description"),
     };

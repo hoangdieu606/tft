@@ -53,7 +53,17 @@ export async function getPatchNotes(locale: string) {
   // Chỉ giữ các bản cập nhật của mùa mới nhất
   const setOf = (p: { season?: string }) => Number(p.season?.replace(/\D/g, "") || 0);
   const latest = Math.max(0, ...data.map(setOf));
-  return data.filter((p) => setOf(p) === latest);
+  // The upstream index may include releases without a local translation.
+  const current = data.filter((p) => setOf(p) === latest);
+  const available = await Promise.all(current.map(async ({ patchVersion }) => {
+    try {
+      const note = await import(`@/data/${locale}/${patchVersion}.json`);
+      return note.default?.patchVersion === patchVersion;
+    } catch {
+      return false;
+    }
+  }));
+  return current.filter((_, index) => available[index]);
 }
 
 export async function getPatchNotesContent(locale: string, patch: string) {
