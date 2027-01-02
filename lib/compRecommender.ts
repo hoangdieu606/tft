@@ -46,6 +46,7 @@ export type Profile = {
 type BoardSignal = { signal: number; support: number };
 type CatBoost = {
   source: "dakgg" | "riot";
+  minimumTier: "challenger" | "grandmaster" | "master";
   latest: number;
   matches: number;
   boards: Record<string, BoardSignal>;
@@ -65,7 +66,10 @@ export function readCatBoost(raw: unknown, season: string, patch: string): CatBo
     if (!Number.isFinite(entry?.signal) || !Number.isInteger(entry.support) ||
         entry.support < 5 || entry.support > data.matches) return;
   }
-  return { source: data.source, latest: data.latest, matches: data.matches, boards: data.boards };
+  // Older exports sampled all three tiers without recording the breakdown.
+  const minimumTier = data.minimumTier ?? "master";
+  if (!["challenger", "grandmaster", "master"].includes(minimumTier)) return;
+  return { source: data.source, minimumTier, latest: data.latest, matches: data.matches, boards: data.boards };
 }
 
 export type Model = {

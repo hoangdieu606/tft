@@ -62,7 +62,10 @@ for (const locale of ["vi", "en"]) {
     { ...raw, loss: 0.66 }, { ...raw, boards: { [key]: { support: 4, signal: 1 } } }]) {
     assert.equal(read(invalid), undefined);
   }
-  pair.catBoost = read(raw);
+  assert.equal(read(raw).minimumTier, "master");
+  assert.equal(read({ ...raw, minimumTier: "diamond" }), undefined);
+  pair.catBoost = read({ ...raw, minimumTier: "challenger" });
+  assert.equal(pair.catBoost.minimumTier, "challenger");
   const rank = time => recommend(pair, [carry], time).results;
   assert.equal(rank(now)[0].profile.tier, "C");
   assert.equal(rank(now)[0].score, tie[0].score);
@@ -74,6 +77,14 @@ for (const locale of ["vi", "en"]) {
   const exported = require("../data/coach-catboost.json");
   if (exported && exported.season === String(set) && exported.patch === version) {
     assert.ok(read(exported));
+    if (exported.minimumTier) {
+      const sum = counts => Object.values(counts).reduce((total, n) => total + n, 0);
+      assert.equal(sum(exported.matchesByRegion), exported.matches);
+      assert.equal(sum(exported.boardsByTier), exported.trainingRows + exported.validationRows);
+      const ranks = ["challenger", "grandmaster", "master"];
+      const allowed = ranks.slice(0, ranks.indexOf(exported.minimumTier) + 1);
+      assert.ok(Object.keys(exported.boardsByTier).every(t => allowed.includes(t)));
+    }
     assert.ok(model.profiles.some(p => exported.boards[[...p.board].sort().join("|")]));
   }
 

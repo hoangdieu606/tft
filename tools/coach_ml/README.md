@@ -31,10 +31,25 @@ có quyền dùng cho mục đích huấn luyện và công bố kết quả.
 
 ## Dữ liệu và giới hạn
 
-- Lấy mẫu từ bảng xếp hạng VN2, KR, NA1 ở các bậc Cao Thủ, Đại Cao Thủ,
-  Thách Đấu. Mỗi khu vực lấy tối đa 8 người mỗi bậc, 10 trận gần nhất mỗi
-  người với DAK.GG hoặc 7 trận với Riot. Các yêu cầu cách nhau ít nhất 1,3 giây.
-  Lọc theo hạng tại thời điểm thu thập, không xác định hạng lúc đánh từng trận.
+Mỗi lần chạy sẽ lấy lịch sử của tối đa 73 người. Số người được chọn ngẫu
+nhiên từ bảng xếp hạng mỗi khu vực theo hạn mức sau.
+
+| Khu vực | Thách Đấu | Đại Cao Thủ | Cao Thủ |
+| --- | ---: | ---: | ---: |
+| Bắc Mỹ (NA1) | 16 | 2 | 1 |
+| Nhật Bản (JP1) | 16 | 2 | 1 |
+| Đài Loan (TW2) | 16 | 2 | 1 |
+| Việt Nam (VN2) | 6 | 1 | 1 |
+| Hàn Quốc (KR) | 6 | 1 | 1 |
+
+- Lấy tối đa 10 trận gần nhất mỗi người với DAK.GG hoặc 7 trận với Riot.
+  Các yêu cầu cách nhau ít nhất 1,3 giây. Một trận có thể có nhiều người
+  thuộc bảng xếp hạng. Hạng được xác định lúc thu thập dữ liệu.
+- Lọc riêng từng người trên cả tập huấn luyện và kiểm định. Ưu tiên chỉ dùng
+  Thách Đấu. Nếu không đủ mẫu mới thêm Đại Cao Thủ, cuối cùng là Cao Thủ.
+  Khi đã kiểm định, nếu mô hình không đạt thì giữ bản cũ. Tệp JSON ghi lại
+  bậc thấp nhất được chọn (`minimumTier`), số trận theo khu vực
+  (`matchesByRegion`) và số bàn theo bậc (`boardsByTier`).
 - Chỉ lấy xếp hạng đơn, queue 1100, đúng mùa. Lấy tối đa 10 ngày gần nhất,
   từ mốc đăng ghi chú bản vá hiện tại. Khi có phiên bản game từ nguồn, chỉ
   giữ nhóm phiên bản lớn/nhỏ mới nhất. Mốc đăng bài có thể lệch giờ cập nhật
@@ -68,5 +83,7 @@ Bảy theo giờ Việt Nam và nút **Run workflow** có hiệu lực khi tệp
 Kết quả đạt yêu cầu sẽ được bot commit vào cùng nhánh. Cần cho phép
 `GITHUB_TOKEN` ghi nội dung và quy tắc bảo vệ nhánh cho phép bot push.
 Nếu nhánh đã tiến lên, push có thể bị từ chối. Chạy lại với mã mới nhất.
-Workflow không triển khai Cloudflare. Bản web đang chạy nhận dữ liệu mới
-sau khi build lại với commit của bot.
+Commit của bot bắt đầu bằng `[CF-Pages-Skip]` để [Cloudflare Pages bỏ qua lần
+build riêng](https://developers.cloudflare.com/pages/configuration/git-integration/github-integration/#skipping-a-build-via-a-commit-message).
+Trang web nhận kết quả mới ở lần build thông thường tiếp theo có chứa commit đó.
+Các workflow cập nhật dữ liệu khác không bị thay đổi.

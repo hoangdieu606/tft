@@ -39,6 +39,11 @@ export default function CompCoach({ model, vi, game }: { model: Model; vi: boole
   const { results, unknown, count } = useMemo(() => recommend(model, selected), [model, selected]);
   const history = results.some(row => row.history) ? model.catBoost : undefined;
   const source = history?.source === "dakgg" ? "DAK.GG" : "Riot API";
+  const rank = history && {
+    challenger: vi ? "Thách Đấu" : "Challenger",
+    grandmaster: vi ? "Đại Cao Thủ trở lên" : "Grandmaster+",
+    master: vi ? "Cao Thủ trở lên" : "Master+",
+  }[history.minimumTier];
   const needle = normalize(query);
   const options = useMemo(() => Object.values(choices)
     .filter(x => x.kind === category)
@@ -164,8 +169,8 @@ export default function CompCoach({ model, vi, game }: { model: Model; vi: boole
         {results.length > 0 && <p className="text-xs leading-5 text-slate-400">
           {vi ? "Điểm thể hiện độ khớp, không dự đoán tỷ lệ thắng. " : "Scores measure fit, not win probability. "}
           {history ? (vi
-            ? `Khi bằng điểm, ưu tiên tín hiệu CatBoost từ ${history.matches} trận hạng Cao Thủ trở lên (${source}), sau đó đến Tier của Dishsoap và Frodan.`
-            : `Ties use CatBoost signals from ${history.matches} Master+ matches (${source}), then Dishsoap and Frodan’s tiers.`)
+            ? `Khi bằng điểm, ưu tiên tín hiệu CatBoost rồi đến Tier của Dishsoap và Frodan. CatBoost học từ bàn cờ của người chơi ${rank} trong ${history.matches} trận (${source}).`
+            : `Ties use CatBoost signals, then Dishsoap and Frodan’s tiers. CatBoost learns from ${rank} players’ boards across ${history.matches} matches (${source}).`)
             : (vi ? "Các gợi ý này dùng k-NN. Tier của Dishsoap và Frodan chỉ dùng để xếp thứ tự khi bằng điểm."
               : "These suggestions use k-NN. Dishsoap and Frodan’s tiers only break ties.")}
         </p>}
