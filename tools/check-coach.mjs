@@ -2,7 +2,7 @@
 import assert from "node:assert/strict";
 import { createRequire } from "node:module";
 import { buildGame, analyzeBoard } from "../lib/boardAnalysis.ts";
-import { buildModel, recommend } from "../lib/compRecommender.ts";
+import { buildModel, recommend, readCatBoost } from "../lib/compRecommender.ts";
 
 const require = createRequire(import.meta.url);
 const patch = locale => Object.fromEntries(["champions", "augments", "items", "traits"]
@@ -46,6 +46,36 @@ for (const locale of ["vi", "en"]) {
   assert.equal(tie[0].score, tie[1].score);
   assert.equal(tie[0].profile.tier, "S");
   assert.deepEqual(recommend(model, [carry]), recommend(model, [carry, carry]));
+
+  // The historical signal is bound to an exact lineup and can only break a tie.
+  const pair = build(alternatives);
+  pair.profiles[1].board = model.profiles.find(p => p.slug !== seed.slug &&
+    !p.board.includes(carry)).board;
+  const { set, version } = require(`../data/${locale}/champions.json`);
+  const key = [...pair.profiles[0].board].sort().join("|");
+  const now = 1800000000000;
+  const raw = { schema: 1, source: "dakgg", season: String(set), patch: version,
+    latest: now, loss: 0.61, baseline: 0.65, matches: 250, trainingRows: 500, validationRows: 100,
+    boards: { [key]: { signal: 0.2, support: 10 } } };
+  const read = data => readCatBoost(data, String(set), version);
+  for (const invalid of [null, {}, { ...raw, patch: "old" }, { ...raw, season: "old" },
+    { ...raw, loss: 0.66 }, { ...raw, boards: { [key]: { support: 4, signal: 1 } } }]) {
+    assert.equal(read(invalid), undefined);
+  }
+  pair.catBoost = read(raw);
+  const rank = time => recommend(pair, [carry], time).results;
+  assert.equal(rank(now)[0].profile.tier, "C");
+  assert.equal(rank(now)[0].score, tie[0].score);
+  assert.equal(rank(now)[0].history.support, 10);
+  assert.equal(rank(now + 8 * 86400000)[0].profile.tier, "S");
+  assert.equal(rank(now - 1)[0].profile.tier, "S");
+  pair.profiles[0].signals[carry] = { role: "early" };
+  assert.equal(rank(now)[0].profile.tier, "S");
+  const exported = require("../data/coach-catboost.json");
+  if (exported && exported.season === String(set) && exported.patch === version) {
+    assert.ok(read(exported));
+    assert.ok(model.profiles.some(p => exported.boards[[...p.board].sort().join("|")]));
+  }
 
   // Swapping the source order and all ratings must not change any fit score.
   const rerated = build([...guides].reverse().map(g => ({ ...g, tier: g.tier === "S" ? "C" : "S" })));

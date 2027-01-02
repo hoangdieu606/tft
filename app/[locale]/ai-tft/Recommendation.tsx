@@ -64,7 +64,10 @@ export default function Recommendation({ result, game, choices, vi, rank, expand
   game: Game; result: Result; choices: Model["choices"]; vi: boolean; rank: number;
   expanded: boolean; onToggle: () => void;
 }) {
-  const { profile, matched, missed, score } = result;
+  const { profile, matched, missed, score, history } = result;
+  const trend = history && Math.sign(history.signal);
+  const label = trend === 1 ? (vi ? "tích cực" : "positive")
+    : trend === -1 ? (vi ? "tiêu cực" : "negative") : (vi ? "trung tính" : "neutral");
   const carry = choices[profile.carry];
   const carryItems = matched.filter(id => {
     const signal = profile.signals[id];
@@ -98,6 +101,10 @@ export default function Recommendation({ result, game, choices, vi, rank, expand
           <div className="h-1 overflow-hidden rounded-full bg-white/10">
             <div className="h-full rounded-full bg-gradient-to-r from-indigo-400 to-emerald-300" style={{ width: score + "%" }}/>
           </div>
+          {history && <p className="text-xs text-indigo-200">
+            {vi ? `CatBoost · Tín hiệu ${label} · ${history.support} trận có đội hình tương tự`
+              : `CatBoost · ${label} signal · ${history.support} matches with similar boards`}
+          </p>}
           <div>
             <p className="mb-2 text-xs font-semibold text-slate-400">{vi ? "Đội hình hoàn thiện" : "Final board"}</p>
             <div className="flex flex-wrap gap-1.5">

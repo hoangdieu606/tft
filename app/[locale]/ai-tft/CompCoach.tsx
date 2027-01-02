@@ -37,6 +37,8 @@ export default function CompCoach({ model, vi, game }: { model: Model; vi: boole
     : { champion: "Units", augment: "Augments", artifact: "Artifacts", item: "Items" };
   const example = useMemo(() => examplePicks(model), [model]);
   const { results, unknown, count } = useMemo(() => recommend(model, selected), [model, selected]);
+  const history = results.some(row => row.history) ? model.catBoost : undefined;
+  const source = history?.source === "dakgg" ? "DAK.GG" : "Riot API";
   const needle = normalize(query);
   const options = useMemo(() => Object.values(choices)
     .filter(x => x.kind === category)
@@ -160,7 +162,12 @@ export default function CompCoach({ model, vi, game }: { model: Model; vi: boole
           <p>{vi ? "Hãy thêm tướng hoặc trang bị khác để nhận gợi ý." : "Add a different unit or item to get suggestions."}</p>
         )}
         {results.length > 0 && <p className="text-xs leading-5 text-slate-400">
-          {vi ? "Điểm thể hiện độ khớp, không dự đoán tỷ lệ thắng. Tier của Dishsoap và Frodan chỉ dùng để xếp thứ tự khi bằng điểm." : "Scores measure fit, not win probability. Dishsoap and Frodan’s tiers only break ties."}
+          {vi ? "Điểm thể hiện độ khớp, không dự đoán tỷ lệ thắng. " : "Scores measure fit, not win probability. "}
+          {history ? (vi
+            ? `Khi bằng điểm, ưu tiên tín hiệu CatBoost từ ${history.matches} trận hạng Cao Thủ trở lên (${source}), sau đó đến Tier của Dishsoap và Frodan.`
+            : `Ties use CatBoost signals from ${history.matches} Master+ matches (${source}), then Dishsoap and Frodan’s tiers.`)
+            : (vi ? "Các gợi ý này dùng k-NN. Tier của Dishsoap và Frodan chỉ dùng để xếp thứ tự khi bằng điểm."
+              : "These suggestions use k-NN. Dishsoap and Frodan’s tiers only break ties.")}
         </p>}
         {results.map((result, i) => (
           <Recommendation key={result.profile.slug} result={result} game={game} choices={choices} vi={vi}
@@ -169,8 +176,11 @@ export default function CompCoach({ model, vi, game }: { model: Model; vi: boole
         <details className="rounded-xl border border-white/10 px-4 py-3 text-xs leading-5">
           <summary className="cursor-pointer font-bold text-indigo-200">{vi ? "AI tính điểm thế nào?" : "How does scoring work?"}</summary>
           <p className="mt-2">{vi
-            ? "Mô hình k-NN so sánh các lựa chọn với từng hướng dẫn. Lõi và tạo tác được ưu tiên. Tướng, kỹ năng và các mốc tộc hệ ở phần phân tích lấy từ dữ liệu mùa hiện tại. Chủ lực và đồ cuối trận được ưu tiên hơn tướng đầu trận hay mảnh đồ. Điểm tăng khi bạn có đúng tướng cầm đồ và được giảm khi có ít thông tin. Nếu bằng điểm, bài có bậc cao hơn được ưu tiên."
-            : "A k-NN model compares your picks with each guide. Augments and artifacts carry more weight. Board analysis uses current set data for units, abilities and traits. Carries and final items outweigh early units and components. Matching holders earn a bonus. Sparse inputs reduce the score. Tier breaks ties."}</p>
+            ? "Mô hình k-NN so sánh các lựa chọn với từng hướng dẫn. Lõi và tạo tác được ưu tiên. Tướng, kỹ năng và các mốc tộc hệ ở phần phân tích lấy từ dữ liệu mùa hiện tại. Chủ lực và đồ cuối trận được ưu tiên hơn tướng đầu trận hay mảnh đồ. Điểm tăng khi bạn có đúng tướng cầm đồ và được giảm khi có ít thông tin."
+            : "A k-NN model compares your picks with each guide. Augments and artifacts carry more weight. Board analysis uses current set data for units, abilities and traits. Carries and final items outweigh early units and components. Matching holders earn a bonus. Sparse inputs reduce the score."}</p>
+          <p className="mt-2">{vi
+            ? "Khi có đủ trận cùng phiên bản, CatBoost học từ các tướng trên bàn cuối trận và kết quả Top 4. Khi điểm khớp bằng nhau, AI so sánh tín hiệu này trước Tier. Bài thiếu dữ liệu được coi là trung tính. Lõi và trang bị vẫn do k-NN đánh giá."
+            : "With enough current patch data, CatBoost learns from final units and top-four finishes. It breaks fit ties before tier, treating missing data as neutral. k-NN handles augments and items."}</p>
           <p className="mt-2">{vi
             ? "Mỗi loại chỉ tính một lần. AI không được huấn luyện bằng thứ hạng Tier List. Công cụ không biết số bản sao, lượng vàng hay đối thủ đang tranh bài. Các lựa chọn được xử lý ngay trên trình duyệt."
             : "Each distinct pick counts once. Tier labels are not used for training. Copies, gold and opponents are not tracked. Recommendations run in your browser."}</p>

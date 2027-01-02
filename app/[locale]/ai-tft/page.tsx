@@ -3,7 +3,8 @@ import { alternates } from "@/lib/seo";
 import { getGuides, getAugments, getItems, getChampions, getTraits } from "@/lib/getData";
 import type { Guide } from "@/lib/types";
 import { buildGame } from "@/lib/boardAnalysis";
-import { buildModel } from "@/lib/compRecommender";
+import catBoost from "@/data/coach-catboost.json";
+import { buildModel, readCatBoost } from "@/lib/compRecommender";
 import CompCoach from "./CompCoach";
 import CopyPrompt from "./CopyPrompt";
 
@@ -87,6 +88,7 @@ export default async function AiGuide({ params }: Props) {
   const alternate = { champions: otherChampions.data, items: otherItems.data, augments: otherAugments.data, traits: otherTraits.data };
   const game = buildGame(local, vi ? alternate : local);
   const model = buildModel(guides, local, alternate, vi, game);
+  model.catBoost = readCatBoost(catBoost, String(champions.set), champions.version);
   const example = guides.find((g: Guide) => g.slug === "renegade-qiyana-reroll");
   return (
     <>
