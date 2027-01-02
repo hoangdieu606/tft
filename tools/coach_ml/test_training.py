@@ -42,8 +42,8 @@ class Feed:
 def synthetic():
     good, bad = frozenset(CHAMPS[:8]), frozenset(CHAMPS[8:])
     return [Lobby(NOW - 200 + i, (16, 1), (
-        Board(good, int(i % 5 != 0), "challenger"),
-        Board(bad, int(i % 5 == 0), "challenger")), "NA1")
+        Board(good, 1 if i % 5 else 8, "challenger"),
+        Board(bad, 8 if i % 5 else 1, "challenger")), "NA1", str(i))
             for i in range(200)]
 
 
@@ -78,22 +78,24 @@ class TrainingTest(unittest.TestCase):
         self.assertLess(split(games)[0][-1].timestamp, split(games)[1][0].timestamp)
         self.assertIsNone(fit(games[:100], CHAMPS, [], NOW))
         self.assertIsNone(fit(games, CHAMPS, [frozenset(CHAMPS[4:12])], NOW))
-        inverted = [replace(g, rows=tuple(replace(r, top4=1-r.top4) for r in g.rows))
+        inverted = [replace(g, rows=tuple(replace(r, placement=9-r.placement) for r in g.rows))
                     for g in games[160:]]
         self.assertIsNone(fit(games[:160] + inverted, CHAMPS, [frozenset(CHAMPS[:8])], NOW))
 
     def test_export(self):
         # Exercise the actual CatBoost fit and file export in an isolated directory.
         catalog = json.loads((DATA / "champions.json").read_text())
-        ids = [c["apiName"] for c in catalog["data"] if c["cost"] > 0][:16]
+        ids = [c["apiName"] for c in catalog["data"] if c["cost"] == 2][:16]
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             data = root / "data"
             data.mkdir()
             (data / "champions.json").write_text(json.dumps(catalog))
             (data / (catalog["version"] + ".json")).write_text(json.dumps({"registeredAt": NOW-DAY}))
+            for kind in ("traits", "items", "augments"):
+                (data / f"{kind}.json").write_text('{"data":[]}')
             (data / "guides.json").write_text(json.dumps({"guides": [
-                {"finalComp": [{"apiName": x} for x in board]} for board in (ids[:8], ids[8:])]}))
+                {"slug": board[0], "mainChampion": {"apiName": board[0]}, "finalComp": [{"apiName": x} for x in board]} for board in (ids[:8], ids[8:])]}))
             with patch("test_training.CHAMPS", ids), patch("train.ROOT", root), patch("train.DATA", data), \
                     patch("sys.argv", ["train.py"]), patch("train.time.time", return_value=NOW/1000), \
                     patch("train.collect_dakgg", return_value=synthetic()) as collect:
@@ -109,6 +111,9 @@ class TrainingTest(unittest.TestCase):
                     prediction = output["boards"]["|".join(sorted(board))]
                     self.assertGreater(sign * prediction["signal"], 0)
                     self.assertEqual(prediction["support"], 160)
+                ranking = json.loads((data / "ai-tier-list.json").read_text())
+                self.assertEqual([comp["tier"] for comp in ranking["comps"]], ["S", "C"])
+                (root / ".coach/history/dakgg.json.gz").unlink()
                 collect.return_value = synthetic()[:5]
                 main()
                 self.assertEqual(json.loads(target.read_text()), output)

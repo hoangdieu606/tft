@@ -11,7 +11,7 @@ from pathlib import Path
 import numpy as np
 from catboost import CatBoostClassifier, Pool
 
-from history import Client, DAY, TIERS, collect_dakgg, collect_riot
+from history import Client, DAY, TIERS, collect_dakgg, collect_riot, roll_history
 
 ROOT = Path(__file__).resolve().parents[2]
 DATA = ROOT / "data" / "en"
@@ -127,6 +127,7 @@ def fit(games, champions, boards, now):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--source", choices=("dakgg", "riot"), default="dakgg")
+    parser.add_argument("--collect-only", action="store_true", help="Refresh local match history only")
     args = parser.parse_args()
     key = os.environ.get("RIOT_API_KEY") if args.source == "riot" else None
     if args.source == "riot" and not key:
@@ -139,21 +140,41 @@ def main():
     since = max(now - 10 * DAY, int(notes["registeredAt"]))
     collect = collect_dakgg if args.source == "dakgg" else collect_riot
     games = collect(Client(key), season, champions, since, now)
+    local = ROOT / ".coach"
+    history_path = local / f"history/{args.source}.json.gz"
+    games = roll_history(history_path, games, season, patch, since, now)
+    if args.collect_only:
+        return
     guides = json.loads((DATA / "guides.json").read_text())["guides"]
+    population = select_population(games, now)
+    if population:
+        from meta import Catalog, rank_comps
+        path = ROOT / "data" / "ai-tier-list.json"
+        prior = json.loads(path.read_text()) if path.exists() else None
+        if not prior or prior.get("season") != season or prior.get("patch") != patch:
+            prior = {}
+        ranking = rank_comps(population, guides, Catalog.load(DATA, catalog), prior)
+        if ranking and ranking["latest"] > prior.get("latest", 0):
+            write_json(path, dict(season=season, patch=patch, **ranking))
+            print(f"Ranked {sum(bool(c['tier']) for c in ranking['comps'])} comps, "
+                  f"{sum(c['discovered'] for c in ranking['comps'])} discovered.")
+        else:
+            print("No fresh, validated AI Tier List. Keeping previous rankings.")
     result = fit(games, champions, guide_boards(guides, champions), now)
     if not result:
         print("Keeping previous export. Check sample size, freshness and metrics.")
         return
     model, stats = result
-    local = ROOT / ".coach"
-    local.mkdir(exist_ok=True)
     model.save_model(str(local / "model.cbm"))
     export = dict(schema=1, source=args.source, season=season, patch=patch, **stats)
-    target = ROOT / "data" / "coach-catboost.json"
+    write_json(ROOT / "data" / "coach-catboost.json", export)
+    print(f"Exported {len(stats['boards'])} boards for {patch}.")
+
+
+def write_json(target, export):
     tmp = target.with_suffix(".tmp")
     tmp.write_text(json.dumps(export, indent=2, sort_keys=True, allow_nan=False) + "\n")
     tmp.replace(target)
-    print(f"Exported {len(stats['boards'])} boards for {patch}.")
 
 
 if __name__ == "__main__":
