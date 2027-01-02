@@ -1,6 +1,8 @@
 import type { MetadataRoute } from "next";
 import { routing } from "@/i18n/routing";
-import { getGuides, getPatchNotes } from "@/lib/getData";
+import snapshot from "@/data/ai-tier-list.json";
+import { readRanking } from "@/lib/aiTierList";
+import { getChampions, getGuides, getPatchNotes } from "@/lib/getData";
 import { alternates, augmentTiers, costs, itemTypes, traitTypes, styles } from "@/lib/seo";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
@@ -9,6 +11,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     const { guides } = await getGuides(locale);
     const patches = await getPatchNotes(locale);
     const paths = new Set<string>(["", "/ai-tft", "/builder", "/leaderboard", "/patch-notes"]);
+    const { set, version } = await getChampions(locale);
+    if (readRanking(snapshot, String(set), version)) paths.add("/ai-tier-list");
     for (const cost of costs) paths.add(`/champions/cost/${cost}`);
     for (const type of traitTypes) paths.add(`/traits/${type}`);
     for (const type of itemTypes) {

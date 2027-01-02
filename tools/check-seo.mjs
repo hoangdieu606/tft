@@ -54,7 +54,13 @@ console.log("OK redirects and locale preference");
 const guide = paths.find(path => /^\/tierlist\/[^/]+$/.test(path));
 assert.ok(guide, "Missing comp guides");
 const stylePages = ["/vi/tierlist/style/1-Cost-Reroll", "/tierlist/style/Fast-9"].filter(path => urls.has(path));
-for (const path of ["/", "/vi", "/ai-tft", "/vi/ai-tft", "/vi/champions/cost/1", "/builder", ...stylePages,
+const aiPages = ["/ai-tier-list", "/vi/ai-tier-list"];
+for (const path of aiPages) {
+  if (!urls.has(path)) {
+    assert.match(await read(path), /<meta name="robots" content="[^"]*noindex/i, path);
+  }
+}
+for (const path of ["/", "/vi", ...aiPages.filter(path => urls.has(path)), "/ai-tft", "/vi/ai-tft", "/vi/champions/cost/1", "/builder", ...stylePages,
   "/tierlist-items/radiants", "/vi/tierlist-items/radiants", "/patch-notes",
   guide, "/vi" + guide]) {
   assert.ok(urls.has(path), path);
@@ -63,6 +69,7 @@ for (const path of ["/", "/vi", "/ai-tft", "/vi/ai-tft", "/vi/champions/cost/1",
   const html = await read(path, path === "/" ? {} : headers);
   assert.ok(html.includes(`<html lang="${vietnamese ? "vi" : "en"}"`), path);
   if (path === "/" || path === "/vi") {
+    assert.ok(html.includes(`href="${localized("/ai-tier-list", vietnamese ? "vi" : "en")}"`));
     assert.ok(html.includes(`href="${vietnamese ? "/vi" : ""}${guide}"`), path);
     assert.ok(html.includes(`href="${localized("/ai-tft", vietnamese ? "vi" : "en")}"`));
     assert.doesNotMatch(html, /href="(?:\/vi)?\/tierlist\/style\/all"/);

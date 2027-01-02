@@ -1,6 +1,8 @@
 // Node 24: node tools/check-coach.mjs
 import assert from "node:assert/strict";
 import { createRequire } from "node:module";
+import { localizeRanking, readRanking } from "../lib/aiTierList.ts";
+import { buildCompIndex, findComps } from "../lib/compSearch.ts";
 import { buildGame, analyzeBoard } from "../lib/boardAnalysis.ts";
 import { buildModel, recommend, readCatBoost } from "../lib/compRecommender.ts";
 
@@ -52,6 +54,38 @@ for (const locale of ["vi", "en"]) {
   pair.profiles[1].board = model.profiles.find(p => p.slug !== seed.slug &&
     !p.board.includes(carry)).board;
   const { set, version } = require(`../data/${locale}/champions.json`);
+  const snapshot = require("../data/ai-tier-list.json");
+  if (snapshot && snapshot.patch === version && snapshot.season === String(set)) {
+    const read = raw => readRanking(raw, String(set), version, snapshot.latest);
+    const ranking = read(snapshot);
+    assert.ok(ranking);
+    assert.equal(read({ ...snapshot, loss: snapshot.baseline }), undefined);
+    assert.equal(read({ ...snapshot, patch: "old" }), undefined);
+    assert.equal(read({ ...snapshot, latest: snapshot.latest - 8 * 86400000 }), undefined);
+    const samples = ranking.trainingRows + ranking.validationRows;
+    assert.ok(ranking.comps.reduce((n, c) => n + c.boards, 0) <= samples);
+    const rows = localizeRanking(ranking, guides, local, locale === "vi");
+    assert.ok(rows.some(row => row.comp.tier));
+    const search = buildCompIndex(rows.map(row => row.search), local, other, locale === "vi");
+    const names = new Map(local.champions.map(c => [c.apiName, c.name]));
+    for (const { comp, title } of rows) {
+      assert.ok(title && comp.units.length > 0);
+      assert.equal(Boolean(comp.tier), comp.matches >= ranking.minMatches);
+      if (comp.discovered) assert.ok(comp.tier && comp.slug.startsWith("ai-"));
+      if (comp.tier) {
+        assert.ok(Number.isFinite(comp.pick) && Number.isFinite(comp.shareDelta));
+        // Export rounds lift to five places after assigning the tier.
+        const [min, max] = { S: [.045, 1], A: [0, .045], B: [-.045, 0], C: [-1, -.045] }[comp.tier];
+        assert.ok(comp.lift >= min && comp.lift <= max);
+      }
+      assert.ok(findComps(search, names.get(comp.carry)).has(comp.slug));
+      for (const [from, to, n] of comp.swaps) {
+        assert.ok(comp.units.includes(from) && !comp.units.includes(to) && names.has(to) && n >= 3);
+      }
+    }
+    console.log(locale, rows.length, "AI profiles,", rows.filter(r => r.comp.discovered).length, "discovered");
+  }
+
   const key = [...pair.profiles[0].board].sort().join("|");
   const now = 1800000000000;
   const raw = { schema: 1, source: "dakgg", season: String(set), patch: version,
@@ -62,7 +96,12 @@ for (const locale of ["vi", "en"]) {
     { ...raw, loss: 0.66 }, { ...raw, boards: { [key]: { support: 4, signal: 1 } } }]) {
     assert.equal(read(invalid), undefined);
   }
-  pair.catBoost = read(raw);
+  assert.equal(read(raw).minimumTier, "master");
+  assert.deepEqual(read(raw).regions, []);
+  assert.deepEqual(read({ ...raw, matchesByRegion: { JP1: 100, TW2: 150, NA1: 0 } }).regions, ["JP1", "TW2"]);
+  assert.equal(read({ ...raw, minimumTier: "diamond" }), undefined);
+  pair.catBoost = read({ ...raw, minimumTier: "challenger" });
+  assert.equal(pair.catBoost.minimumTier, "challenger");
   const rank = time => recommend(pair, [carry], time).results;
   assert.equal(rank(now)[0].profile.tier, "C");
   assert.equal(rank(now)[0].score, tie[0].score);
@@ -74,6 +113,14 @@ for (const locale of ["vi", "en"]) {
   const exported = require("../data/coach-catboost.json");
   if (exported && exported.season === String(set) && exported.patch === version) {
     assert.ok(read(exported));
+    if (exported.minimumTier) {
+      const sum = counts => Object.values(counts).reduce((total, n) => total + n, 0);
+      assert.equal(sum(exported.matchesByRegion), exported.matches);
+      assert.equal(sum(exported.boardsByTier), exported.trainingRows + exported.validationRows);
+      const ranks = ["challenger", "grandmaster", "master"];
+      const allowed = ranks.slice(0, ranks.indexOf(exported.minimumTier) + 1);
+      assert.ok(Object.keys(exported.boardsByTier).every(t => allowed.includes(t)));
+    }
     assert.ok(model.profiles.some(p => exported.boards[[...p.board].sort().join("|")]));
   }
 

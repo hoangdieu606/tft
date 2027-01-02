@@ -38,7 +38,20 @@ export default function CompCoach({ model, vi, game }: { model: Model; vi: boole
   const example = useMemo(() => examplePicks(model), [model]);
   const { results, unknown, count } = useMemo(() => recommend(model, selected), [model, selected]);
   const history = results.some(row => row.history) ? model.catBoost : undefined;
-  const source = history?.source === "dakgg" ? "DAK.GG" : "Riot API";
+  const regionNames = vi
+    ? { NA1: "Bắc Mỹ", JP1: "Nhật Bản", TW2: "Đài Loan", KR: "Hàn Quốc", VN2: "Việt Nam" }
+    : { NA1: "North America", JP1: "Japan", TW2: "Taiwan", KR: "Korea", VN2: "Vietnam" };
+  const regions = Object.entries(regionNames)
+    .filter(([id]) => history?.regions.includes(id)).map(([, name]) => name);
+  const servers = new Intl.ListFormat(vi ? "vi" : "en").format(regions);
+  const location = !servers ? "" : vi
+    ? ` trên ${regions.length > 1 ? "các " : ""}máy chủ ${servers}`
+    : ` across ${servers}`;
+  const rank = history && {
+    challenger: vi ? "Thách Đấu" : "Challenger",
+    grandmaster: vi ? "Đại Cao Thủ trở lên" : "Grandmaster+",
+    master: vi ? "Cao Thủ trở lên" : "Master+",
+  }[history.minimumTier];
   const needle = normalize(query);
   const options = useMemo(() => Object.values(choices)
     .filter(x => x.kind === category)
@@ -164,10 +177,10 @@ export default function CompCoach({ model, vi, game }: { model: Model; vi: boole
         {results.length > 0 && <p className="text-xs leading-5 text-slate-400">
           {vi ? "Điểm thể hiện độ khớp, không dự đoán tỷ lệ thắng. " : "Scores measure fit, not win probability. "}
           {history ? (vi
-            ? `Khi bằng điểm, ưu tiên tín hiệu CatBoost từ ${history.matches} trận hạng Cao Thủ trở lên (${source}), sau đó đến Tier của Dishsoap và Frodan.`
-            : `Ties use CatBoost signals from ${history.matches} Master+ matches (${source}), then Dishsoap and Frodan’s tiers.`)
-            : (vi ? "Các gợi ý này dùng k-NN. Tier của Dishsoap và Frodan chỉ dùng để xếp thứ tự khi bằng điểm."
-              : "These suggestions use k-NN. Dishsoap and Frodan’s tiers only break ties.")}
+            ? `Khi các đội hình bằng điểm, AI ưu tiên kết quả từ CatBoost, sau đó xét bảng xếp hạng của TFT Academy. CatBoost học từ ${history.matches} trận của người chơi ${rank}${location}.`
+            : `CatBoost breaks ties first, followed by TFT Academy’s tier list. CatBoost learned from ${history.matches} matches played by ${rank} players${location}.`)
+            : (vi ? "Các gợi ý này dùng k-NN. Khi các đội hình bằng điểm, AI tham khảo bảng xếp hạng của TFT Academy."
+              : "These suggestions use k-NN. TFT Academy’s tier list breaks ties.")}
         </p>}
         {results.map((result, i) => (
           <Recommendation key={result.profile.slug} result={result} game={game} choices={choices} vi={vi}

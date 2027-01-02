@@ -1,12 +1,14 @@
 import type { Augment, Champion, Guide, Item } from "./types";
 
-type Catalog = { champions: Champion[]; items: Item[]; augments: Augment[] };
+export type Catalog = { champions: Champion[]; items: Item[]; augments: Augment[] };
+type SearchGuide = Pick<Guide, "slug" | "title" | "metaTitle" | "style" | "finalComp" | "augments">
+  & Partial<Pick<Guide, "earlyComp" | "maxCap" | "levelUpUnits" | "altBuilds" | "mainChampion" | "mainItem" | "mainAugment" | "carousel">>;
 type Term = { label: string; alias?: string; name?: string };
 export type CompIndex = { terms: Term[]; rows: { slug: string; ids: number[] }[] };
 
 // Index the recommendations that appear in the guide, not every possible item
 // or the longer list of overlay-only augments.
-export function buildCompIndex(guides: Guide[], local: Catalog, other: Catalog, vi: boolean): CompIndex {
+export function buildCompIndex(guides: SearchGuide[], local: Catalog, other: Catalog, vi: boolean): CompIndex {
   const byId = <T extends { apiName: string }>(values: T[]) =>
     new Map(values.map(value => [value.apiName, value]));
   const champs = byId(local.champions);
