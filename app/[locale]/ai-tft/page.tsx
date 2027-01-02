@@ -1,3 +1,4 @@
+import AiReading from "@/components/AiReading";
 import { Link } from "@/i18n/navigation";
 import { alternates } from "@/lib/seo";
 import { getGuides, getAugments, getItems, getChampions, getTraits } from "@/lib/getData";
@@ -103,6 +104,7 @@ export default async function AiGuide({ params }: Props) {
         <a href="#guide" className="text-sm font-bold text-indigo-300 hover:underline">{vi ? "Hướng dẫn AI Coach" : "AI coach guide"} ↓</a>
       </div>
       <CompCoach game={game} model={model} vi={vi} />
+      <AiReading locale={locale} />
       <article id="guide" className="mx-auto mt-10 max-w-3xl scroll-mt-16 space-y-5 border-t border-white/10 py-8 leading-7 text-slate-300 [&_a]:font-bold [&_a]:text-indigo-300 hover:[&_a]:underline [&_h2]:mt-9 [&_h2]:text-2xl [&_h2]:leading-tight [&_h2]:text-white">
         <Link href="/">← Tier List</Link>
         <h2>{article.title}</h2>

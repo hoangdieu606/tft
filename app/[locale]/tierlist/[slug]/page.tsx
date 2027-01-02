@@ -1,4 +1,5 @@
 import { alternates } from "@/lib/seo";
+import type { Guide } from "@/lib/types";
 import { notFound } from "next/navigation";
 import keyBy from "lodash/keyBy";
 import CompPost from "@/components/comps/CompPost";
@@ -20,19 +21,13 @@ interface PageProps {
 export async function generateMetadata({ params }: PageProps) {
   const { slug, locale } = await params;
   const guidesData = await getGuides(locale);
-  const guide = guidesData?.guides.find((g: any) => g.slug === slug);
-  
+  const guide = guidesData?.guides.find((g: Guide) => g.slug === slug);
   if (!guide) notFound();
-  const { set, version } = await getChampions(locale);
-  const name = locale === "en" ? guide.metaTitle || guide.title : guide.title;
-  const vi = locale === "vi";
 
   return {
     alternates: alternates(locale, `/tierlist/${slug}`),
-    title: vi ? `${name} ĐTCL mùa ${set} – Đội hình và trang bị` : `${name} TFT Build – Set ${set} Comp Guide`,
-    description: vi
-      ? `Cách chơi đội hình ${name} bản ${version}: chọn nâng cấp, ghép trang bị và sắp xếp đội hình từ đầu đến cuối trận.`
-      : `Build ${name} on TFT patch ${version}. See early and final boards, item choices, positioning and recommended augments.`,
+    title: guide.seoTitle ?? (locale === "en" ? guide.metaTitle : guide.title),
+    description: guide.seoDescription ?? guide.augmentsTip,
   };
 }
 
@@ -44,7 +39,7 @@ export async function generateStaticParams({ params }: PageProps) {
       console.error("Failed to fetch guides data for generateStaticParams");
       return [];
     }
-    return guidesData.guides.map((guide: any) => ({
+    return guidesData.guides.map((guide: Guide) => ({
       slug: guide.slug,
     }));
   } catch (error) {
@@ -81,7 +76,7 @@ export default async function TierDetailPage({ params }: PageProps) {
     throw new Error("Không thể tải dữ liệu");
   }
 
-  const guide = guidesData.guides.find((g: any) => g.slug === slug);
+  const guide = guidesData.guides.find((g: Guide) => g.slug === slug);
   if (!guide) {
     return notFound();
   }

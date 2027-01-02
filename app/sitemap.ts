@@ -3,7 +3,8 @@ import { routing } from "@/i18n/routing";
 import snapshot from "@/data/ai-tier-list.json";
 import { readRanking } from "@/lib/aiTierList";
 import { getChampions, getGuides, getPatchNotes } from "@/lib/getData";
-import { alternates, augmentTiers, costs, itemTypes, traitTypes, styles } from "@/lib/seo";
+import { articleAlternates, articleRoutes } from "@/lib/aiArticles";
+import { site, alternates, augmentTiers, costs, itemTypes, traitTypes, styles } from "@/lib/seo";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const entries: MetadataRoute.Sitemap = [];
@@ -33,6 +34,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       const { canonical, languages } = alternates(locale, path);
       entries.push({ url: canonical, alternates: { languages } });
     }
+  }
+  for (const article of articleRoutes) {
+    const { canonical, languages } = articleAlternates(article, site);
+    entries.push({ url: canonical, alternates: languages ? { languages } : undefined });
   }
   return entries;
 }

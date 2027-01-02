@@ -1,3 +1,4 @@
+import AiReading from "@/components/AiReading";
 import TierList, { tierListMetadata } from "@/components/comps/TierList";
 import { Link } from "@/i18n/navigation";
 
@@ -18,6 +19,7 @@ export default async function Home({ params }: PageProps) {
   return (
     <>
       <TierList locale={locale} style="all" />
+      <AiReading locale={locale} />
       <nav className="my-6 flex flex-wrap gap-4 text-cyan-300">
         <Link href="/builder">{vi ? "Xây dựng đội hình" : "TFT Team Builder"}</Link>
         <Link href="/tierlist-items/radiants">{vi ? "Xếp hạng trang bị Ánh Sáng" : "Radiant item tier list"}</Link>

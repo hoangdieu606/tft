@@ -1,6 +1,7 @@
 "use client";
 
 import { useParams } from "next/navigation";
+import { articleFor, translationOf } from "@/lib/aiArticles";
 import { Locale } from "next-intl";
 import { ChangeEvent, ReactNode, useTransition } from "react";
 import { usePathname, useRouter } from "@/i18n/navigation";
@@ -23,6 +24,12 @@ export default function LocaleSwitcherSelect({
   function onSelectChange(event: ChangeEvent<HTMLSelectElement>) {
     const nextLocale = event.target.value as Locale;
     startTransition(() => {
+      const article = typeof params.article === "string" && articleFor(defaultValue, params.article);
+      if (article) {
+        const translation = translationOf(article);
+        router.replace(translation ? `/${translation.slug}` : "/ai-tft#reading", { locale: nextLocale });
+        return;
+      }
       router.replace(
         // @ts-expect-error -- TypeScript will validate that only known `params`
         // are used in combination with a given `pathname`. Since the two will
