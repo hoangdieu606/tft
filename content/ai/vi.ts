@@ -2,8 +2,8 @@ import type { ArticlesFor } from "./types";
 
 export const vi: ArticlesFor<"vi"> = {
   handbook: {
-    title: "AI chơi TFT: Cẩm nang toàn tập 2027 về AI Coach, Bot & Mẹo leo rank",
-    description: "AI chơi Đấu Trường Chân Lý có thực sự vượt mặt Thách Đấu? Khám phá cẩm nang toàn tập 2027 về các tool AI Coach TFT hợp lệ, bí mật xếp bài từ AI Top 1 Trung Quốc và cảnh báo khóa acc.",
+    title: "AI chơi TFT: Cẩm nang toàn tập về AI Coach, Bot & Mẹo leo rank",
+    description: "AI chơi Đấu Trường Chân Lý có thực sự vượt mặt Thách Đấu? Khám phá cẩm nang toàn tập về các tool AI Coach TFT hợp lệ, bí mật xếp bài từ AI Top 1 Trung Quốc và cảnh báo khóa acc.",
     card: "Cẩm nang AI Coach, bot và mẹo leo rank",
     headline: "AI Chơi TFT: Cẩm Nang Toàn Tập Về AI Coach, Tool Hỗ Trợ & Bí Quyết Leo Rank ĐTCL",
     intro: [
@@ -138,7 +138,7 @@ export const vi: ArticlesFor<"vi"> = {
     sections: [
       {
         id: "ai-companion",
-        heading: "1. Trợ lý AI Coach (AI Companion) – Xu hướng leo rank 2027",
+        heading: "1. Trợ lý AI Coach (AI Companion) – Xu hướng leo rank",
         paragraphs: [
           "Khác với các trang web chỉ hiển thị bảng thống kê đội hình cố định, thế hệ AI Coach ĐTCL mới hoạt động như một người ngồi cạnh nhắc bài cho bạn:"
         ],

@@ -173,7 +173,7 @@ export const en: ArticlesFor<"en"> = {
   },
   agents: {
     title: "AI Plays TFT: Can Artificial Intelligence Master Teamfight Tactics?",
-    description: "Discover how AI plays TFT, the best AI coach tools to climb ranks faster, and whether Riot allows AI bots in Teamfight Tactics. Read the full 2027 guide!",
+    description: "Discover how AI plays TFT, the best AI coach tools to climb ranks faster, and whether Riot allows AI bots in Teamfight Tactics. Read the full guide!",
     card: "Can artificial intelligence master TFT?",
     headline: "AI Plays TFT: How Artificial Intelligence Is Changing Teamfight Tactics",
     intro: [
