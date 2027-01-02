@@ -15,7 +15,8 @@ export default function MenuTier() {
 
   return (
     <nav className="flex flex-wrap gap-1">
-      {Object.entries(MENU).map(([type, href]) => {
+      {Object.entries(MENU).map(([type, defaultHref]) => {
+        const href = type === "tierlist" && pathname === "/ai-tier-list" ? pathname : defaultHref;
         const active = pathname.startsWith(`/${type}/`) || pathname === href;
 
         return (

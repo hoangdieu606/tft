@@ -3,7 +3,10 @@
 Web và GitHub Actions mặc định dùng dữ liệu DAK.GG, không cần cấu hình khóa Riot.
 Trang `/vi/ai-tft` và `/ai-tft` đọc kết quả đã tính sẵn trong
 `data/coach-catboost.json`. Chạy web như bình thường bằng `pnpm dev`.
-Nếu tệp có giá trị `null`, chưa có mô hình đạt yêu cầu.
+Tab **AI CatBoost** ở `/vi/ai-tier-list` và `/ai-tier-list` đọc
+`data/ai-tier-list.json`. Cả hai dùng chung lịch sử đấu và cách chia mẫu,
+nhưng mỗi mô hình phải vượt qua kiểm định riêng. Giá trị `null` biểu thị chưa có
+bản xuất đạt yêu cầu. Tab **TFT Academy** vẫn hiển thị bảng gốc ở `/vi` và `/`.
 
 ## Huấn luyện trên máy cá nhân
 
@@ -20,7 +23,7 @@ node tools/check-coach.mjs
 
 Với PowerShell, kích hoạt môi trường bằng `.coach\venv\Scripts\Activate.ps1`.
 Bộ kiểm thử Python dùng dữ liệu giả trong thư mục tạm. Lệnh `train.py` gọi mạng
-và chỉ thay tệp JSON nếu kết quả vượt qua kiểm định. Mô hình CatBoost gốc được
+và chỉ thay tệp JSON nếu kết quả vượt qua kiểm định. Mô hình CatBoost của AI Coach được
 lưu ở `.coach/model.cbm`, đã được Git bỏ qua. Không cần cài Python lên Cloudflare.
 
 Nếu muốn lấy trực tiếp từ Riot, đặt `RIOT_API_KEY` trong môi trường của terminal
@@ -71,14 +74,58 @@ nhiên từ bảng xếp hạng mỗi khu vực theo hạn mức sau.
   chơi đã sống lâu và đủ vàng nâng cấp. Không thể dùng tín hiệu này làm xác
   suất thắng hay kết luận rằng đổi sang đội hình đó sẽ cải thiện thứ hạng.
 
+## Cách xếp hạng AI
+
+1. Từ các bàn cuối trận, mô hình cơ sở ước tính xác suất Top 4 theo số tướng,
+   tổng giá tướng, cấp độ, sao và số trang bị nhận diện được. CatBoost học
+   phần chênh lệch khi biết thêm danh sách tướng, tướng cầm từng món, sao,
+   mốc tộc hệ suy ra từ đội hình và lõi nếu nguồn có cung cấp và ghép được mã.
+   Không có dữ liệu diễn biến từng vòng. Tộc hệ suy ra có thể thiếu ấn.
+2. Chỉ sau khi kiểm định mới ghép từng bàn với tối đa một khung đội hình.
+   Cần trùng ít nhất 2/3 số tướng của bàn lớn hơn. Ưu tiên tỷ lệ trùng cao,
+   số tướng trùng rồi mới xét số đồ và sao của chủ lực khi bằng nhau.
+   Không đưa Tier, sticker, tiêu đề hay lượt xem vào mô hình.
+3. HDBSCAN nhóm những bàn chưa ghép được trong tập huấn luyện theo khoảng
+   cách Jaccard. Giới hạn 2.400 bàn lấy mẫu để kiểm soát bộ nhớ. Mỗi nhóm
+   chọn một bàn đại diện có thật. Đó có thể là biến thể của một bài đã có,
+   không nhất thiết là chiến thuật chưa từng xuất hiện.
+4. Chỉ xếp hạng khi đủ 12 trận riêng biệt. Tính chênh lệch Top 4 ước tính
+   so với mức cơ sở trên từng bàn, lấy trung bình rồi nhân với
+   `số trận / (số trận + 20)`. Ngưỡng S từ +4,5 điểm phần trăm, A từ 0,
+   B từ −4,5 và C dưới −4,5. Không yêu cầu mỗi bậc phải có đội hình.
+   Bảng hiển thị số liệu mô tả trên toàn mẫu, gồm cả tập huấn luyện.
+   Top 1, Top 4 và hạng trung bình tính theo bàn, tỷ lệ chơi tính theo tổng
+   số bàn đã lọc. Chênh lệch tỷ lệ chơi so sánh hai nửa mẫu theo thời gian.
+   Biểu tượng lửa đánh dấu tăng từ 1 điểm phần trăm. Mũi tên so với lần
+   xếp hạng trước của cùng bản vá. Mẫu nhỏ có thể biến động mạnh.
+5. Tướng cầm đồ được gợi ý theo tần suất. Với các nhóm mới, chủ lực và
+   chống chịu được ước lượng theo trang bị. Ba món phổ biến có thể đến từ
+   các bàn khác nhau. Gợi ý thay tướng chỉ xuất hiện khi ít nhất ba bàn
+   thay đúng một vị trí. Các bộ lọc lối chơi của biến thể mới là ước lượng
+   từ cấp cuối trận, giá chủ lực và tỷ lệ lên ba sao.
+
+Các bàn cờ xếp hạng được tổng hợp từ trận kết thúc. Chênh lệch do mô hình
+ước tính là tương quan. Chỉ số này không đo hiệu quả nhân quả khi đổi bài
+giữa trận hoặc dự đoán xác suất thắng của người chơi cụ thể.
+
 ## Tự động hóa
 
 Workflow [Train TFT Coach](../../.github/workflows/train-coach.yml) dùng CPU trên
 runner Ubuntu tiêu chuẩn của GitHub. Với repo công khai, runner tiêu chuẩn hiện
 được miễn phí. Trên nhánh `seo-search-console`, khi đẩy thay đổi workflow này
-hoặc mã Python huấn luyện, GitHub chạy thử. Lịch 04 giờ 37 sáng thứ Ba, Năm,
-Bảy theo giờ Việt Nam và nút **Run workflow** có hiệu lực khi tệp workflow
-đã có trên nhánh mặc định. Lịch của GitHub có thể trễ.
+hoặc mã Python huấn luyện, GitHub chạy thử. Khi workflow có trên nhánh
+mặc định, lịch chạy theo giờ Việt Nam là 04 giờ 37, 10 giờ 37, 16 giờ 37,
+22 giờ 37 mỗi ngày. Lượt 04 giờ 37 và lượt chạy thủ công vừa thu thập vừa
+huấn luyện. Ba lượt còn lại chỉ cập nhật lịch sử. Lịch GitHub có thể trễ.
+
+Tùy chọn `python tools/coach_ml/train.py --collect-only` chỉ thu thập.
+Dữ liệu đã lọc trong `.coach/history` được lưu tạm bằng GitHub Actions cache.
+Cache chứa dấu băm để loại trùng mã trận, mốc thời gian, khu vực và bảng tướng
+đã loại thông tin người chơi. Không lưu khóa API, PUUID hoặc tên người chơi.
+Mỗi lượt đọc lại dữ liệu tối đa 10 ngày cùng phiên bản, giữ nhiều nhất
+30.000 trận và lấy hạng khi trận xuất hiện lần đầu. Không bảo đảm đạt
+10.000 trận mỗi bản vá vì còn phụ thuộc số trận mới, tốc độ cập nhật và
+việc cache còn tồn tại. Nếu mất cache, lượt tiếp theo lấy mẫu lại từ đầu.
 
 Kết quả đạt yêu cầu sẽ được bot commit vào cùng nhánh. Cần cho phép
 `GITHUB_TOKEN` ghi nội dung và quy tắc bảo vệ nhánh cho phép bot push.

@@ -1,6 +1,8 @@
 // Node 24: node tools/check-coach.mjs
 import assert from "node:assert/strict";
 import { createRequire } from "node:module";
+import { localizeRanking, readRanking } from "../lib/aiTierList.ts";
+import { buildCompIndex, findComps } from "../lib/compSearch.ts";
 import { buildGame, analyzeBoard } from "../lib/boardAnalysis.ts";
 import { buildModel, recommend, readCatBoost } from "../lib/compRecommender.ts";
 
@@ -52,6 +54,38 @@ for (const locale of ["vi", "en"]) {
   pair.profiles[1].board = model.profiles.find(p => p.slug !== seed.slug &&
     !p.board.includes(carry)).board;
   const { set, version } = require(`../data/${locale}/champions.json`);
+  const snapshot = require("../data/ai-tier-list.json");
+  if (snapshot && snapshot.patch === version && snapshot.season === String(set)) {
+    const read = raw => readRanking(raw, String(set), version, snapshot.latest);
+    const ranking = read(snapshot);
+    assert.ok(ranking);
+    assert.equal(read({ ...snapshot, loss: snapshot.baseline }), undefined);
+    assert.equal(read({ ...snapshot, patch: "old" }), undefined);
+    assert.equal(read({ ...snapshot, latest: snapshot.latest - 8 * 86400000 }), undefined);
+    const samples = ranking.trainingRows + ranking.validationRows;
+    assert.ok(ranking.comps.reduce((n, c) => n + c.boards, 0) <= samples);
+    const rows = localizeRanking(ranking, guides, local, locale === "vi");
+    assert.ok(rows.some(row => row.comp.tier));
+    const search = buildCompIndex(rows.map(row => row.search), local, other, locale === "vi");
+    const names = new Map(local.champions.map(c => [c.apiName, c.name]));
+    for (const { comp, title } of rows) {
+      assert.ok(title && comp.units.length > 0);
+      assert.equal(Boolean(comp.tier), comp.matches >= ranking.minMatches);
+      if (comp.discovered) assert.ok(comp.tier && comp.slug.startsWith("ai-"));
+      if (comp.tier) {
+        assert.ok(Number.isFinite(comp.pick) && Number.isFinite(comp.shareDelta));
+        // Export rounds lift to five places after assigning the tier.
+        const [min, max] = { S: [.045, 1], A: [0, .045], B: [-.045, 0], C: [-1, -.045] }[comp.tier];
+        assert.ok(comp.lift >= min && comp.lift <= max);
+      }
+      assert.ok(findComps(search, names.get(comp.carry)).has(comp.slug));
+      for (const [from, to, n] of comp.swaps) {
+        assert.ok(comp.units.includes(from) && !comp.units.includes(to) && names.has(to) && n >= 3);
+      }
+    }
+    console.log(locale, rows.length, "AI profiles,", rows.filter(r => r.comp.discovered).length, "discovered");
+  }
+
   const key = [...pair.profiles[0].board].sort().join("|");
   const now = 1800000000000;
   const raw = { schema: 1, source: "dakgg", season: String(set), patch: version,
