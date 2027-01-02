@@ -54,6 +54,6 @@ jobs:
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add -- data/coach-catboost.json
-          git commit -m "Refresh TFT Coach CatBoost signals"
+          git commit -m "[CF-Pages-Skip] Refresh TFT Coach CatBoost signals"
           gh auth setup-git
           git push origin "HEAD:refs/heads/$GITHUB_REF_NAME"

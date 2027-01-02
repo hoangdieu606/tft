@@ -1,11 +1,12 @@
 import json
 import tempfile
 import unittest
+from dataclasses import replace
 from pathlib import Path
 from unittest.mock import patch
 
-from history import DAY, Lobby, collect_dakgg, collect_riot, unit_key
-from train import DATA, fit, main, split
+from history import Board, DAY, Lobby, ROUTES, TIERS, collect_dakgg, collect_riot, sample_players, unit_key
+from train import DATA, fit, main, select_population, split
 
 NOW = 1_800_000_000_000
 UNITS = [{"character_id": f"TFT19_Unit{letter}"} for letter in "ABCDEFGHIJKLMNOP"]
@@ -40,7 +41,9 @@ class Feed:
 
 def synthetic():
     good, bad = frozenset(CHAMPS[:8]), frozenset(CHAMPS[8:])
-    return [Lobby(NOW - 200 + i, (16, 1), ((good, int(i % 5 != 0)), (bad, int(i % 5 == 0))))
+    return [Lobby(NOW - 200 + i, (16, 1), (
+        Board(good, int(i % 5 != 0), "challenger"),
+        Board(bad, int(i % 5 == 0), "challenger")), "NA1")
             for i in range(200)]
 
 
@@ -50,19 +53,34 @@ class TrainingTest(unittest.TestCase):
         for collector, expected in [(collect_dakgg, [1, 0]), (collect_riot, [1])]:
             games = collector(Feed(), "19", CHAMPS, NOW - DAY, NOW)
             self.assertEqual(len(games), 1)
-            self.assertEqual([y for _, y in games[0].rows], expected)
-            self.assertEqual(games[0].rows[0][0], frozenset(CHAMPS[:8]))
+            self.assertEqual([r.top4 for r in games[0].rows], expected)
+            self.assertEqual(games[0].rows[0].units, frozenset(CHAMPS[:8]))
         self.assertNotEqual(unit_key("TFT18_Ashe", "19"), unit_key("DA_Ashe19", "19"))
         self.assertEqual(unit_key("TFT19_Ahri", "19"), unit_key("DA_19_Ahri", "19"))
+
+    def test_priority(self):
+        quotas = {region: [len(sample_players(region, tier, range(100))) for tier in TIERS]
+                  for region in ROUTES}
+        for region in ("NA1", "JP1", "TW2"):
+            self.assertEqual(quotas[region], [16, 2, 1])
+        self.assertEqual(sum(map(sum, quotas.values())), 73)
+
+        games = synthetic()
+        mixed = [replace(g, rows=(*g.rows, replace(g.rows[0], tier="master"))) for g in games]
+        self.assertEqual(select_population(mixed, NOW), ("challenger", games))
+        for tier in ("grandmaster", "master"):
+            limited = [replace(g, rows=(g.rows[0], replace(g.rows[1], tier=tier))) for g in games]
+            self.assertEqual(select_population(limited, NOW), (tier, limited))
+        self.assertIsNone(select_population(games, NOW + 3 * DAY))
 
     def test_gates(self):
         games = synthetic()
         self.assertLess(split(games)[0][-1].timestamp, split(games)[1][0].timestamp)
-        self.assertIsNone(fit(games[:100], CHAMPS, []))
-        self.assertIsNone(fit(games, CHAMPS, [frozenset(CHAMPS[4:12])]))
-        inverted = [Lobby(g.timestamp, g.patch, tuple((b, 1-y) for b, y in g.rows))
+        self.assertIsNone(fit(games[:100], CHAMPS, [], NOW))
+        self.assertIsNone(fit(games, CHAMPS, [frozenset(CHAMPS[4:12])], NOW))
+        inverted = [replace(g, rows=tuple(replace(r, top4=1-r.top4) for r in g.rows))
                     for g in games[160:]]
-        self.assertIsNone(fit(games[:160] + inverted, CHAMPS, [frozenset(CHAMPS[:8])]))
+        self.assertIsNone(fit(games[:160] + inverted, CHAMPS, [frozenset(CHAMPS[:8])], NOW))
 
     def test_export(self):
         # Exercise the actual CatBoost fit and file export in an isolated directory.
@@ -84,6 +102,9 @@ class TrainingTest(unittest.TestCase):
                 output = json.loads(target.read_text())
                 self.assertTrue((root / ".coach/model.cbm").exists())
                 self.assertLess(output["loss"], output["baseline"])
+                self.assertEqual(output["minimumTier"], "challenger")
+                self.assertEqual(output["boardsByTier"], {"challenger": 400})
+                self.assertEqual(output["matchesByRegion"], {"NA1": 200})
                 for board, sign in [(ids[:8], 1), (ids[8:], -1)]:
                     prediction = output["boards"]["|".join(sorted(board))]
                     self.assertGreater(sign * prediction["signal"], 0)
