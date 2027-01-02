@@ -161,7 +161,7 @@
 }
 
 body {
-  background: var(--background);
+  background: radial-gradient(ellipse 85% 360px at 35% 0, #1a1b34, transparent), linear-gradient(#101722, var(--background) 520px);
   color: var(--foreground);
   max-width: 64rem;
   font-family: var(--font-nunito-sans), sans-serif;

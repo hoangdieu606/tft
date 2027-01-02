@@ -1,3 +1,6 @@
+"use client";
+
+import { useState } from "react";
 import clsx from "clsx";
 import Image from "next/image";
 
@@ -16,6 +19,7 @@ export default function Hexagon({
   className,
   classNameImage,
 }: HexagonProps) {
+  const [failed, setFailed] = useState<string>();
   return (
     <div
       className={clsx(
@@ -28,7 +32,8 @@ export default function Hexagon({
     >
       {imageSrc && (
         <Image
-          src={imageSrc}
+          src={failed === imageSrc ? "/assets/images/icon-unknown.png" : imageSrc}
+          onError={() => setFailed(imageSrc)}
           alt={name || "icon"}
           width={iconSize}
           height={iconSize}

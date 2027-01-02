@@ -40,14 +40,14 @@
     "error": "An error occurred"
   },
   "champions": {
-    "title": "{type}-Cost Champions in TFT Set {set} - {patch}",
-    "description": "List of {type}-Cost Champions in Teamfight Tactics Set {set} - Patch {patch} with detailed stats, abilities, and the latest traits!.",
+    "title": "{type} Champions in TFT Set {set} - {patch}",
+    "description": "List of {type} Champions in Teamfight Tactics Set {set} - Patch {patch} with detailed stats, abilities, and the latest traits.",
     "type": {
-      "1": "1 🪙",
-      "2": "2 🪙",
-      "3": "3 🪙",
-      "4": "4 🪙",
-      "5": "5 🪙",
+      "1": "1-Cost",
+      "2": "2-Cost",
+      "3": "3-Cost",
+      "4": "4-Cost",
+      "5": "5-Cost",
       "other": "Other"
     }
   },
@@ -81,6 +81,8 @@
   },
   "tierlist": {
     "title": "TFT {type} Comps & Builds – Set {set}, {patch}",
+    "heading": "TFT {type} Comps & Builds – Set {set}",
+    "intro": "Explore {count} comps by tier. Open a build for item choices, augments and positioning from early game to the final board.",
     "description": "Compare {type} comps for patch {patch}. Choose a TFT build and check core items, augments and positioning.",
     "type": {
       "all": "Meta",

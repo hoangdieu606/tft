@@ -14,7 +14,7 @@ export default function MenuTier() {
   const t = useTranslations("MenuTierList");
 
   return (
-    <nav className="bg-slate-950 rounded-lg p-1 flex gap-1">
+    <nav className="flex flex-wrap gap-1">
       {Object.entries(MENU).map(([type, href]) => {
         const active = pathname.startsWith(`/${type}/`) || pathname === href;
 
@@ -24,10 +24,10 @@ export default function MenuTier() {
             href={href}
             prefetch
             className={[
-              "px-3 py-2 md:px-4 md:py-2 rounded-md text-sm font-semibold shadow-sm transition-colors whitespace-nowrap",
+              "px-2 py-2 md:px-3 rounded-xl text-xs sm:text-sm font-bold shadow-sm transition-colors whitespace-nowrap",
               active
-                ? "text-white bg-gradient-to-r from-blue-500 to-purple-500"
-                : "text-gray-300 hover:bg-slate-700",
+                ? "text-white bg-gradient-to-r from-indigo-500 to-violet-500"
+                : "text-slate-300 hover:bg-white/5",
             ].join(" ")}
           >
             {t(type)}

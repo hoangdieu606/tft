@@ -108,6 +108,7 @@ export interface Guide {
   altBuilds: AltBuild[];
   anomaliedChampions: Record<string, string>[];
   maxCap: MaxCap[];
+  levelUpUnits?: MaxCap[];
   anomaliesOverride: string[];
   augmentTypes: string[];
   augments: Carousel[];

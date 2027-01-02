@@ -56,7 +56,7 @@ export default async function RootLayout({
         <NextIntlClientProvider>
           <NavDynamic />
           
-          <main className="p-2 md:p-4 lg:px-0 grow mt-15">{children}</main>
+          <main className="p-2 md:p-4 min-[1056px]:px-0 grow mt-15">{children}</main>
           <Footer />
           <ToastContainer
             position="bottom-left"
