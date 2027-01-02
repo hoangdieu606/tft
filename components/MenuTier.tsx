@@ -4,7 +4,7 @@ import { Link, usePathname } from "@/i18n/navigation";
 import { useTranslations } from "next-intl";
 
 const MENU: Record<string, string> = {
-  tierlist: "/tierlist/style/all",
+  tierlist: "/",
   "tierlist-items": "/tierlist-items/craftables",
   "tierlist-augments": "/tierlist-augments/silver",
 };
@@ -13,19 +13,10 @@ export default function MenuTier() {
   const pathname = usePathname();
   const t = useTranslations("MenuTierList");
 
-  // Hàm lấy prefix của href (lên đến segment thứ hai)
-  const getPrefix = (href: string) => {
-    const segments = href.split("/").filter(Boolean);
-    return `/${segments[0]}/`;
-  };
-
   return (
     <nav className="bg-slate-950 rounded-lg p-1 flex gap-1">
       {Object.entries(MENU).map(([type, href]) => {
-        // Lấy prefix của href (ví dụ: /tierlist/style/, /tierlist-items/, ...)
-        const prefix = getPrefix(href);
-        // Active nếu pathname bắt đầu bằng prefix
-        const active = pathname.startsWith(prefix);
+        const active = pathname.startsWith(`/${type}/`) || pathname === href;
 
         return (
           <Link

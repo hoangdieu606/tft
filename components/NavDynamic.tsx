@@ -15,7 +15,7 @@ export default async function NavDynamic() {
   const navLinks = [
   { href: "/", icon: "home", text: "Home" },
   { href: "/champions/cost/1", icon: "book", text: "SET", hideOnMobile: true },
-  { href: "/tierlist/style/all", icon: "fire", text: "TierList" },
+  { href: "/", icon: "fire", text: "TierList" },
 ];
 
   return (
@@ -25,7 +25,7 @@ export default async function NavDynamic() {
         {setNumber !== null &&
           navLinks.map((link) => (
             <NavLink
-              key={link.href}
+              key={link.icon}
               href={link.href}
               icon={link.icon}
               text={link.text === "SET" ? `SET ${setNumber}` : link.text}

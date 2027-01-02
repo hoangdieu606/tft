@@ -6,5 +6,7 @@ export const routing = defineRouting({
  
   // Used when no locale matches
   defaultLocale: 'en',
+  localePrefix: 'as-needed',
+  localeDetection: false,
   alternateLinks: false, // Page metadata supplies canonical, query-free hreflang URLs
 });

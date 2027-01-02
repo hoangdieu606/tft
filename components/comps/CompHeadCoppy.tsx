@@ -113,7 +113,7 @@ export default function CompHeadCoppy({
   // handleClose
   const handleClose = () => {
     if (setNumber === currentSet) {
-      router.push("/tierlist/style/all");
+      router.push("/");
     } else if (setNumber + 1 === currentSet) {
       router.push("/tierlist-finally");
     } else {

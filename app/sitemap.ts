@@ -8,7 +8,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   for (const locale of routing.locales) {
     const { guides } = await getGuides(locale);
     const patches = await getPatchNotes(locale);
-    const paths = new Set<string>(["", "/builder", "/leaderboard", "/patch-notes", "/tierlist/style/all"]);
+    const paths = new Set<string>(["", "/builder", "/leaderboard", "/patch-notes"]);
     for (const cost of costs) paths.add(`/champions/cost/${cost}`);
     for (const type of traitTypes) paths.add(`/traits/${type}`);
     for (const type of itemTypes) {
@@ -22,7 +22,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     for (const guide of guides) {
       paths.add(`/tierlist/${guide.slug}`);
       const style = guide.style.replaceAll(" ", "-");
-      if (styles.includes(style)) paths.add(`/tierlist/style/${style}`);
+      if (style !== "all" && styles.includes(style)) paths.add(`/tierlist/style/${style}`);
     }
     for (const patch of patches) paths.add(`/patch-notes/${patch.patchVersion}`);
     for (const path of paths) {

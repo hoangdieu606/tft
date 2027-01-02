@@ -20,8 +20,8 @@ export default function TierCompNav() {
   return (
     <nav className="p-1 flex gap-1 bg-slate-950 rounded-2xl overflow-x-auto">
       {TYPES.map((x) => {
-        const href = `/tierlist/style/${x}`;
-        const active = pathname?.includes(`/tierlist/style/${x}`);
+        const href = x === "all" ? "/" : `/tierlist/style/${x}`;
+        const active = pathname === href;
 
         const label = x === "all" ? "All" : t?.(`type.${x}`);
 

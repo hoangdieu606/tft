@@ -1,7 +1,7 @@
 export const site = "https://tftguide.org";
 
 export function alternates(locale: string, path: string) {
-  const en = site + "/en" + path;
+  const en = site + (path || "/");
   const vi = site + "/vi" + path;
   return {
     canonical: locale === "vi" ? vi : en,

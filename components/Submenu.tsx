@@ -9,7 +9,7 @@ const submenuLinks = [
   {
     group: "Tierlist",
     items: [
-      { href: "/tierlist/style/all", text: "tierComp" },
+      { href: "/", text: "tierComp" },
       { href: "/tierlist-augments/silver", text: "tierAugments" },
       { href: "/tierlist-items/craftables", text: "tierItems" },
     ],

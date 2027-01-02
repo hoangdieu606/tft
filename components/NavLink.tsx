@@ -46,7 +46,9 @@ export const NavLink = ({
   const prefix = getPrefix(href);
   // Active nếu pathname bắt đầu bằng prefix
   const isActive =
-    href === "/" ? pathname === "/" : pathname.startsWith(prefix);
+    href === "/"
+      ? icon !== "home" && (pathname === "/" || pathname.startsWith("/tierlist/"))
+      : pathname.startsWith(prefix);
   const Icon = icon ? iconMap[icon as keyof typeof iconMap] : null;
 
   return (
