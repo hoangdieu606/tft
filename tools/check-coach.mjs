@@ -63,6 +63,8 @@ for (const locale of ["vi", "en"]) {
     assert.equal(read(invalid), undefined);
   }
   assert.equal(read(raw).minimumTier, "master");
+  assert.deepEqual(read(raw).regions, []);
+  assert.deepEqual(read({ ...raw, matchesByRegion: { JP1: 100, TW2: 150, NA1: 0 } }).regions, ["JP1", "TW2"]);
   assert.equal(read({ ...raw, minimumTier: "diamond" }), undefined);
   pair.catBoost = read({ ...raw, minimumTier: "challenger" });
   assert.equal(pair.catBoost.minimumTier, "challenger");
